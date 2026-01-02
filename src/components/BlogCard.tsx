@@ -1,57 +1,68 @@
 import { Link } from "react-router-dom";
-import { Calendar, Clock, ArrowRight } from "lucide-react";
-
-export interface BlogPost {
-  id: string;
-  slug: string;
-  title: string;
-  excerpt: string;
-  image: string;
-  category: string;
-  date: string;
-  readTime: string;
-  author: {
-    name: string;
-    avatar: string;
-  };
-}
+import { Calendar, Clock, Eye, Bookmark } from "lucide-react";
+import { useState } from "react";
+import { BlogPost } from "@/data/blogPosts";
 
 interface BlogCardProps {
   post: BlogPost;
 }
 
 const BlogCard = ({ post }: BlogCardProps) => {
+  const [isBookmarked, setIsBookmarked] = useState(false);
+
   return (
-    <Link to={`/blog/${post.slug}`} className="group block">
-      <article className="glass-card-hover overflow-hidden h-full">
-        {/* Image */}
+    <Link to={`/blog/${post.slug}`} className="group block h-full">
+      <article className="glass-card-hover overflow-hidden h-full flex flex-col transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl hover:shadow-purple-500/10 hover:border-purple-500/30">
+        {/* Featured Image */}
         <div className="relative h-48 overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-blue-500/20 via-purple-500/20 to-pink-500/20 flex items-center justify-center text-6xl">
-            {post.image}
+          <div className="absolute inset-0 bg-gradient-to-br from-blue-600/30 via-purple-600/30 to-pink-600/30 flex items-center justify-center text-6xl transition-transform duration-500 group-hover:scale-110">
+            {post.featuredImage}
           </div>
-          <div className="absolute top-4 left-4">
-            <span className="px-3 py-1 bg-primary/80 text-primary-foreground text-xs font-semibold rounded-full">
+          <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent" />
+
+          {/* Category Badge */}
+          <div className="absolute top-3 left-3">
+            <span className="px-3 py-1.5 bg-primary/90 backdrop-blur-sm text-primary-foreground text-xs font-semibold rounded-full">
               {post.category}
             </span>
           </div>
+
+          {/* Bookmark Button */}
+          <button
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              setIsBookmarked(!isBookmarked);
+            }}
+            className={`absolute top-3 right-3 w-9 h-9 rounded-full flex items-center justify-center transition-all duration-300 ${
+              isBookmarked
+                ? "bg-primary text-primary-foreground"
+                : "bg-black/40 backdrop-blur-sm text-white/70 hover:text-white hover:bg-black/60"
+            }`}
+          >
+            <Bookmark className={`w-4 h-4 ${isBookmarked ? "fill-current" : ""}`} />
+          </button>
         </div>
 
         {/* Content */}
-        <div className="p-6">
-          <h3 className="text-xl font-semibold mb-3 group-hover:text-primary transition-colors line-clamp-2">
+        <div className="p-5 flex flex-col flex-1">
+          {/* Title */}
+          <h3 className="font-bold text-lg mb-2 group-hover:text-primary transition-colors line-clamp-2">
             {post.title}
           </h3>
-          <p className="text-muted-foreground text-sm mb-4 line-clamp-2">
+
+          {/* Excerpt */}
+          <p className="text-muted-foreground text-sm mb-4 line-clamp-3 flex-1">
             {post.excerpt}
           </p>
 
-          {/* Meta */}
+          {/* Author & Meta */}
           <div className="flex items-center justify-between pt-4 border-t border-white/5">
             <div className="flex items-center gap-2">
               <div className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center text-sm">
-                {post.author.avatar}
+                {post.authorAvatar}
               </div>
-              <span className="text-sm text-muted-foreground">{post.author.name}</span>
+              <span className="text-sm text-muted-foreground">{post.author}</span>
             </div>
             <div className="flex items-center gap-3 text-xs text-muted-foreground">
               <span className="flex items-center gap-1">
@@ -65,10 +76,10 @@ const BlogCard = ({ post }: BlogCardProps) => {
             </div>
           </div>
 
-          {/* Read More */}
-          <div className="flex items-center gap-1 mt-4 text-primary font-medium text-sm opacity-0 group-hover:opacity-100 transition-opacity">
-            Read More
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+          {/* Views */}
+          <div className="flex items-center gap-1 mt-3 text-xs text-muted-foreground">
+            <Eye className="w-3 h-3" />
+            <span>{post.views} views</span>
           </div>
         </div>
       </article>
