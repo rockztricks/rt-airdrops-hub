@@ -1,93 +1,136 @@
-import { ExternalLink, Clock, DollarSign, Users } from "lucide-react";
+import { Star, Bookmark, Clock, Users, Gift, ExternalLink, Flame, Zap, Timer, Sparkles } from "lucide-react";
+import { useState } from "react";
 
 export interface Airdrop {
   id: string;
   name: string;
-  description: string;
-  logo: string;
-  value: string;
+  subtitle: string;
+  image: string;
+  status: "live" | "ending-soon" | "new" | "hot";
+  network: string;
+  category: string;
+  rating: number;
+  reward: string;
   participants: string;
-  deadline: string;
-  status: "active" | "upcoming" | "ended";
-  difficulty: "easy" | "medium" | "hard";
-  chain: string;
+  timeRequired: string;
+  featured?: boolean;
 }
 
 interface AirdropCardProps {
   airdrop: Airdrop;
 }
 
-const AirdropCard = ({ airdrop }: AirdropCardProps) => {
-  const statusClasses = {
-    active: "status-active",
-    upcoming: "status-upcoming",
-    ended: "status-ended",
-  };
+const statusConfig = {
+  live: { label: "Live", icon: Zap, class: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30" },
+  "ending-soon": { label: "Ending Soon", icon: Timer, class: "bg-orange-500/20 text-orange-400 border-orange-500/30" },
+  new: { label: "New", icon: Sparkles, class: "bg-blue-500/20 text-blue-400 border-blue-500/30" },
+  hot: { label: "Hot", icon: Flame, class: "bg-red-500/20 text-red-400 border-red-500/30" },
+};
 
-  const difficultyColors = {
-    easy: "text-emerald-400",
-    medium: "text-yellow-400",
-    hard: "text-red-400",
-  };
+const AirdropCard = ({ airdrop }: AirdropCardProps) => {
+  const [isBookmarked, setIsBookmarked] = useState(false);
+  const status = statusConfig[airdrop.status];
+  const StatusIcon = status.icon;
 
   return (
-    <div className="glass-card-hover p-6 group">
-      <div className="flex items-start gap-4 mb-4">
-        {/* Logo */}
-        <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-500/20 to-purple-500/20 flex items-center justify-center text-2xl font-bold shrink-0 group-hover:scale-110 transition-transform duration-300">
-          {airdrop.logo}
+    <div className="group relative glass-card overflow-hidden transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl hover:shadow-purple-500/10 hover:border-purple-500/30">
+      {/* Featured Image */}
+      <div className="relative h-44 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-600/30 via-purple-600/30 to-pink-600/30 flex items-center justify-center text-6xl transition-transform duration-500 group-hover:scale-110">
+          {airdrop.image}
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent" />
+        
+        {/* Status Badge */}
+        <div className={`absolute top-3 left-3 flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border ${status.class}`}>
+          <StatusIcon className="w-3.5 h-3.5" />
+          {status.label}
         </div>
 
-        <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-2 mb-1">
-            <h3 className="font-semibold text-lg truncate">{airdrop.name}</h3>
-            <span className={`status-badge ${statusClasses[airdrop.status]}`}>
-              {airdrop.status}
-            </span>
-          </div>
-          <p className="text-muted-foreground text-sm line-clamp-2">{airdrop.description}</p>
-        </div>
-      </div>
-
-      {/* Stats */}
-      <div className="grid grid-cols-3 gap-4 mb-4">
-        <div className="flex items-center gap-2">
-          <DollarSign className="w-4 h-4 text-emerald-400" />
-          <div>
-            <p className="text-xs text-muted-foreground">Est. Value</p>
-            <p className="font-semibold text-sm">{airdrop.value}</p>
-          </div>
-        </div>
-        <div className="flex items-center gap-2">
-          <Users className="w-4 h-4 text-blue-400" />
-          <div>
-            <p className="text-xs text-muted-foreground">Participants</p>
-            <p className="font-semibold text-sm">{airdrop.participants}</p>
-          </div>
-        </div>
-        <div className="flex items-center gap-2">
-          <Clock className="w-4 h-4 text-purple-400" />
-          <div>
-            <p className="text-xs text-muted-foreground">Deadline</p>
-            <p className="font-semibold text-sm">{airdrop.deadline}</p>
-          </div>
-        </div>
-      </div>
-
-      {/* Footer */}
-      <div className="flex items-center justify-between pt-4 border-t border-white/5">
-        <div className="flex items-center gap-3">
-          <span className="text-xs text-muted-foreground px-2 py-1 bg-white/5 rounded-md">
-            {airdrop.chain}
-          </span>
-          <span className={`text-xs ${difficultyColors[airdrop.difficulty]}`}>
-            {airdrop.difficulty.charAt(0).toUpperCase() + airdrop.difficulty.slice(1)}
-          </span>
-        </div>
-        <button className="flex items-center gap-1 text-sm font-medium text-primary hover:text-primary/80 transition-colors">
-          Claim Now
-          <ExternalLink className="w-4 h-4" />
+        {/* Bookmark Button */}
+        <button
+          onClick={() => setIsBookmarked(!isBookmarked)}
+          className={`absolute top-3 right-3 w-9 h-9 rounded-full flex items-center justify-center transition-all duration-300 ${
+            isBookmarked
+              ? "bg-primary text-primary-foreground"
+              : "bg-black/40 backdrop-blur-sm text-white/70 hover:text-white hover:bg-black/60"
+          }`}
+        >
+          <Bookmark className={`w-4 h-4 ${isBookmarked ? "fill-current" : ""}`} />
         </button>
+      </div>
+
+      {/* Content */}
+      <div className="p-5">
+        {/* Title & Subtitle */}
+        <h3 className="font-bold text-lg mb-1 group-hover:text-primary transition-colors">
+          {airdrop.name}
+        </h3>
+        <p className="text-muted-foreground text-sm mb-3 line-clamp-1">
+          {airdrop.subtitle}
+        </p>
+
+        {/* Tags */}
+        <div className="flex items-center gap-2 mb-4">
+          <span className="px-2.5 py-1 bg-white/5 rounded-md text-xs text-muted-foreground">
+            {airdrop.network}
+          </span>
+          <span className="px-2.5 py-1 bg-white/5 rounded-md text-xs text-muted-foreground">
+            {airdrop.category}
+          </span>
+        </div>
+
+        {/* Rating */}
+        <div className="flex items-center gap-1 mb-4">
+          {[...Array(5)].map((_, i) => (
+            <Star
+              key={i}
+              className={`w-4 h-4 ${
+                i < airdrop.rating
+                  ? "text-yellow-400 fill-yellow-400"
+                  : "text-white/20"
+              }`}
+            />
+          ))}
+          <span className="ml-2 text-sm text-muted-foreground">
+            ({airdrop.rating}.0)
+          </span>
+        </div>
+
+        {/* Metrics */}
+        <div className="grid grid-cols-3 gap-3 mb-5">
+          <div className="text-center p-2 bg-white/5 rounded-lg">
+            <Gift className="w-4 h-4 mx-auto mb-1 text-emerald-400" />
+            <div className="text-xs text-muted-foreground">Reward</div>
+            <div className="text-sm font-semibold">{airdrop.reward}</div>
+          </div>
+          <div className="text-center p-2 bg-white/5 rounded-lg">
+            <Users className="w-4 h-4 mx-auto mb-1 text-blue-400" />
+            <div className="text-xs text-muted-foreground">Joined</div>
+            <div className="text-sm font-semibold">{airdrop.participants}</div>
+          </div>
+          <div className="text-center p-2 bg-white/5 rounded-lg">
+            <Clock className="w-4 h-4 mx-auto mb-1 text-purple-400" />
+            <div className="text-xs text-muted-foreground">Time</div>
+            <div className="text-sm font-semibold">{airdrop.timeRequired}</div>
+          </div>
+        </div>
+
+        {/* Buttons */}
+        <div className="flex gap-3">
+          <button className="flex-1 py-2.5 glass-card text-sm font-medium hover:bg-white/10 transition-colors flex items-center justify-center gap-2">
+            Details
+          </button>
+          <button className="flex-1 py-2.5 glow-button text-sm flex items-center justify-center gap-2">
+            Join Now
+            <ExternalLink className="w-4 h-4" />
+          </button>
+        </div>
+      </div>
+
+      {/* Hover Glow Effect */}
+      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none">
+        <div className="absolute inset-0 bg-gradient-to-r from-blue-500/5 via-purple-500/5 to-pink-500/5" />
       </div>
     </div>
   );
