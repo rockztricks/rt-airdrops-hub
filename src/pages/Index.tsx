@@ -1,15 +1,27 @@
+import { useState } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import HeroSection from "@/components/HeroSection";
-import AirdropList from "@/components/AirdropList";
+import CategoryFilter from "@/components/CategoryFilter";
+import AirdropGrid from "@/components/AirdropGrid";
+import Newsletter from "@/components/Newsletter";
+import FloatingParticles from "@/components/FloatingParticles";
 
 const Index = () => {
+  const [activeCategory, setActiveCategory] = useState("all");
+
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background relative">
+      <FloatingParticles />
       <Header />
-      <main>
+      <main className="relative z-10">
         <HeroSection />
-        <AirdropList />
+        <CategoryFilter
+          activeCategory={activeCategory}
+          onCategoryChange={setActiveCategory}
+        />
+        <AirdropGrid category={activeCategory} />
+        <Newsletter />
       </main>
       <Footer />
     </div>

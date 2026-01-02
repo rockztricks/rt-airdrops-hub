@@ -1,65 +1,129 @@
 import { Link } from "react-router-dom";
-import { Zap, Twitter, Send, Github } from "lucide-react";
+import { Zap, Twitter, Send, Github, Youtube, MessageCircle } from "lucide-react";
 
 const Footer = () => {
+  const currentYear = new Date().getFullYear();
+
+  const footerLinks = {
+    explore: [
+      { name: "Live Airdrops", href: "/#airdrops" },
+      { name: "Upcoming Drops", href: "/#upcoming" },
+      { name: "Ended Airdrops", href: "/#ended" },
+      { name: "Leaderboard", href: "/#leaderboard" },
+    ],
+    resources: [
+      { name: "Getting Started", href: "/blog" },
+      { name: "Safety Guide", href: "/blog" },
+      { name: "Wallet Setup", href: "/blog" },
+      { name: "FAQ", href: "/#faq" },
+    ],
+    company: [
+      { name: "About Us", href: "/#about" },
+      { name: "Contact", href: "/#contact" },
+      { name: "Privacy Policy", href: "/privacy" },
+      { name: "Terms of Service", href: "/terms" },
+    ],
+  };
+
+  const socialLinks = [
+    { icon: Twitter, href: "#", label: "Twitter" },
+    { icon: Send, href: "#", label: "Telegram" },
+    { icon: MessageCircle, href: "#", label: "Discord" },
+    { icon: Youtube, href: "#", label: "YouTube" },
+    { icon: Github, href: "#", label: "GitHub" },
+  ];
+
   return (
-    <footer className="border-t border-white/5 bg-card/30">
-      <div className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+    <footer className="border-t border-white/5 bg-card/50">
+      <div className="container mx-auto px-4 py-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
           {/* Brand */}
-          <div className="md:col-span-1">
+          <div className="lg:col-span-2">
             <Link to="/" className="flex items-center gap-2 mb-4">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 flex items-center justify-center shadow-lg shadow-purple-500/25">
                 <Zap className="w-5 h-5 text-white" />
               </div>
               <span className="text-xl font-bold gradient-text">RT Airdrops</span>
             </Link>
-            <p className="text-muted-foreground text-sm">
-              Your trusted source for the latest cryptocurrency airdrops and opportunities.
+            <p className="text-muted-foreground text-sm mb-6 max-w-sm">
+              Your trusted source for verified cryptocurrency airdrops. We research, verify, and deliver the best opportunities directly to you.
             </p>
-          </div>
-
-          {/* Quick Links */}
-          <div>
-            <h4 className="font-semibold mb-4">Quick Links</h4>
-            <ul className="space-y-2">
-              <li><Link to="/" className="text-muted-foreground hover:text-foreground transition-colors text-sm">Home</Link></li>
-              <li><Link to="/blog" className="text-muted-foreground hover:text-foreground transition-colors text-sm">Blog</Link></li>
-              <li><a href="#airdrops" className="text-muted-foreground hover:text-foreground transition-colors text-sm">Airdrops</a></li>
-            </ul>
-          </div>
-
-          {/* Resources */}
-          <div>
-            <h4 className="font-semibold mb-4">Resources</h4>
-            <ul className="space-y-2">
-              <li><a href="#" className="text-muted-foreground hover:text-foreground transition-colors text-sm">Getting Started</a></li>
-              <li><a href="#" className="text-muted-foreground hover:text-foreground transition-colors text-sm">Safety Tips</a></li>
-              <li><a href="#" className="text-muted-foreground hover:text-foreground transition-colors text-sm">FAQ</a></li>
-            </ul>
-          </div>
-
-          {/* Social */}
-          <div>
-            <h4 className="font-semibold mb-4">Connect</h4>
-            <div className="flex gap-4">
-              <a href="#" className="w-10 h-10 glass-card flex items-center justify-center hover:bg-white/10 transition-colors">
-                <Twitter className="w-5 h-5" />
-              </a>
-              <a href="#" className="w-10 h-10 glass-card flex items-center justify-center hover:bg-white/10 transition-colors">
-                <Send className="w-5 h-5" />
-              </a>
-              <a href="#" className="w-10 h-10 glass-card flex items-center justify-center hover:bg-white/10 transition-colors">
-                <Github className="w-5 h-5" />
-              </a>
+            <div className="flex items-center gap-3">
+              {socialLinks.map((social, index) => (
+                <a
+                  key={index}
+                  href={social.href}
+                  aria-label={social.label}
+                  className="w-10 h-10 glass-card flex items-center justify-center hover:bg-white/10 hover:border-purple-500/30 transition-all duration-200 group"
+                >
+                  <social.icon className="w-5 h-5 text-muted-foreground group-hover:text-foreground transition-colors" />
+                </a>
+              ))}
             </div>
+          </div>
+
+          {/* Explore Links */}
+          <div>
+            <h4 className="font-semibold mb-4 text-foreground">Explore</h4>
+            <ul className="space-y-3">
+              {footerLinks.explore.map((link, index) => (
+                <li key={index}>
+                  <a
+                    href={link.href}
+                    className="text-muted-foreground hover:text-foreground transition-colors text-sm"
+                  >
+                    {link.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Resources Links */}
+          <div>
+            <h4 className="font-semibold mb-4 text-foreground">Resources</h4>
+            <ul className="space-y-3">
+              {footerLinks.resources.map((link, index) => (
+                <li key={index}>
+                  <Link
+                    to={link.href}
+                    className="text-muted-foreground hover:text-foreground transition-colors text-sm"
+                  >
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Company Links */}
+          <div>
+            <h4 className="font-semibold mb-4 text-foreground">Company</h4>
+            <ul className="space-y-3">
+              {footerLinks.company.map((link, index) => (
+                <li key={index}>
+                  <a
+                    href={link.href}
+                    className="text-muted-foreground hover:text-foreground transition-colors text-sm"
+                  >
+                    {link.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
-        <div className="border-t border-white/5 mt-8 pt-8 text-center">
+        {/* Bottom Bar */}
+        <div className="border-t border-white/5 mt-12 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-muted-foreground text-sm">
-            © 2024 RT Airdrops. All rights reserved.
+            © {currentYear} RT Airdrops. All rights reserved.
           </p>
+          <div className="flex items-center gap-6 text-sm text-muted-foreground">
+            <a href="/privacy" className="hover:text-foreground transition-colors">Privacy</a>
+            <a href="/terms" className="hover:text-foreground transition-colors">Terms</a>
+            <a href="/cookies" className="hover:text-foreground transition-colors">Cookies</a>
+          </div>
         </div>
       </div>
     </footer>

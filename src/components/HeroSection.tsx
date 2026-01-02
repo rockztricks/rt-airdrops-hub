@@ -1,70 +1,114 @@
-import { ArrowRight, Sparkles, TrendingUp, Shield } from "lucide-react";
+import { Search, SlidersHorizontal, TrendingUp, Users, Gift, Target } from "lucide-react";
+import { useState } from "react";
 
 const HeroSection = () => {
-  return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
-      {/* Background Effects */}
-      <div className="absolute inset-0 bg-hero-gradient opacity-50" />
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl animate-pulse-glow" />
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl animate-pulse-glow" style={{ animationDelay: "1s" }} />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-pink-500/10 rounded-full blur-3xl" />
+  const [searchQuery, setSearchQuery] = useState("");
+  const [showFilters, setShowFilters] = useState(false);
 
+  const stats = [
+    { icon: TrendingUp, value: "150+", label: "Active Airdrops", color: "from-emerald-500 to-teal-500" },
+    { icon: Users, value: "52K+", label: "Total Users", color: "from-blue-500 to-cyan-500" },
+    { icon: Gift, value: "$2.5M+", label: "Rewards Distributed", color: "from-purple-500 to-pink-500" },
+    { icon: Target, value: "94%", label: "Success Rate", color: "from-orange-500 to-red-500" },
+  ];
+
+  return (
+    <section className="relative pt-32 pb-16 overflow-hidden">
       <div className="container mx-auto px-4 relative z-10">
-        <div className="text-center max-w-4xl mx-auto">
+        <div className="text-center max-w-4xl mx-auto mb-12">
           {/* Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-2 glass-card mb-8 animate-float">
-            <Sparkles className="w-4 h-4 text-purple-400" />
-            <span className="text-sm text-muted-foreground">Discover the Latest Crypto Airdrops</span>
+          <div className="inline-flex items-center gap-2 px-4 py-2 glass-card mb-6">
+            <span className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
+            <span className="text-sm text-muted-foreground">Live Airdrops Available Now</span>
           </div>
 
           {/* Headline */}
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold mb-6 leading-tight">
-            Claim Free{" "}
-            <span className="gradient-text">Crypto Tokens</span>
-            <br />
-            Before Anyone Else
+            Discover{" "}
+            <span className="bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent animate-gradient bg-[length:200%_auto]">
+              Premium Airdrops
+            </span>
           </h1>
 
           {/* Subheadline */}
           <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto">
-            Stay ahead of the curve with curated airdrop opportunities. We verify, you claim. 
-            Never miss another life-changing airdrop.
+            Earn free crypto from verified airdrops. We curate the best opportunities so you never miss out on life-changing rewards.
           </p>
 
-          {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
-            <button className="glow-button flex items-center gap-2 text-lg px-8 py-4">
-              Explore Airdrops
-              <ArrowRight className="w-5 h-5" />
-            </button>
-            <button className="glass-card-hover px-8 py-4 font-semibold flex items-center gap-2">
-              Learn More
-            </button>
+          {/* Advanced Search Bar */}
+          <div className="max-w-3xl mx-auto mb-12">
+            <div className="glass-card p-2 flex flex-col sm:flex-row items-stretch gap-2">
+              <div className="relative flex-1">
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
+                <input
+                  type="text"
+                  placeholder="Search airdrops by name, network, or category..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="w-full pl-12 pr-4 py-4 bg-transparent border-none focus:outline-none text-foreground placeholder:text-muted-foreground"
+                />
+              </div>
+              <button
+                onClick={() => setShowFilters(!showFilters)}
+                className={`flex items-center justify-center gap-2 px-4 py-3 rounded-lg transition-all duration-200 ${
+                  showFilters ? "bg-primary text-primary-foreground" : "glass-card hover:bg-white/10"
+                }`}
+              >
+                <SlidersHorizontal className="w-5 h-5" />
+                <span className="hidden sm:inline">Filters</span>
+              </button>
+              <button className="glow-button whitespace-nowrap">
+                Search
+              </button>
+            </div>
+
+            {/* Filter Dropdown */}
+            {showFilters && (
+              <div className="glass-card mt-2 p-4 grid grid-cols-2 md:grid-cols-4 gap-4">
+                <select className="bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-primary/50">
+                  <option value="">All Networks</option>
+                  <option value="ethereum">Ethereum</option>
+                  <option value="bsc">BSC</option>
+                  <option value="polygon">Polygon</option>
+                  <option value="arbitrum">Arbitrum</option>
+                </select>
+                <select className="bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-primary/50">
+                  <option value="">All Categories</option>
+                  <option value="defi">DeFi</option>
+                  <option value="gaming">Gaming</option>
+                  <option value="nft">NFT</option>
+                  <option value="ai">AI</option>
+                </select>
+                <select className="bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-primary/50">
+                  <option value="">Any Reward</option>
+                  <option value="0-100">$0 - $100</option>
+                  <option value="100-500">$100 - $500</option>
+                  <option value="500+">$500+</option>
+                </select>
+                <select className="bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-primary/50">
+                  <option value="">All Status</option>
+                  <option value="live">Live</option>
+                  <option value="upcoming">Upcoming</option>
+                  <option value="ending">Ending Soon</option>
+                </select>
+              </div>
+            )}
           </div>
 
-          {/* Stats */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl mx-auto">
-            <div className="glass-card p-6 text-center">
-              <div className="flex items-center justify-center gap-2 mb-2">
-                <TrendingUp className="w-5 h-5 text-emerald-400" />
-                <span className="text-3xl font-bold">150+</span>
+          {/* Stats Grid */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            {stats.map((stat, index) => (
+              <div
+                key={index}
+                className="glass-card-hover p-6 group"
+              >
+                <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${stat.color} flex items-center justify-center mb-4 mx-auto group-hover:scale-110 transition-transform duration-300 shadow-lg`}>
+                  <stat.icon className="w-6 h-6 text-white" />
+                </div>
+                <div className="text-3xl font-bold mb-1">{stat.value}</div>
+                <div className="text-muted-foreground text-sm">{stat.label}</div>
               </div>
-              <p className="text-muted-foreground text-sm">Active Airdrops</p>
-            </div>
-            <div className="glass-card p-6 text-center">
-              <div className="flex items-center justify-center gap-2 mb-2">
-                <Shield className="w-5 h-5 text-blue-400" />
-                <span className="text-3xl font-bold">$2.5M+</span>
-              </div>
-              <p className="text-muted-foreground text-sm">Value Distributed</p>
-            </div>
-            <div className="glass-card p-6 text-center">
-              <div className="flex items-center justify-center gap-2 mb-2">
-                <Sparkles className="w-5 h-5 text-purple-400" />
-                <span className="text-3xl font-bold">50K+</span>
-              </div>
-              <p className="text-muted-foreground text-sm">Happy Users</p>
-            </div>
+            ))}
           </div>
         </div>
       </div>
