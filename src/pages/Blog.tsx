@@ -1,80 +1,178 @@
+import { useState, useMemo } from "react";
+import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import BlogCard from "@/components/BlogCard";
+import FloatingParticles from "@/components/FloatingParticles";
 import { blogPosts } from "@/data/blogPosts";
-import { Search } from "lucide-react";
-import { useState } from "react";
+import { Search, ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
+
+const ITEMS_PER_PAGE = 9;
 
 const Blog = () => {
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("all");
+  const [currentPage, setCurrentPage] = useState(1);
 
-  const categories = ["all", ...new Set(blogPosts.map((post) => post.category))];
+  const filteredPosts = useMemo(() => {
+    if (!searchQuery.trim()) return blogPosts;
+    const query = searchQuery.toLowerCase();
+    return blogPosts.filter(
+      (post) =>
+        post.title.toLowerCase().includes(query) ||
+        post.excerpt.toLowerCase().includes(query) ||
+        post.category.toLowerCase().includes(query) ||
+        post.tags.some((tag) => tag.toLowerCase().includes(query))
+    );
+  }, [searchQuery]);
 
-  const filteredPosts = blogPosts.filter((post) => {
-    const matchesSearch = post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                          post.excerpt.toLowerCase().includes(searchQuery.toLowerCase());
-    const matchesCategory = selectedCategory === "all" || post.category === selectedCategory;
-    return matchesSearch && matchesCategory;
-  });
+  const totalPages = Math.ceil(filteredPosts.length / ITEMS_PER_PAGE);
+
+  const paginatedPosts = useMemo(() => {
+    const start = (currentPage - 1) * ITEMS_PER_PAGE;
+    return filteredPosts.slice(start, start + ITEMS_PER_PAGE);
+  }, [filteredPosts, currentPage]);
+
+  const goToPage = (page: number) => {
+    if (page >= 1 && page <= totalPages) {
+      setCurrentPage(page);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  const getPageNumbers = () => {
+    const pages: (number | string)[] = [];
+    if (totalPages <= 5) {
+      for (let i = 1; i <= totalPages; i++) pages.push(i);
+    } else {
+      if (currentPage <= 3) {
+        pages.push(1, 2, 3, "...", totalPages);
+      } else if (currentPage >= totalPages - 2) {
+        pages.push(1, "...", totalPages - 2, totalPages - 1, totalPages);
+      } else {
+        pages.push(1, "...", currentPage, "...", totalPages);
+      }
+    }
+    return pages;
+  };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background relative">
+      <FloatingParticles />
       <Header />
-      <main className="pt-24 pb-20">
+      <main className="pt-24 pb-20 relative z-10">
         <div className="container mx-auto px-4">
           {/* Header */}
-          <div className="text-center mb-12">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">
-              Airdrop <span className="gradient-text">Insights</span>
-            </h1>
-            <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
-              Stay informed with the latest guides, strategies, and analysis on cryptocurrency airdrops.
+          <div className="mb-12">
+            <Link
+              to="/"
+              className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors mb-6 group"
+            >
+              <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+              Back to Home
+            </Link>
+
+            <div className="text-center">
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-4">
+                <span className="gradient-text">Blog</span>
+              </h1>
+              <p className="text-muted-foreground text-lg md:text-xl max-w-2xl mx-auto">
+                Latest crypto airdrop insights, guides, and market analysis
+              </p>
+            </div>
+          </div>
+
+          {/* Hero Search */}
+          <div className="max-w-2xl mx-auto mb-12">
+            <div className="glass-card p-2">
+              <div className="relative">
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
+                <input
+                  type="text"
+                  placeholder="Search articles by title, category, or tag..."
+                  value={searchQuery}
+                  onChange={(e) => {
+                    setSearchQuery(e.target.value);
+                    setCurrentPage(1);
+                  }}
+                  className="w-full pl-12 pr-4 py-4 bg-transparent border-none focus:outline-none text-foreground placeholder:text-muted-foreground"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Results Count */}
+          <div className="mb-8">
+            <p className="text-muted-foreground">
+              {filteredPosts.length} article{filteredPosts.length !== 1 ? "s" : ""} found
+              {searchQuery && ` for "${searchQuery}"`}
             </p>
           </div>
 
-          {/* Filters */}
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-10">
-            {/* Search */}
-            <div className="relative w-full sm:w-auto">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
-              <input
-                type="text"
-                placeholder="Search articles..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full sm:w-80 pl-10 pr-4 py-3 glass-card bg-card/40 border-white/10 focus:border-primary/50 focus:outline-none transition-colors rounded-xl"
-              />
-            </div>
-
-            {/* Categories */}
-            <div className="flex items-center gap-2 flex-wrap justify-center">
-              {categories.map((category) => (
-                <button
-                  key={category}
-                  onClick={() => setSelectedCategory(category)}
-                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
-                    selectedCategory === category
-                      ? "bg-primary text-primary-foreground"
-                      : "glass-card hover:bg-white/10"
-                  }`}
-                >
-                  {category.charAt(0).toUpperCase() + category.slice(1)}
-                </button>
+          {/* Blog Grid */}
+          {paginatedPosts.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+              {paginatedPosts.map((post) => (
+                <BlogCard key={post.id} post={post} />
               ))}
             </div>
-          </div>
+          ) : (
+            <div className="text-center py-16">
+              <div className="text-6xl mb-4">📭</div>
+              <h3 className="text-xl font-semibold mb-2">No articles found</h3>
+              <p className="text-muted-foreground">
+                Try adjusting your search terms or browse all articles.
+              </p>
+              <button
+                onClick={() => setSearchQuery("")}
+                className="mt-4 px-6 py-2 glass-card hover:bg-white/10 transition-colors"
+              >
+                Clear Search
+              </button>
+            </div>
+          )}
 
-          {/* Blog Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredPosts.map((post) => (
-              <BlogCard key={post.id} post={post} />
-            ))}
-          </div>
+          {/* Pagination */}
+          {totalPages > 1 && (
+            <div className="flex items-center justify-center gap-2">
+              <button
+                onClick={() => goToPage(currentPage - 1)}
+                disabled={currentPage === 1}
+                className="flex items-center gap-1 px-4 py-2 glass-card disabled:opacity-50 disabled:cursor-not-allowed hover:bg-white/10 transition-colors"
+              >
+                <ChevronLeft className="w-4 h-4" />
+                <span className="hidden sm:inline">Previous</span>
+              </button>
 
-          {filteredPosts.length === 0 && (
-            <div className="text-center py-12">
-              <p className="text-muted-foreground">No articles found matching your criteria.</p>
+              <div className="flex items-center gap-1">
+                {getPageNumbers().map((page, index) =>
+                  page === "..." ? (
+                    <span key={index} className="px-3 py-2 text-muted-foreground">
+                      ...
+                    </span>
+                  ) : (
+                    <button
+                      key={index}
+                      onClick={() => goToPage(page as number)}
+                      className={`w-10 h-10 rounded-lg font-medium transition-all duration-200 ${
+                        currentPage === page
+                          ? "bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 text-white shadow-lg"
+                          : "glass-card hover:bg-white/10"
+                      }`}
+                    >
+                      {page}
+                    </button>
+                  )
+                )}
+              </div>
+
+              <button
+                onClick={() => goToPage(currentPage + 1)}
+                disabled={currentPage === totalPages}
+                className="flex items-center gap-1 px-4 py-2 glass-card disabled:opacity-50 disabled:cursor-not-allowed hover:bg-white/10 transition-colors"
+              >
+                <span className="hidden sm:inline">Next</span>
+                <ChevronRight className="w-4 h-4" />
+              </button>
             </div>
           )}
         </div>
