@@ -36,10 +36,7 @@ const BlogPost = () => {
   const [isBookmarked, setIsBookmarked] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  // Scroll to top on load
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }, [slug]);
+  // ScrollToTop component handles scroll behavior globally
 
   const handleLike = () => {
     setIsLiked(!isLiked);
