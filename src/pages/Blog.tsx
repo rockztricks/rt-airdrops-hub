@@ -111,8 +111,8 @@ const Blog = () => {
           {/* Blog Grid */}
           {paginatedPosts.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-              {paginatedPosts.map((post) => (
-                <BlogCard key={post.id} post={post} />
+              {paginatedPosts.map((post, index) => (
+                <BlogCard key={post.id} post={post} index={index} />
               ))}
             </div>
           ) : (
