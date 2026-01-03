@@ -1,21 +1,80 @@
 import { useParams, Link } from "react-router-dom";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import { useEffect, useState } from "react";
 import FloatingParticles from "@/components/FloatingParticles";
 import BlogCard from "@/components/BlogCard";
 import { getPostBySlug, getRelatedPosts } from "@/data/blogPosts";
-import { ArrowLeft, Calendar, Clock, Eye, Share2, Twitter, Send, Tag } from "lucide-react";
+import { 
+  ArrowLeft, 
+  Calendar, 
+  Clock, 
+  Eye, 
+  Heart,
+  Bookmark,
+  Share2, 
+  Twitter, 
+  Facebook,
+  Linkedin,
+  Link as LinkIcon,
+  Tag,
+  Check
+} from "lucide-react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { toast } from "sonner";
 
 const BlogPost = () => {
   const { slug } = useParams<{ slug: string }>();
   const post = getPostBySlug(slug || "");
-  const relatedPosts = getRelatedPosts(slug || "", 3);
+  const relatedPosts = getRelatedPosts(slug || "", 4);
+  
+  const [isLiked, setIsLiked] = useState(false);
+  const [likeCount, setLikeCount] = useState(142);
+  const [isBookmarked, setIsBookmarked] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  // Scroll to top on load
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [slug]);
+
+  const handleLike = () => {
+    setIsLiked(!isLiked);
+    setLikeCount(prev => isLiked ? prev - 1 : prev + 1);
+  };
+
+  const handleCopyLink = () => {
+    navigator.clipboard.writeText(window.location.href);
+    setCopied(true);
+    toast.success("Link copied to clipboard!");
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  const shareLinks = {
+    twitter: `https://twitter.com/intent/tweet?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(post?.title || "")}`,
+    facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`,
+    linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(window.location.href)}`,
+  };
 
   if (!post) {
     return (
       <div className="min-h-screen bg-background relative">
         <FloatingParticles />
-        <Header />
+        {/* Sticky Header */}
+        <header className="fixed top-0 left-0 right-0 z-50 glass-card border-t-0 border-l-0 border-r-0 rounded-none">
+          <div className="container mx-auto px-4 py-4">
+            <Link
+              to="/blog"
+              className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors group"
+            >
+              <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+              Back to Blog
+            </Link>
+          </div>
+        </header>
         <main className="pt-24 pb-20 relative z-10">
           <div className="container mx-auto px-4 text-center">
             <div className="text-8xl mb-6">📄</div>
@@ -29,7 +88,6 @@ const BlogPost = () => {
             </Link>
           </div>
         </main>
-        <Footer />
       </div>
     );
   }
@@ -38,50 +96,57 @@ const BlogPost = () => {
     return content
       .split("\n")
       .map((line, index) => {
+        // H2 headings
         if (line.startsWith("## ")) {
           return (
-            <h2 key={index} className="text-2xl md:text-3xl font-bold mt-10 mb-4 gradient-text">
+            <h2 key={index} className="text-2xl md:text-3xl font-bold mt-12 mb-6 text-foreground">
               {line.replace("## ", "")}
             </h2>
           );
         }
+        // H3 headings
         if (line.startsWith("### ")) {
           return (
-            <h3 key={index} className="text-xl font-semibold mt-8 mb-3 text-foreground">
+            <h3 key={index} className="text-xl md:text-2xl font-semibold mt-8 mb-4 text-foreground">
               {line.replace("### ", "")}
             </h3>
           );
         }
+        // Bold list items
         if (line.startsWith("- **")) {
           const match = line.match(/- \*\*(.+?)\*\*:?\s*(.*)/);
           if (match) {
             return (
-              <p key={index} className="pl-4 border-l-2 border-primary/50 my-2">
+              <li key={index} className="ml-6 my-3 list-disc marker:text-primary">
                 <strong className="text-foreground">{match[1]}:</strong>{" "}
                 <span className="text-muted-foreground">{match[2]}</span>
-              </p>
+              </li>
             );
           }
         }
+        // Regular list items
         if (line.startsWith("- ")) {
           return (
-            <li key={index} className="text-muted-foreground ml-6 my-1 list-disc">
+            <li key={index} className="text-muted-foreground ml-6 my-2 list-disc marker:text-primary">
               {line.replace("- ", "")}
             </li>
           );
         }
+        // Numbered list items
         if (line.match(/^\d+\./)) {
           return (
-            <li key={index} className="text-muted-foreground ml-6 my-1 list-decimal">
+            <li key={index} className="text-muted-foreground ml-6 my-2 list-decimal marker:text-primary marker:font-semibold">
               {line.replace(/^\d+\.\s*/, "")}
             </li>
           );
         }
+        // Empty lines
         if (line.trim() === "") {
           return null;
         }
+        // Regular paragraphs
         return (
-          <p key={index} className="text-muted-foreground my-4 leading-relaxed">
+          <p key={index} className="text-muted-foreground my-4 leading-relaxed text-lg">
             {line}
           </p>
         );
@@ -92,92 +157,332 @@ const BlogPost = () => {
   return (
     <div className="min-h-screen bg-background relative">
       <FloatingParticles />
-      <Header />
-      <main className="pt-24 pb-20 relative z-10">
-        <article className="container mx-auto px-4">
-          {/* Back Link */}
+      
+      {/* Sticky Header */}
+      <header className="fixed top-0 left-0 right-0 z-50 glass-card border-t-0 border-l-0 border-r-0 rounded-none">
+        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <Link
             to="/blog"
-            className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors mb-8 group"
+            className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors group"
           >
             <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
             Back to Blog
           </Link>
+          
+          {/* Header Actions */}
+          <div className="flex items-center gap-2">
+            <button
+              onClick={handleLike}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full transition-all duration-300 ${
+                isLiked
+                  ? "bg-pink-500/20 text-pink-400 border border-pink-500/30"
+                  : "glass-card text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              <Heart className={`w-4 h-4 ${isLiked ? "fill-current" : ""}`} />
+              <span className="text-sm font-medium">{likeCount}</span>
+            </button>
+            
+            <button
+              onClick={() => setIsBookmarked(!isBookmarked)}
+              className={`p-2 rounded-full transition-all duration-300 ${
+                isBookmarked
+                  ? "bg-primary/20 text-primary border border-primary/30"
+                  : "glass-card text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              <Bookmark className={`w-4 h-4 ${isBookmarked ? "fill-current" : ""}`} />
+            </button>
 
-          {/* Header */}
-          <div className="max-w-4xl mx-auto mb-12">
-            <span className="inline-block px-4 py-1.5 bg-primary/20 text-primary text-sm font-semibold rounded-full mb-6">
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button className="p-2 rounded-full glass-card text-muted-foreground hover:text-foreground transition-all duration-300">
+                  <Share2 className="w-4 h-4" />
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="glass-card border-white/10 min-w-[160px]">
+                <DropdownMenuItem asChild>
+                  <a 
+                    href={shareLinks.facebook} 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 cursor-pointer"
+                  >
+                    <Facebook className="w-4 h-4 text-blue-500" />
+                    Facebook
+                  </a>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <a 
+                    href={shareLinks.twitter} 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 cursor-pointer"
+                  >
+                    <Twitter className="w-4 h-4 text-sky-400" />
+                    Twitter
+                  </a>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <a 
+                    href={shareLinks.linkedin} 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 cursor-pointer"
+                  >
+                    <Linkedin className="w-4 h-4 text-blue-600" />
+                    LinkedIn
+                  </a>
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={handleCopyLink} className="flex items-center gap-2 cursor-pointer">
+                  {copied ? (
+                    <>
+                      <Check className="w-4 h-4 text-emerald-400" />
+                      Copied!
+                    </>
+                  ) : (
+                    <>
+                      <LinkIcon className="w-4 h-4" />
+                      Copy Link
+                    </>
+                  )}
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+        </div>
+      </header>
+
+      {/* Featured Image - Full Width Hero */}
+      <div className="relative h-96 w-full pt-16">
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-600/40 via-purple-600/40 to-pink-600/40 flex items-center justify-center">
+          <span className="text-9xl animate-float">{post.featuredImage}</span>
+        </div>
+        {/* Gradient Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-transparent to-transparent" />
+      </div>
+
+      <main className="relative z-10 -mt-32">
+        <article className="container mx-auto px-4">
+          {/* Post Header */}
+          <div className="max-w-4xl mx-auto">
+            {/* Category Badge */}
+            <span className="inline-block px-4 py-1.5 bg-primary/20 text-primary text-sm font-semibold rounded-full mb-6 border border-primary/30">
               {post.category}
             </span>
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 leading-tight">
+            
+            {/* Title */}
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 leading-tight gradient-text">
               {post.title}
             </h1>
 
-            {/* Meta */}
-            <div className="flex flex-wrap items-center gap-6 text-muted-foreground mb-6">
+            {/* Author Info */}
+            <div className="flex flex-wrap items-center gap-6 mb-8">
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center text-xl">
                   {post.authorAvatar}
                 </div>
                 <div>
-                  <div className="font-medium text-foreground">{post.author}</div>
-                  <div className="text-sm">Author</div>
+                  <div className="font-semibold text-foreground">{post.author}</div>
+                  <div className="text-sm text-muted-foreground">Author</div>
                 </div>
               </div>
-              <span className="flex items-center gap-1.5">
-                <Calendar className="w-4 h-4" />
-                {post.date}
-              </span>
-              <span className="flex items-center gap-1.5">
-                <Clock className="w-4 h-4" />
-                {post.readTime}
-              </span>
-              <span className="flex items-center gap-1.5">
-                <Eye className="w-4 h-4" />
-                {post.views} views
-              </span>
-            </div>
-
-            {/* Tags */}
-            <div className="flex flex-wrap items-center gap-2">
-              <Tag className="w-4 h-4 text-muted-foreground" />
-              {post.tags.map((tag, index) => (
-                <span
-                  key={index}
-                  className="px-3 py-1 bg-white/5 rounded-full text-xs text-muted-foreground"
-                >
-                  #{tag}
+              
+              {/* Meta Info */}
+              <div className="flex flex-wrap items-center gap-4 text-muted-foreground">
+                <span className="flex items-center gap-1.5">
+                  <Calendar className="w-4 h-4" />
+                  {post.date}
                 </span>
-              ))}
+                <span className="flex items-center gap-1.5">
+                  <Clock className="w-4 h-4" />
+                  {post.readTime}
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <Eye className="w-4 h-4" />
+                  {post.views} views
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <Heart className="w-4 h-4" />
+                  {likeCount} likes
+                </span>
+              </div>
             </div>
-          </div>
 
-          {/* Featured Image */}
-          <div className="max-w-4xl mx-auto mb-12">
-            <div className="aspect-video rounded-2xl bg-gradient-to-br from-blue-600/30 via-purple-600/30 to-pink-600/30 flex items-center justify-center text-8xl glass-card overflow-hidden">
-              <span className="animate-float">{post.featuredImage}</span>
+            {/* Action Buttons (Mobile) */}
+            <div className="flex items-center gap-3 mb-8 md:hidden">
+              <button
+                onClick={handleLike}
+                className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-all duration-300 ${
+                  isLiked
+                    ? "bg-pink-500/20 text-pink-400 border border-pink-500/30"
+                    : "glass-card text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <Heart className={`w-5 h-5 ${isLiked ? "fill-current" : ""}`} />
+                Like
+              </button>
+              
+              <button
+                onClick={() => setIsBookmarked(!isBookmarked)}
+                className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-all duration-300 ${
+                  isBookmarked
+                    ? "bg-primary/20 text-primary border border-primary/30"
+                    : "glass-card text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <Bookmark className={`w-5 h-5 ${isBookmarked ? "fill-current" : ""}`} />
+                Save
+              </button>
+
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <button className="flex items-center gap-2 px-4 py-2 rounded-lg glass-card text-muted-foreground hover:text-foreground transition-all duration-300">
+                    <Share2 className="w-5 h-5" />
+                    Share
+                  </button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="start" className="glass-card border-white/10 min-w-[160px]">
+                  <DropdownMenuItem asChild>
+                    <a 
+                      href={shareLinks.facebook} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 cursor-pointer"
+                    >
+                      <Facebook className="w-4 h-4 text-blue-500" />
+                      Facebook
+                    </a>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild>
+                    <a 
+                      href={shareLinks.twitter} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 cursor-pointer"
+                    >
+                      <Twitter className="w-4 h-4 text-sky-400" />
+                      Twitter
+                    </a>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild>
+                    <a 
+                      href={shareLinks.linkedin} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 cursor-pointer"
+                    >
+                      <Linkedin className="w-4 h-4 text-blue-600" />
+                      LinkedIn
+                    </a>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={handleCopyLink} className="flex items-center gap-2 cursor-pointer">
+                    {copied ? (
+                      <>
+                        <Check className="w-4 h-4 text-emerald-400" />
+                        Copied!
+                      </>
+                    ) : (
+                      <>
+                        <LinkIcon className="w-4 h-4" />
+                        Copy Link
+                      </>
+                    )}
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
             </div>
           </div>
 
           {/* Content */}
           <div className="max-w-3xl mx-auto">
-            <div className="prose prose-invert prose-lg max-w-none">
+            <div className="prose prose-lg max-w-none">
               {renderContent(post.content)}
             </div>
 
-            {/* Share */}
+            {/* Tags Section */}
             <div className="mt-12 pt-8 border-t border-white/10">
-              <div className="flex items-center justify-between flex-wrap gap-4">
-                <span className="text-lg font-semibold">Share this article</span>
+              <div className="flex flex-wrap items-center gap-3">
+                <Tag className="w-5 h-5 text-muted-foreground" />
+                {post.tags.map((tag, index) => (
+                  <span
+                    key={index}
+                    className="px-4 py-2 bg-white/5 hover:bg-white/10 rounded-full text-sm text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                  >
+                    #{tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Author Bio Card */}
+            <div className="mt-12 glass-card p-6 md:p-8">
+              <div className="flex flex-col md:flex-row items-start gap-6">
+                <div className="w-20 h-20 rounded-full bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 flex items-center justify-center text-4xl shrink-0">
+                  {post.authorAvatar}
+                </div>
+                <div className="flex-1">
+                  <div className="flex items-center gap-3 mb-2">
+                    <h3 className="text-xl font-bold text-foreground">{post.author}</h3>
+                    <span className="px-2 py-0.5 bg-primary/20 text-primary text-xs font-medium rounded-full">
+                      Author
+                    </span>
+                  </div>
+                  <p className="text-muted-foreground leading-relaxed mb-4">
+                    Crypto researcher and airdrop specialist with over 5 years of experience in the blockchain space. 
+                    Passionate about helping others navigate the complex world of cryptocurrency and maximize their earning potential through airdrops and DeFi strategies.
+                  </p>
+                  <div className="flex items-center gap-3">
+                    <button className="px-4 py-2 bg-primary/20 text-primary rounded-lg text-sm font-medium hover:bg-primary/30 transition-colors">
+                      Follow
+                    </button>
+                    <button className="px-4 py-2 glass-card text-muted-foreground hover:text-foreground rounded-lg text-sm font-medium transition-colors">
+                      View Profile
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Share Section */}
+            <div className="mt-8 p-6 glass-card">
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+                <span className="text-lg font-semibold text-foreground">Enjoyed this article? Share it!</span>
                 <div className="flex items-center gap-3">
-                  <button className="w-10 h-10 glass-card flex items-center justify-center hover:bg-white/10 hover:border-purple-500/30 transition-all duration-200 group">
-                    <Twitter className="w-5 h-5 text-muted-foreground group-hover:text-foreground" />
-                  </button>
-                  <button className="w-10 h-10 glass-card flex items-center justify-center hover:bg-white/10 hover:border-purple-500/30 transition-all duration-200 group">
-                    <Send className="w-5 h-5 text-muted-foreground group-hover:text-foreground" />
-                  </button>
-                  <button className="w-10 h-10 glass-card flex items-center justify-center hover:bg-white/10 hover:border-purple-500/30 transition-all duration-200 group">
-                    <Share2 className="w-5 h-5 text-muted-foreground group-hover:text-foreground" />
+                  <a 
+                    href={shareLinks.facebook}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-10 h-10 glass-card flex items-center justify-center hover:bg-blue-500/20 hover:border-blue-500/30 transition-all duration-200 group rounded-lg"
+                  >
+                    <Facebook className="w-5 h-5 text-muted-foreground group-hover:text-blue-400" />
+                  </a>
+                  <a 
+                    href={shareLinks.twitter}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-10 h-10 glass-card flex items-center justify-center hover:bg-sky-500/20 hover:border-sky-500/30 transition-all duration-200 group rounded-lg"
+                  >
+                    <Twitter className="w-5 h-5 text-muted-foreground group-hover:text-sky-400" />
+                  </a>
+                  <a 
+                    href={shareLinks.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-10 h-10 glass-card flex items-center justify-center hover:bg-blue-600/20 hover:border-blue-600/30 transition-all duration-200 group rounded-lg"
+                  >
+                    <Linkedin className="w-5 h-5 text-muted-foreground group-hover:text-blue-500" />
+                  </a>
+                  <button
+                    onClick={handleCopyLink}
+                    className="w-10 h-10 glass-card flex items-center justify-center hover:bg-white/10 hover:border-white/20 transition-all duration-200 group rounded-lg"
+                  >
+                    {copied ? (
+                      <Check className="w-5 h-5 text-emerald-400" />
+                    ) : (
+                      <LinkIcon className="w-5 h-5 text-muted-foreground group-hover:text-foreground" />
+                    )}
                   </button>
                 </div>
               </div>
@@ -187,19 +492,18 @@ const BlogPost = () => {
 
         {/* Related Posts */}
         {relatedPosts.length > 0 && (
-          <section className="container mx-auto px-4 mt-20">
+          <section className="container mx-auto px-4 mt-20 pb-20">
             <h2 className="text-2xl md:text-3xl font-bold mb-8">
               Related <span className="gradient-text">Articles</span>
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {relatedPosts.map((relatedPost) => (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {relatedPosts.slice(0, 2).map((relatedPost) => (
                 <BlogCard key={relatedPost.id} post={relatedPost} />
               ))}
             </div>
           </section>
         )}
       </main>
-      <Footer />
     </div>
   );
 };
