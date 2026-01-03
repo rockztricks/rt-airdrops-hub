@@ -27,13 +27,31 @@ const statusConfig = {
   hot: { label: "Hot", icon: Flame, class: "bg-red-500/20 text-red-400 border-red-500/30" },
 };
 
-const AirdropCard = ({ airdrop }: AirdropCardProps) => {
+interface AirdropCardPropsWithIndex extends AirdropCardProps {
+  index?: number;
+}
+
+const AirdropCard = ({ airdrop, index = 0 }: AirdropCardPropsWithIndex) => {
   const [isBookmarked, setIsBookmarked] = useState(false);
+  const [justBookmarked, setJustBookmarked] = useState(false);
   const status = statusConfig[airdrop.status];
   const StatusIcon = status.icon;
 
+  const handleBookmark = () => {
+    setIsBookmarked(!isBookmarked);
+    if (!isBookmarked) {
+      setJustBookmarked(true);
+      setTimeout(() => setJustBookmarked(false), 300);
+    }
+  };
+
+  const isLive = airdrop.status === "live";
+
   return (
-    <div className="group relative glass-card overflow-hidden transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl hover:shadow-purple-500/10 hover:border-purple-500/30">
+    <div 
+      className="group relative glass-card card-premium overflow-hidden transition-all duration-500 hover:scale-[1.02] hover:border-purple-500/30 animate-fade-in-up opacity-0"
+      style={{ animationDelay: `${index * 100}ms`, animationFillMode: 'forwards' }}
+    >
       {/* Featured Image */}
       <div className="relative h-44 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-blue-600/30 via-purple-600/30 to-pink-600/30 flex items-center justify-center text-6xl transition-transform duration-500 group-hover:scale-110">
@@ -42,21 +60,21 @@ const AirdropCard = ({ airdrop }: AirdropCardProps) => {
         <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent" />
         
         {/* Status Badge */}
-        <div className={`absolute top-3 left-3 flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border ${status.class}`}>
-          <StatusIcon className="w-3.5 h-3.5" />
+        <div className={`absolute top-3 left-3 flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border ${status.class} ${isLive ? 'animate-status-pulse' : ''}`}>
+          <StatusIcon className={`w-3.5 h-3.5 ${isLive ? 'animate-pulse' : ''}`} />
           {status.label}
         </div>
 
         {/* Bookmark Button */}
         <button
-          onClick={() => setIsBookmarked(!isBookmarked)}
+          onClick={handleBookmark}
           className={`absolute top-3 right-3 w-9 h-9 rounded-full flex items-center justify-center transition-all duration-300 ${
             isBookmarked
               ? "bg-primary text-primary-foreground"
               : "bg-black/40 backdrop-blur-sm text-white/70 hover:text-white hover:bg-black/60"
-          }`}
+          } ${justBookmarked ? 'animate-bookmark-pop' : ''}`}
         >
-          <Bookmark className={`w-4 h-4 ${isBookmarked ? "fill-current" : ""}`} />
+          <Bookmark className={`w-4 h-4 transition-all duration-300 ${isBookmarked ? "fill-current" : ""}`} />
         </button>
       </div>
 

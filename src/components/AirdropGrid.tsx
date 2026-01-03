@@ -303,8 +303,8 @@ const AirdropGrid = ({ category }: AirdropGridProps) => {
 
         {/* Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-          {paginatedAirdrops.map((airdrop) => (
-            <AirdropCard key={airdrop.id} airdrop={airdrop} />
+          {paginatedAirdrops.map((airdrop, index) => (
+            <AirdropCard key={airdrop.id} airdrop={airdrop} index={index} />
           ))}
         </div>
 

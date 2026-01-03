@@ -5,14 +5,29 @@ import { BlogPost } from "@/data/blogPosts";
 
 interface BlogCardProps {
   post: BlogPost;
+  index?: number;
 }
 
-const BlogCard = ({ post }: BlogCardProps) => {
+const BlogCard = ({ post, index = 0 }: BlogCardProps) => {
   const [isBookmarked, setIsBookmarked] = useState(false);
+  const [justBookmarked, setJustBookmarked] = useState(false);
+
+  const handleBookmark = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsBookmarked(!isBookmarked);
+    if (!isBookmarked) {
+      setJustBookmarked(true);
+      setTimeout(() => setJustBookmarked(false), 300);
+    }
+  };
 
   return (
     <Link to={`/blog/${post.slug}`} className="group block h-full">
-      <article className="glass-card-hover overflow-hidden h-full flex flex-col transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl hover:shadow-purple-500/10 hover:border-purple-500/30">
+      <article 
+        className="glass-card-hover card-premium overflow-hidden h-full flex flex-col transition-all duration-500 hover:scale-[1.02] hover:border-purple-500/30 animate-fade-in-up opacity-0"
+        style={{ animationDelay: `${index * 100}ms`, animationFillMode: 'forwards' }}
+      >
         {/* Featured Image */}
         <div className="relative h-48 overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-br from-blue-600/30 via-purple-600/30 to-pink-600/30 flex items-center justify-center text-6xl transition-transform duration-500 group-hover:scale-110">
@@ -29,18 +44,14 @@ const BlogCard = ({ post }: BlogCardProps) => {
 
           {/* Bookmark Button */}
           <button
-            onClick={(e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              setIsBookmarked(!isBookmarked);
-            }}
+            onClick={handleBookmark}
             className={`absolute top-3 right-3 w-9 h-9 rounded-full flex items-center justify-center transition-all duration-300 ${
               isBookmarked
                 ? "bg-primary text-primary-foreground"
                 : "bg-black/40 backdrop-blur-sm text-white/70 hover:text-white hover:bg-black/60"
-            }`}
+            } ${justBookmarked ? 'animate-bookmark-pop' : ''}`}
           >
-            <Bookmark className={`w-4 h-4 ${isBookmarked ? "fill-current" : ""}`} />
+            <Bookmark className={`w-4 h-4 transition-all duration-300 ${isBookmarked ? "fill-current" : ""}`} />
           </button>
         </div>
 
