@@ -4,26 +4,43 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import BlogCard from "@/components/BlogCard";
 import FloatingParticles from "@/components/FloatingParticles";
-import { blogPosts } from "@/data/blogPosts";
-import { Search, ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
+import { useBlogPosts } from "@/hooks/useBlogPosts";
+import { Search, ArrowLeft, ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const ITEMS_PER_PAGE = 9;
+
+// Loading skeleton for blog cards
+const BlogCardSkeleton = () => (
+  <div className="glass-card p-4 space-y-4">
+    <Skeleton className="h-40 w-full rounded-lg bg-white/5" />
+    <Skeleton className="h-4 w-20 rounded bg-white/5" />
+    <Skeleton className="h-6 w-full rounded bg-white/5" />
+    <Skeleton className="h-4 w-3/4 rounded bg-white/5" />
+    <div className="flex items-center gap-3">
+      <Skeleton className="h-8 w-8 rounded-full bg-white/5" />
+      <Skeleton className="h-4 w-24 rounded bg-white/5" />
+    </div>
+  </div>
+);
 
 const Blog = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
+  
+  const { posts, isLoading, error, isUsingWordPress } = useBlogPosts();
 
   const filteredPosts = useMemo(() => {
-    if (!searchQuery.trim()) return blogPosts;
+    if (!searchQuery.trim()) return posts;
     const query = searchQuery.toLowerCase();
-    return blogPosts.filter(
+    return posts.filter(
       (post) =>
         post.title.toLowerCase().includes(query) ||
         post.excerpt.toLowerCase().includes(query) ||
         post.category.toLowerCase().includes(query) ||
         post.tags.some((tag) => tag.toLowerCase().includes(query))
     );
-  }, [searchQuery]);
+  }, [searchQuery, posts]);
 
   const totalPages = Math.ceil(filteredPosts.length / ITEMS_PER_PAGE);
 
@@ -78,6 +95,12 @@ const Blog = () => {
               <p className="text-muted-foreground text-base md:text-lg lg:text-xl max-w-2xl mx-auto px-2">
                 Latest crypto airdrop insights, guides, and market analysis
               </p>
+              {isUsingWordPress && (
+                <span className="inline-flex items-center gap-1.5 mt-3 px-3 py-1 text-xs bg-emerald-500/20 text-emerald-400 rounded-full">
+                  <span className="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse" />
+                  Powered by WordPress
+                </span>
+              )}
             </div>
           </div>
 
@@ -100,80 +123,106 @@ const Blog = () => {
             </div>
           </div>
 
-          {/* Results Count */}
-          <div className="mb-6 md:mb-8">
-            <p className="text-muted-foreground text-sm md:text-base">
-              {filteredPosts.length} article{filteredPosts.length !== 1 ? "s" : ""} found
-              {searchQuery && ` for "${searchQuery}"`}
-            </p>
-          </div>
-
-          {/* Blog Grid - 1 col mobile, 2 col tablet, 3 col desktop */}
-          {paginatedPosts.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 mb-8 md:mb-12">
-              {paginatedPosts.map((post, index) => (
-                <BlogCard key={post.id} post={post} index={index} />
-              ))}
-            </div>
-          ) : (
-            <div className="text-center py-12 md:py-16">
-              <div className="text-5xl md:text-6xl mb-4">📭</div>
-              <h3 className="text-lg md:text-xl font-semibold mb-2">No articles found</h3>
-              <p className="text-muted-foreground text-sm md:text-base">
-                Try adjusting your search terms or browse all articles.
-              </p>
-              <button
-                onClick={() => setSearchQuery("")}
-                className="mt-4 px-6 py-2 min-h-[44px] glass-card hover:bg-white/10 transition-colors"
-              >
-                Clear Search
-              </button>
+          {/* Error Message */}
+          {error && (
+            <div className="mb-6 p-4 glass-card border-yellow-500/30 bg-yellow-500/10">
+              <p className="text-yellow-400 text-sm">{error}</p>
             </div>
           )}
 
-          {/* Pagination */}
-          {totalPages > 1 && (
-            <div className="flex items-center justify-center gap-1 sm:gap-2">
-              <button
-                onClick={() => goToPage(currentPage - 1)}
-                disabled={currentPage === 1}
-                className="flex items-center gap-1 px-3 sm:px-4 py-2 min-h-[44px] glass-card disabled:opacity-50 disabled:cursor-not-allowed hover:bg-white/10 transition-colors"
-              >
-                <ChevronLeft className="w-4 h-4" />
-                <span className="hidden sm:inline">Previous</span>
-              </button>
-
-              <div className="flex items-center gap-1">
-                {getPageNumbers().map((page, index) =>
-                  page === "..." ? (
-                    <span key={index} className="px-2 sm:px-3 py-2 text-muted-foreground">
-                      ...
-                    </span>
-                  ) : (
-                    <button
-                      key={index}
-                      onClick={() => goToPage(page as number)}
-                      className={`min-w-[40px] min-h-[44px] w-10 h-10 rounded-lg font-medium transition-all duration-200 ${
-                        currentPage === page
-                          ? "bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 text-white shadow-lg"
-                          : "glass-card hover:bg-white/10"
-                      }`}
-                    >
-                      {page}
-                    </button>
-                  )
-                )}
+          {/* Loading State */}
+          {isLoading ? (
+            <>
+              <div className="mb-6 md:mb-8">
+                <div className="flex items-center gap-2 text-muted-foreground text-sm md:text-base">
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                  Loading articles...
+                </div>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 mb-8 md:mb-12">
+                {[...Array(6)].map((_, i) => (
+                  <BlogCardSkeleton key={i} />
+                ))}
+              </div>
+            </>
+          ) : (
+            <>
+              {/* Results Count */}
+              <div className="mb-6 md:mb-8">
+                <p className="text-muted-foreground text-sm md:text-base">
+                  {filteredPosts.length} article{filteredPosts.length !== 1 ? "s" : ""} found
+                  {searchQuery && ` for "${searchQuery}"`}
+                </p>
               </div>
 
-              <button
-                onClick={() => goToPage(currentPage + 1)}
-                disabled={currentPage === totalPages}
-                className="flex items-center gap-1 px-3 sm:px-4 py-2 min-h-[44px] glass-card disabled:opacity-50 disabled:cursor-not-allowed hover:bg-white/10 transition-colors"
-              >
-                <span className="hidden sm:inline">Next</span>
-                <ChevronRight className="w-4 h-4" />
-              </button>
-            </div>
+              {/* Blog Grid - 1 col mobile, 2 col tablet, 3 col desktop */}
+              {paginatedPosts.length > 0 ? (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 mb-8 md:mb-12">
+                  {paginatedPosts.map((post, index) => (
+                    <BlogCard key={post.id} post={post} index={index} />
+                  ))}
+                </div>
+              ) : (
+                <div className="text-center py-12 md:py-16">
+                  <div className="text-5xl md:text-6xl mb-4">📭</div>
+                  <h3 className="text-lg md:text-xl font-semibold mb-2">No articles found</h3>
+                  <p className="text-muted-foreground text-sm md:text-base">
+                    Try adjusting your search terms or browse all articles.
+                  </p>
+                  <button
+                    onClick={() => setSearchQuery("")}
+                    className="mt-4 px-6 py-2 min-h-[44px] glass-card hover:bg-white/10 transition-colors"
+                  >
+                    Clear Search
+                  </button>
+                </div>
+              )}
+
+              {/* Pagination */}
+              {totalPages > 1 && (
+                <div className="flex items-center justify-center gap-1 sm:gap-2">
+                  <button
+                    onClick={() => goToPage(currentPage - 1)}
+                    disabled={currentPage === 1}
+                    className="flex items-center gap-1 px-3 sm:px-4 py-2 min-h-[44px] glass-card disabled:opacity-50 disabled:cursor-not-allowed hover:bg-white/10 transition-colors"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                    <span className="hidden sm:inline">Previous</span>
+                  </button>
+
+                  <div className="flex items-center gap-1">
+                    {getPageNumbers().map((page, index) =>
+                      page === "..." ? (
+                        <span key={index} className="px-2 sm:px-3 py-2 text-muted-foreground">
+                          ...
+                        </span>
+                      ) : (
+                        <button
+                          key={index}
+                          onClick={() => goToPage(page as number)}
+                          className={`min-w-[40px] min-h-[44px] w-10 h-10 rounded-lg font-medium transition-all duration-200 ${
+                            currentPage === page
+                              ? "bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 text-white shadow-lg"
+                              : "glass-card hover:bg-white/10"
+                          }`}
+                        >
+                          {page}
+                        </button>
+                      )
+                    )}
+                  </div>
+
+                  <button
+                    onClick={() => goToPage(currentPage + 1)}
+                    disabled={currentPage === totalPages}
+                    className="flex items-center gap-1 px-3 sm:px-4 py-2 min-h-[44px] glass-card disabled:opacity-50 disabled:cursor-not-allowed hover:bg-white/10 transition-colors"
+                  >
+                    <span className="hidden sm:inline">Next</span>
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
+              )}
+            </>
           )}
         </div>
       </main>

@@ -1,8 +1,8 @@
 import { useParams, Link } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import FloatingParticles from "@/components/FloatingParticles";
 import BlogCard from "@/components/BlogCard";
-import { getPostBySlug, getRelatedPosts } from "@/data/blogPosts";
+import { useSinglePost } from "@/hooks/useBlogPosts";
 import { 
   ArrowLeft, 
   Calendar, 
@@ -16,7 +16,8 @@ import {
   Linkedin,
   Link as LinkIcon,
   Tag,
-  Check
+  Check,
+  Loader2
 } from "lucide-react";
 import {
   DropdownMenu,
@@ -25,11 +26,11 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { toast } from "sonner";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const BlogPost = () => {
   const { slug } = useParams<{ slug: string }>();
-  const post = getPostBySlug(slug || "");
-  const relatedPosts = getRelatedPosts(slug || "", 4);
+  const { post, relatedPosts, isLoading, error, isUsingWordPress } = useSinglePost(slug || "");
   
   const [isLiked, setIsLiked] = useState(false);
   const [likeCount, setLikeCount] = useState(142);
@@ -56,6 +57,46 @@ const BlogPost = () => {
     linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(window.location.href)}`,
   };
 
+  // Loading state
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-background relative">
+        <FloatingParticles />
+        <header className="fixed top-0 left-0 right-0 z-50 glass-card border-t-0 border-l-0 border-r-0 rounded-none">
+          <div className="container mx-auto px-4 py-4">
+            <Link
+              to="/blog"
+              className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors group"
+            >
+              <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+              Back to Blog
+            </Link>
+          </div>
+        </header>
+        <main className="pt-24 pb-20 relative z-10">
+          <div className="container mx-auto px-4">
+            <div className="flex items-center justify-center gap-3 text-muted-foreground">
+              <Loader2 className="w-6 h-6 animate-spin" />
+              <span>Loading article...</span>
+            </div>
+            <div className="max-w-4xl mx-auto mt-12 space-y-6">
+              <Skeleton className="h-64 w-full rounded-lg bg-white/5" />
+              <Skeleton className="h-8 w-32 rounded bg-white/5" />
+              <Skeleton className="h-12 w-full rounded bg-white/5" />
+              <Skeleton className="h-6 w-3/4 rounded bg-white/5" />
+              <div className="space-y-4 mt-8">
+                <Skeleton className="h-4 w-full rounded bg-white/5" />
+                <Skeleton className="h-4 w-full rounded bg-white/5" />
+                <Skeleton className="h-4 w-2/3 rounded bg-white/5" />
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    );
+  }
+
+  // Not found state
   if (!post) {
     return (
       <div className="min-h-screen bg-background relative">
@@ -88,6 +129,9 @@ const BlogPost = () => {
       </div>
     );
   }
+
+  // Check if featured image is a URL (WordPress) or emoji (mock data)
+  const isImageUrl = post.featuredImage.startsWith("http");
 
   const renderContent = (content: string) => {
     return content
@@ -252,13 +296,47 @@ const BlogPost = () => {
 
       {/* Featured Image - Full Width Hero */}
       <div className="relative h-64 sm:h-80 md:h-96 w-full pt-16">
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-600/40 via-purple-600/40 to-pink-600/40 flex items-center justify-center">
-          <span className="text-7xl sm:text-8xl md:text-9xl animate-float">{post.featuredImage}</span>
-        </div>
-        {/* Gradient Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-transparent to-transparent" />
+        {isImageUrl ? (
+          <>
+            <img 
+              src={post.featuredImage} 
+              alt={post.title}
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-transparent to-transparent" />
+          </>
+        ) : (
+          <>
+            <div className="absolute inset-0 bg-gradient-to-br from-blue-600/40 via-purple-600/40 to-pink-600/40 flex items-center justify-center">
+              <span className="text-7xl sm:text-8xl md:text-9xl animate-float">{post.featuredImage}</span>
+            </div>
+            <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-transparent to-transparent" />
+          </>
+        )}
       </div>
+
+      {/* Error notice */}
+      {error && (
+        <div className="container mx-auto px-4 mt-4">
+          <div className="max-w-4xl mx-auto p-3 glass-card border-yellow-500/30 bg-yellow-500/10">
+            <p className="text-yellow-400 text-sm">{error}</p>
+          </div>
+        </div>
+      )}
+
+      {/* WordPress indicator */}
+      {isUsingWordPress && (
+        <div className="container mx-auto px-4 mt-4">
+          <div className="max-w-4xl mx-auto">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs bg-emerald-500/20 text-emerald-400 rounded-full">
+              <span className="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse" />
+              From WordPress
+            </span>
+          </div>
+        </div>
+      )}
 
       <main className="relative z-10 -mt-24 md:-mt-32">
         <article className="container mx-auto px-4">
