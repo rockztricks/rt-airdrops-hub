@@ -251,93 +251,93 @@ const BlogPost = () => {
       </header>
 
       {/* Featured Image - Full Width Hero */}
-      <div className="relative h-96 w-full pt-16">
+      <div className="relative h-64 sm:h-80 md:h-96 w-full pt-16">
         <div className="absolute inset-0 bg-gradient-to-br from-blue-600/40 via-purple-600/40 to-pink-600/40 flex items-center justify-center">
-          <span className="text-9xl animate-float">{post.featuredImage}</span>
+          <span className="text-7xl sm:text-8xl md:text-9xl animate-float">{post.featuredImage}</span>
         </div>
         {/* Gradient Overlay */}
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-transparent to-transparent" />
       </div>
 
-      <main className="relative z-10 -mt-32">
+      <main className="relative z-10 -mt-24 md:-mt-32">
         <article className="container mx-auto px-4">
           {/* Post Header */}
           <div className="max-w-4xl mx-auto">
             {/* Category Badge */}
-            <span className="inline-block px-4 py-1.5 bg-primary/20 text-primary text-sm font-semibold rounded-full mb-6 border border-primary/30">
+            <span className="inline-block px-3 md:px-4 py-1 md:py-1.5 bg-primary/20 text-primary text-xs md:text-sm font-semibold rounded-full mb-4 md:mb-6 border border-primary/30">
               {post.category}
             </span>
             
             {/* Title */}
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 leading-tight gradient-text">
+            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-4 md:mb-6 leading-tight gradient-text">
               {post.title}
             </h1>
 
             {/* Author Info */}
-            <div className="flex flex-wrap items-center gap-6 mb-8">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 mb-6 md:mb-8">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center text-xl">
+                <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center text-lg md:text-xl">
                   {post.authorAvatar}
                 </div>
                 <div>
-                  <div className="font-semibold text-foreground">{post.author}</div>
-                  <div className="text-sm text-muted-foreground">Author</div>
+                  <div className="font-semibold text-foreground text-sm md:text-base">{post.author}</div>
+                  <div className="text-xs md:text-sm text-muted-foreground">Author</div>
                 </div>
               </div>
               
-              {/* Meta Info */}
-              <div className="flex flex-wrap items-center gap-4 text-muted-foreground">
+              {/* Meta Info - Stacked on mobile */}
+              <div className="flex flex-wrap items-center gap-3 md:gap-4 text-xs md:text-sm text-muted-foreground">
                 <span className="flex items-center gap-1.5">
-                  <Calendar className="w-4 h-4" />
+                  <Calendar className="w-3.5 h-3.5 md:w-4 md:h-4" />
                   {post.date}
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <Clock className="w-4 h-4" />
+                  <Clock className="w-3.5 h-3.5 md:w-4 md:h-4" />
                   {post.readTime}
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <Eye className="w-4 h-4" />
+                  <Eye className="w-3.5 h-3.5 md:w-4 md:h-4" />
                   {post.views} views
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <Heart className="w-4 h-4" />
+                  <Heart className="w-3.5 h-3.5 md:w-4 md:h-4" />
                   {likeCount} likes
                 </span>
               </div>
             </div>
 
             {/* Action Buttons (Mobile) */}
-            <div className="flex items-center gap-3 mb-8 md:hidden">
+            <div className="flex items-center gap-2 sm:gap-3 mb-6 md:mb-8 md:hidden">
               <button
                 onClick={handleLike}
-                className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-all duration-300 ${
+                className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 min-h-[44px] rounded-lg transition-all duration-300 text-sm ${
                   isLiked
                     ? "bg-pink-500/20 text-pink-400 border border-pink-500/30"
                     : "glass-card text-muted-foreground hover:text-foreground"
                 }`}
               >
-                <Heart className={`w-5 h-5 ${isLiked ? "fill-current" : ""}`} />
-                Like
+                <Heart className={`w-4 h-4 sm:w-5 sm:h-5 ${isLiked ? "fill-current" : ""}`} />
+                <span className="hidden xs:inline">Like</span>
               </button>
               
               <button
                 onClick={() => setIsBookmarked(!isBookmarked)}
-                className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-all duration-300 ${
+                className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 min-h-[44px] rounded-lg transition-all duration-300 text-sm ${
                   isBookmarked
                     ? "bg-primary/20 text-primary border border-primary/30"
                     : "glass-card text-muted-foreground hover:text-foreground"
                 }`}
               >
-                <Bookmark className={`w-5 h-5 ${isBookmarked ? "fill-current" : ""}`} />
-                Save
+                <Bookmark className={`w-4 h-4 sm:w-5 sm:h-5 ${isBookmarked ? "fill-current" : ""}`} />
+                <span className="hidden xs:inline">Save</span>
               </button>
 
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <button className="flex items-center gap-2 px-4 py-2 rounded-lg glass-card text-muted-foreground hover:text-foreground transition-all duration-300">
-                    <Share2 className="w-5 h-5" />
-                    Share
+                  <button className="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 min-h-[44px] rounded-lg glass-card text-muted-foreground hover:text-foreground transition-all duration-300 text-sm">
+                    <Share2 className="w-4 h-4 sm:w-5 sm:h-5" />
+                    <span className="hidden xs:inline">Share</span>
                   </button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="start" className="glass-card border-white/10 min-w-[160px]">
@@ -414,27 +414,27 @@ const BlogPost = () => {
             </div>
 
             {/* Author Bio Card */}
-            <div className="mt-12 glass-card p-6 md:p-8">
-              <div className="flex flex-col md:flex-row items-start gap-6">
-                <div className="w-20 h-20 rounded-full bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 flex items-center justify-center text-4xl shrink-0">
+            <div className="mt-10 md:mt-12 glass-card p-4 sm:p-6 md:p-8">
+              <div className="flex flex-col sm:flex-row items-start gap-4 sm:gap-6">
+                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 flex items-center justify-center text-3xl sm:text-4xl shrink-0">
                   {post.authorAvatar}
                 </div>
                 <div className="flex-1">
-                  <div className="flex items-center gap-3 mb-2">
-                    <h3 className="text-xl font-bold text-foreground">{post.author}</h3>
+                  <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-2">
+                    <h3 className="text-lg md:text-xl font-bold text-foreground">{post.author}</h3>
                     <span className="px-2 py-0.5 bg-primary/20 text-primary text-xs font-medium rounded-full">
                       Author
                     </span>
                   </div>
-                  <p className="text-muted-foreground leading-relaxed mb-4">
+                  <p className="text-muted-foreground text-sm md:text-base leading-relaxed mb-4">
                     Crypto researcher and airdrop specialist with over 5 years of experience in the blockchain space. 
                     Passionate about helping others navigate the complex world of cryptocurrency and maximize their earning potential through airdrops and DeFi strategies.
                   </p>
-                  <div className="flex items-center gap-3">
-                    <button className="px-4 py-2 bg-primary/20 text-primary rounded-lg text-sm font-medium hover:bg-primary/30 transition-colors">
+                  <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+                    <button className="px-3 sm:px-4 py-2 min-h-[44px] bg-primary/20 text-primary rounded-lg text-sm font-medium hover:bg-primary/30 transition-colors">
                       Follow
                     </button>
-                    <button className="px-4 py-2 glass-card text-muted-foreground hover:text-foreground rounded-lg text-sm font-medium transition-colors">
+                    <button className="px-3 sm:px-4 py-2 min-h-[44px] glass-card text-muted-foreground hover:text-foreground rounded-lg text-sm font-medium transition-colors">
                       View Profile
                     </button>
                   </div>
@@ -443,15 +443,15 @@ const BlogPost = () => {
             </div>
 
             {/* Share Section */}
-            <div className="mt-8 p-6 glass-card">
+            <div className="mt-6 md:mt-8 p-4 sm:p-6 glass-card">
               <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-                <span className="text-lg font-semibold text-foreground">Enjoyed this article? Share it!</span>
-                <div className="flex items-center gap-3">
+                <span className="text-base md:text-lg font-semibold text-foreground">Enjoyed this article? Share it!</span>
+                <div className="flex items-center gap-2 sm:gap-3">
                   <a 
                     href={shareLinks.facebook}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-10 h-10 glass-card flex items-center justify-center hover:bg-blue-500/20 hover:border-blue-500/30 transition-all duration-200 group rounded-lg"
+                    className="w-10 h-10 min-w-[44px] min-h-[44px] glass-card flex items-center justify-center hover:bg-blue-500/20 hover:border-blue-500/30 transition-all duration-200 group rounded-lg"
                   >
                     <Facebook className="w-5 h-5 text-muted-foreground group-hover:text-blue-400" />
                   </a>
@@ -459,7 +459,7 @@ const BlogPost = () => {
                     href={shareLinks.twitter}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-10 h-10 glass-card flex items-center justify-center hover:bg-sky-500/20 hover:border-sky-500/30 transition-all duration-200 group rounded-lg"
+                    className="w-10 h-10 min-w-[44px] min-h-[44px] glass-card flex items-center justify-center hover:bg-sky-500/20 hover:border-sky-500/30 transition-all duration-200 group rounded-lg"
                   >
                     <Twitter className="w-5 h-5 text-muted-foreground group-hover:text-sky-400" />
                   </a>
@@ -467,13 +467,13 @@ const BlogPost = () => {
                     href={shareLinks.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-10 h-10 glass-card flex items-center justify-center hover:bg-blue-600/20 hover:border-blue-600/30 transition-all duration-200 group rounded-lg"
+                    className="w-10 h-10 min-w-[44px] min-h-[44px] glass-card flex items-center justify-center hover:bg-blue-600/20 hover:border-blue-600/30 transition-all duration-200 group rounded-lg"
                   >
                     <Linkedin className="w-5 h-5 text-muted-foreground group-hover:text-blue-500" />
                   </a>
                   <button
                     onClick={handleCopyLink}
-                    className="w-10 h-10 glass-card flex items-center justify-center hover:bg-white/10 hover:border-white/20 transition-all duration-200 group rounded-lg"
+                    className="w-10 h-10 min-w-[44px] min-h-[44px] glass-card flex items-center justify-center hover:bg-white/10 hover:border-white/20 transition-all duration-200 group rounded-lg"
                   >
                     {copied ? (
                       <Check className="w-5 h-5 text-emerald-400" />
@@ -489,11 +489,11 @@ const BlogPost = () => {
 
         {/* Related Posts */}
         {relatedPosts.length > 0 && (
-          <section className="container mx-auto px-4 mt-20 pb-20">
-            <h2 className="text-2xl md:text-3xl font-bold mb-8">
+          <section className="container mx-auto px-4 mt-16 md:mt-20 pb-16 md:pb-20">
+            <h2 className="text-xl sm:text-2xl md:text-3xl font-bold mb-6 md:mb-8">
               Related <span className="gradient-text">Articles</span>
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
               {relatedPosts.slice(0, 2).map((relatedPost) => (
                 <BlogCard key={relatedPost.id} post={relatedPost} />
               ))}

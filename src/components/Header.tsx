@@ -77,7 +77,7 @@ const Header = () => {
 
             {/* Mobile Menu Button */}
             <button
-              className="lg:hidden p-2 text-foreground"
+              className="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center text-foreground"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
             >
               {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -107,12 +107,12 @@ const Header = () => {
             <div className="flex items-center gap-3 mt-4 pt-4 border-t border-white/10">
               <button
                 onClick={() => setSoundEnabled(!soundEnabled)}
-                className="flex-1 py-3 glass-card flex items-center justify-center gap-2"
+                className="flex-1 min-h-[44px] py-3 glass-card flex items-center justify-center gap-2"
               >
                 {soundEnabled ? <Volume2 className="w-5 h-5" /> : <VolumeX className="w-5 h-5" />}
                 <span>Sound</span>
               </button>
-              <button className="flex-1 py-3 glass-card flex items-center justify-center gap-2 relative">
+              <button className="flex-1 min-h-[44px] py-3 glass-card flex items-center justify-center gap-2 relative">
                 <Bell className="w-5 h-5" />
                 <span>Alerts</span>
                 {hasNotifications && (
@@ -120,7 +120,7 @@ const Header = () => {
                 )}
               </button>
             </div>
-            <button className="glow-button mt-4">
+            <button className="glow-button mt-4 min-h-[44px]">
               Connect Wallet
             </button>
           </nav>

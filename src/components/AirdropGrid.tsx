@@ -286,23 +286,23 @@ const AirdropGrid = ({ category }: AirdropGridProps) => {
   };
 
   return (
-    <section id="airdrops" className="py-12">
+    <section id="airdrops" className="py-8 md:py-12">
       <div className="container mx-auto px-4">
         {/* Section Header */}
-        <div className="flex items-center justify-between mb-8">
+        <div className="flex items-center justify-between mb-6 md:mb-8">
           <div>
-            <h2 className="text-2xl md:text-3xl font-bold">
+            <h2 className="text-xl sm:text-2xl md:text-3xl font-bold">
               {category === "all" ? "All" : category}{" "}
               <span className="gradient-text">Airdrops</span>
             </h2>
-            <p className="text-muted-foreground mt-1">
+            <p className="text-muted-foreground text-sm md:text-base mt-1">
               {filteredAirdrops.length} opportunities available
             </p>
           </div>
         </div>
 
-        {/* Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+        {/* Grid - 1 col mobile, 2 col tablet, 3 col desktop */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 mb-8 md:mb-12">
           {paginatedAirdrops.map((airdrop, index) => (
             <AirdropCard key={airdrop.id} airdrop={airdrop} index={index} />
           ))}
@@ -310,11 +310,11 @@ const AirdropGrid = ({ category }: AirdropGridProps) => {
 
         {/* Pagination */}
         {totalPages > 1 && (
-          <div className="flex items-center justify-center gap-2">
+          <div className="flex items-center justify-center gap-1 sm:gap-2">
             <button
               onClick={() => goToPage(currentPage - 1)}
               disabled={currentPage === 1}
-              className="flex items-center gap-1 px-4 py-2 glass-card disabled:opacity-50 disabled:cursor-not-allowed hover:bg-white/10 transition-colors"
+              className="flex items-center gap-1 px-3 sm:px-4 py-2 min-h-[44px] glass-card disabled:opacity-50 disabled:cursor-not-allowed hover:bg-white/10 transition-colors"
             >
               <ChevronLeft className="w-4 h-4" />
               <span className="hidden sm:inline">Previous</span>
@@ -323,14 +323,14 @@ const AirdropGrid = ({ category }: AirdropGridProps) => {
             <div className="flex items-center gap-1">
               {getPageNumbers().map((page, index) =>
                 page === "..." ? (
-                  <span key={index} className="px-3 py-2 text-muted-foreground">
+                  <span key={index} className="px-2 sm:px-3 py-2 text-muted-foreground">
                     ...
                   </span>
                 ) : (
                   <button
                     key={index}
                     onClick={() => goToPage(page as number)}
-                    className={`w-10 h-10 rounded-lg font-medium transition-all duration-200 ${
+                    className={`min-w-[40px] min-h-[44px] w-10 h-10 rounded-lg font-medium transition-all duration-200 ${
                       currentPage === page
                         ? "bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 text-white shadow-lg"
                         : "glass-card hover:bg-white/10"
@@ -345,7 +345,7 @@ const AirdropGrid = ({ category }: AirdropGridProps) => {
             <button
               onClick={() => goToPage(currentPage + 1)}
               disabled={currentPage === totalPages}
-              className="flex items-center gap-1 px-4 py-2 glass-card disabled:opacity-50 disabled:cursor-not-allowed hover:bg-white/10 transition-colors"
+              className="flex items-center gap-1 px-3 sm:px-4 py-2 min-h-[44px] glass-card disabled:opacity-50 disabled:cursor-not-allowed hover:bg-white/10 transition-colors"
             >
               <span className="hidden sm:inline">Next</span>
               <ChevronRight className="w-4 h-4" />

@@ -35,10 +35,10 @@ const Footer = () => {
 
   return (
     <footer className="border-t border-white/5 bg-card/50">
-      <div className="container mx-auto px-4 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
+      <div className="container mx-auto px-4 py-10 md:py-16">
+        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-5 gap-8 md:gap-10">
           {/* Brand */}
-          <div className="lg:col-span-2">
+          <div className="col-span-2 lg:col-span-2">
             <Link to="/" className="flex items-center gap-2 mb-4">
               <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 flex items-center justify-center shadow-lg shadow-purple-500/25">
                 <Zap className="w-5 h-5 text-white" />
@@ -48,13 +48,13 @@ const Footer = () => {
             <p className="text-muted-foreground text-sm mb-6 max-w-sm">
               Your trusted source for verified cryptocurrency airdrops. We research, verify, and deliver the best opportunities directly to you.
             </p>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 sm:gap-3">
               {socialLinks.map((social, index) => (
                 <a
                   key={index}
                   href={social.href}
                   aria-label={social.label}
-                  className="w-10 h-10 glass-card flex items-center justify-center hover:bg-white/10 hover:border-purple-500/30 transition-all duration-200 group"
+                  className="w-10 h-10 min-w-[44px] min-h-[44px] glass-card flex items-center justify-center hover:bg-white/10 hover:border-purple-500/30 transition-all duration-200 group"
                 >
                   <social.icon className="w-5 h-5 text-muted-foreground group-hover:text-foreground transition-colors" />
                 </a>
@@ -115,11 +115,11 @@ const Footer = () => {
         </div>
 
         {/* Bottom Bar */}
-        <div className="border-t border-white/5 mt-12 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-muted-foreground text-sm">
+        <div className="border-t border-white/5 mt-10 md:mt-12 pt-6 md:pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+          <p className="text-muted-foreground text-xs md:text-sm text-center md:text-left">
             © {currentYear} RT Airdrops. All rights reserved.
           </p>
-          <div className="flex items-center gap-6 text-sm text-muted-foreground">
+          <div className="flex items-center gap-4 md:gap-6 text-xs md:text-sm text-muted-foreground">
             <Link to="/privacy" className="hover:text-foreground transition-colors">Privacy</Link>
             <Link to="/terms" className="hover:text-foreground transition-colors">Terms</Link>
             <Link to="/cookies" className="hover:text-foreground transition-colors">Cookies</Link>
