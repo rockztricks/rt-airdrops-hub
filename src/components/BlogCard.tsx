@@ -30,9 +30,17 @@ const BlogCard = ({ post, index = 0 }: BlogCardProps) => {
       >
         {/* Featured Image */}
         <div className="relative h-48 overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-blue-600/30 via-purple-600/30 to-pink-600/30 flex items-center justify-center text-6xl transition-transform duration-500 group-hover:scale-110">
-            {post.featuredImage}
-          </div>
+          {post.featuredImage.startsWith("http") ? (
+            <img 
+              src={post.featuredImage} 
+              alt={post.title}
+              className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+            />
+          ) : (
+            <div className="absolute inset-0 bg-gradient-to-br from-blue-600/30 via-purple-600/30 to-pink-600/30 flex items-center justify-center text-6xl transition-transform duration-500 group-hover:scale-110">
+              {post.featuredImage}
+            </div>
+          )}
           <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent" />
 
           {/* Category Badge */}
