@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import React, { useEffect, useState, useMemo } from "react";
 
 interface Particle {
   id: number;
@@ -18,12 +18,25 @@ const particleColors = [
   "bg-cyan-400/40",
 ];
 
-const FloatingParticles = () => {
-  const [particles, setParticles] = useState<Particle[]>([]);
+const FloatingParticles = React.forwardRef<HTMLDivElement>((_, ref) => {
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
+  // Check for reduced motion preference
   useEffect(() => {
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setPrefersReducedMotion(mediaQuery.matches);
+
+    const handler = (e: MediaQueryListEvent) => setPrefersReducedMotion(e.matches);
+    mediaQuery.addEventListener("change", handler);
+    return () => mediaQuery.removeEventListener("change", handler);
+  }, []);
+
+  // Generate particles once
+  const particles = useMemo(() => {
     const newParticles: Particle[] = [];
-    for (let i = 0; i < 30; i++) {
+    // Reduce particle count for accessibility
+    const count = prefersReducedMotion ? 0 : 30;
+    for (let i = 0; i < count; i++) {
       newParticles.push({
         id: i,
         x: Math.random() * 100,
@@ -33,11 +46,16 @@ const FloatingParticles = () => {
         color: particleColors[Math.floor(Math.random() * particleColors.length)],
       });
     }
-    setParticles(newParticles);
-  }, []);
+    return newParticles;
+  }, [prefersReducedMotion]);
+
+  // Don't render anything if user prefers reduced motion
+  if (prefersReducedMotion) {
+    return null;
+  }
 
   return (
-    <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div ref={ref} className="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
       {/* Gradient Orbs */}
       <div className="absolute top-1/4 -left-32 w-[500px] h-[500px] bg-blue-500/15 rounded-full blur-[120px] animate-orb-pulse" />
       <div className="absolute top-1/2 -right-32 w-[500px] h-[500px] bg-purple-500/15 rounded-full blur-[120px] animate-orb-pulse animation-delay-1000" />
@@ -62,6 +80,8 @@ const FloatingParticles = () => {
       ))}
     </div>
   );
-};
+});
+
+FloatingParticles.displayName = "FloatingParticles";
 
 export default FloatingParticles;

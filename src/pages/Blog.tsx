@@ -1,12 +1,15 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, lazy, Suspense } from "react";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import BlogCard from "@/components/BlogCard";
-import FloatingParticles from "@/components/FloatingParticles";
+import SEOHead from "@/components/SEOHead";
 import { useBlogPosts } from "@/hooks/useBlogPosts";
 import { Search, ArrowLeft, ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
+
+// Lazy load non-critical components
+const FloatingParticles = lazy(() => import("@/components/FloatingParticles"));
 
 const ITEMS_PER_PAGE = 9;
 
@@ -74,17 +77,24 @@ const Blog = () => {
 
   return (
     <div className="min-h-screen bg-background relative">
-      <FloatingParticles />
+      <SEOHead 
+        title="Blog - RT Airdrops | Crypto Guides & Insights"
+        description="Latest cryptocurrency airdrop insights, step-by-step guides, and market analysis. Learn how to participate in airdrops safely."
+      />
+      <Suspense fallback={null}>
+        <FloatingParticles />
+      </Suspense>
       <Header />
-      <main className="pt-20 md:pt-24 pb-16 md:pb-20 relative z-10">
+      <main className="pt-20 md:pt-24 pb-16 md:pb-20 relative z-10" role="main">
         <div className="container mx-auto px-4">
           {/* Header */}
           <div className="mb-8 md:mb-12">
             <Link
               to="/"
-              className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors mb-4 md:mb-6 group min-h-[44px]"
+              className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors mb-4 md:mb-6 group min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg px-2 -mx-2"
+              aria-label="Go back to home page"
             >
-              <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+              <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" aria-hidden="true" />
               Back to Home
             </Link>
 
@@ -108,16 +118,18 @@ const Blog = () => {
           <div className="max-w-2xl mx-auto mb-8 md:mb-12">
             <div className="glass-card p-2">
               <div className="relative">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" aria-hidden="true" />
+                <label htmlFor="blog-search" className="sr-only">Search articles</label>
                 <input
-                  type="text"
+                  id="blog-search"
+                  type="search"
                   placeholder="Search articles..."
                   value={searchQuery}
                   onChange={(e) => {
                     setSearchQuery(e.target.value);
                     setCurrentPage(1);
                   }}
-                  className="w-full pl-12 pr-4 py-3 md:py-4 min-h-[44px] bg-transparent border-none focus:outline-none text-foreground placeholder:text-muted-foreground"
+                  className="w-full pl-12 pr-4 py-3 md:py-4 min-h-[44px] bg-transparent border-none focus:outline-none focus:ring-2 focus:ring-primary/50 rounded-lg text-foreground placeholder:text-muted-foreground"
                 />
               </div>
             </div>
@@ -180,31 +192,34 @@ const Blog = () => {
 
               {/* Pagination */}
               {totalPages > 1 && (
-                <div className="flex items-center justify-center gap-1 sm:gap-2">
+                <nav className="flex items-center justify-center gap-1 sm:gap-2" aria-label="Blog pagination">
                   <button
                     onClick={() => goToPage(currentPage - 1)}
                     disabled={currentPage === 1}
-                    className="flex items-center gap-1 px-3 sm:px-4 py-2 min-h-[44px] glass-card disabled:opacity-50 disabled:cursor-not-allowed hover:bg-white/10 transition-colors"
+                    className="flex items-center gap-1 px-3 sm:px-4 py-2 min-h-[44px] glass-card disabled:opacity-50 disabled:cursor-not-allowed hover:bg-white/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    aria-label="Go to previous page"
                   >
-                    <ChevronLeft className="w-4 h-4" />
+                    <ChevronLeft className="w-4 h-4" aria-hidden="true" />
                     <span className="hidden sm:inline">Previous</span>
                   </button>
 
                   <div className="flex items-center gap-1">
                     {getPageNumbers().map((page, index) =>
                       page === "..." ? (
-                        <span key={index} className="px-2 sm:px-3 py-2 text-muted-foreground">
+                        <span key={index} className="px-2 sm:px-3 py-2 text-muted-foreground" aria-hidden="true">
                           ...
                         </span>
                       ) : (
                         <button
                           key={index}
                           onClick={() => goToPage(page as number)}
-                          className={`min-w-[40px] min-h-[44px] w-10 h-10 rounded-lg font-medium transition-all duration-200 ${
+                          className={`min-w-[40px] min-h-[44px] w-10 h-10 rounded-lg font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                             currentPage === page
                               ? "bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 text-white shadow-lg"
                               : "glass-card hover:bg-white/10"
                           }`}
+                          aria-label={`Go to page ${page}`}
+                          aria-current={currentPage === page ? "page" : undefined}
                         >
                           {page}
                         </button>
@@ -215,12 +230,13 @@ const Blog = () => {
                   <button
                     onClick={() => goToPage(currentPage + 1)}
                     disabled={currentPage === totalPages}
-                    className="flex items-center gap-1 px-3 sm:px-4 py-2 min-h-[44px] glass-card disabled:opacity-50 disabled:cursor-not-allowed hover:bg-white/10 transition-colors"
+                    className="flex items-center gap-1 px-3 sm:px-4 py-2 min-h-[44px] glass-card disabled:opacity-50 disabled:cursor-not-allowed hover:bg-white/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    aria-label="Go to next page"
                   >
                     <span className="hidden sm:inline">Next</span>
-                    <ChevronRight className="w-4 h-4" />
+                    <ChevronRight className="w-4 h-4" aria-hidden="true" />
                   </button>
-                </div>
+                </nav>
               )}
             </>
           )}

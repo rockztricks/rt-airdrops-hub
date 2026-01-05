@@ -48,12 +48,13 @@ const AirdropCard = ({ airdrop, index = 0 }: AirdropCardPropsWithIndex) => {
   const isLive = airdrop.status === "live";
 
   return (
-    <div 
+    <article 
       className="group relative glass-card card-premium overflow-hidden transition-all duration-500 hover:scale-[1.02] hover:border-purple-500/30 animate-fade-in-up opacity-0"
       style={{ animationDelay: `${index * 100}ms`, animationFillMode: 'forwards' }}
+      aria-label={`${airdrop.name} airdrop - ${status.label}`}
     >
       {/* Featured Image */}
-      <div className="relative h-44 overflow-hidden">
+      <div className="relative h-44 overflow-hidden" aria-hidden="true">
         <div className="absolute inset-0 bg-gradient-to-br from-blue-600/30 via-purple-600/30 to-pink-600/30 flex items-center justify-center text-6xl transition-transform duration-500 group-hover:scale-110">
           {airdrop.image}
         </div>
@@ -61,20 +62,22 @@ const AirdropCard = ({ airdrop, index = 0 }: AirdropCardPropsWithIndex) => {
         
         {/* Status Badge */}
         <div className={`absolute top-3 left-3 flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border ${status.class} ${isLive ? 'animate-status-pulse' : ''}`}>
-          <StatusIcon className={`w-3.5 h-3.5 ${isLive ? 'animate-pulse' : ''}`} />
+          <StatusIcon className={`w-3.5 h-3.5 ${isLive ? 'animate-pulse' : ''}`} aria-hidden="true" />
           {status.label}
         </div>
 
         {/* Bookmark Button */}
         <button
           onClick={handleBookmark}
-          className={`absolute top-3 right-3 w-9 h-9 rounded-full flex items-center justify-center transition-all duration-300 ${
+          aria-label={isBookmarked ? `Remove ${airdrop.name} from bookmarks` : `Bookmark ${airdrop.name}`}
+          aria-pressed={isBookmarked}
+          className={`absolute top-3 right-3 w-9 h-9 rounded-full flex items-center justify-center transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
             isBookmarked
               ? "bg-primary text-primary-foreground"
               : "bg-black/40 backdrop-blur-sm text-white/70 hover:text-white hover:bg-black/60"
           } ${justBookmarked ? 'animate-bookmark-pop' : ''}`}
         >
-          <Bookmark className={`w-4 h-4 transition-all duration-300 ${isBookmarked ? "fill-current" : ""}`} />
+          <Bookmark className={`w-4 h-4 transition-all duration-300 ${isBookmarked ? "fill-current" : ""}`} aria-hidden="true" />
         </button>
       </div>
 
@@ -136,21 +139,27 @@ const AirdropCard = ({ airdrop, index = 0 }: AirdropCardPropsWithIndex) => {
 
         {/* Buttons */}
         <div className="flex gap-3">
-          <button className="flex-1 py-2.5 glass-card text-sm font-medium hover:bg-white/10 transition-colors flex items-center justify-center gap-2">
+          <button 
+            className="flex-1 py-2.5 glass-card text-sm font-medium hover:bg-white/10 transition-colors flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            aria-label={`View details for ${airdrop.name}`}
+          >
             Details
           </button>
-          <button className="flex-1 py-2.5 glow-button text-sm flex items-center justify-center gap-2">
+          <button 
+            className="flex-1 py-2.5 glow-button text-sm flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            aria-label={`Join ${airdrop.name} airdrop`}
+          >
             Join Now
-            <ExternalLink className="w-4 h-4" />
+            <ExternalLink className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
       </div>
 
       {/* Hover Glow Effect */}
-      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none">
+      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" aria-hidden="true">
         <div className="absolute inset-0 bg-gradient-to-r from-blue-500/5 via-purple-500/5 to-pink-500/5" />
       </div>
-    </div>
+    </article>
   );
 };
 
