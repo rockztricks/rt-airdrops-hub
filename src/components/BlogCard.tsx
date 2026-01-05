@@ -23,25 +23,27 @@ const BlogCard = ({ post, index = 0 }: BlogCardProps) => {
   };
 
   return (
-    <Link to={`/blog/${post.slug}`} className="group block h-full">
+    <Link to={`/blog/${post.slug}`} className="group block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg">
       <article 
         className="glass-card-hover card-premium overflow-hidden h-full flex flex-col transition-all duration-500 hover:scale-[1.02] hover:border-purple-500/30 animate-fade-in-up opacity-0"
         style={{ animationDelay: `${index * 100}ms`, animationFillMode: 'forwards' }}
+        aria-label={`${post.title} - ${post.category}`}
       >
         {/* Featured Image */}
         <div className="relative h-48 overflow-hidden">
           {post.featuredImage.startsWith("http") ? (
             <img 
               src={post.featuredImage} 
-              alt={post.title}
+              alt=""
+              loading="lazy"
               className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
             />
           ) : (
-            <div className="absolute inset-0 bg-gradient-to-br from-blue-600/30 via-purple-600/30 to-pink-600/30 flex items-center justify-center text-6xl transition-transform duration-500 group-hover:scale-110">
+            <div className="absolute inset-0 bg-gradient-to-br from-blue-600/30 via-purple-600/30 to-pink-600/30 flex items-center justify-center text-6xl transition-transform duration-500 group-hover:scale-110" aria-hidden="true">
               {post.featuredImage}
             </div>
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent" aria-hidden="true" />
 
           {/* Category Badge */}
           <div className="absolute top-3 left-3">
@@ -53,13 +55,15 @@ const BlogCard = ({ post, index = 0 }: BlogCardProps) => {
           {/* Bookmark Button */}
           <button
             onClick={handleBookmark}
-            className={`absolute top-3 right-3 w-9 h-9 rounded-full flex items-center justify-center transition-all duration-300 ${
+            aria-label={isBookmarked ? `Remove ${post.title} from bookmarks` : `Bookmark ${post.title}`}
+            aria-pressed={isBookmarked}
+            className={`absolute top-3 right-3 w-9 h-9 rounded-full flex items-center justify-center transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${
               isBookmarked
                 ? "bg-primary text-primary-foreground"
                 : "bg-black/40 backdrop-blur-sm text-white/70 hover:text-white hover:bg-black/60"
             } ${justBookmarked ? 'animate-bookmark-pop' : ''}`}
           >
-            <Bookmark className={`w-4 h-4 transition-all duration-300 ${isBookmarked ? "fill-current" : ""}`} />
+            <Bookmark className={`w-4 h-4 transition-all duration-300 ${isBookmarked ? "fill-current" : ""}`} aria-hidden="true" />
           </button>
         </div>
 
@@ -97,7 +101,7 @@ const BlogCard = ({ post, index = 0 }: BlogCardProps) => {
 
           {/* Views */}
           <div className="flex items-center gap-1 mt-3 text-xs text-muted-foreground">
-            <Eye className="w-3 h-3" />
+            <Eye className="w-3 h-3" aria-hidden="true" />
             <span>{post.views} views</span>
           </div>
         </div>

@@ -1,7 +1,7 @@
 import { useParams, Link } from "react-router-dom";
-import { useState } from "react";
-import FloatingParticles from "@/components/FloatingParticles";
+import { useState, lazy, Suspense } from "react";
 import BlogCard from "@/components/BlogCard";
+import SEOHead from "@/components/SEOHead";
 import { useSinglePost } from "@/hooks/useBlogPosts";
 import { 
   ArrowLeft, 
@@ -27,6 +27,9 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { toast } from "sonner";
 import { Skeleton } from "@/components/ui/skeleton";
+
+// Lazy load non-critical component
+const FloatingParticles = lazy(() => import("@/components/FloatingParticles"));
 
 const BlogPost = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -61,19 +64,23 @@ const BlogPost = () => {
   if (isLoading) {
     return (
       <div className="min-h-screen bg-background relative">
-        <FloatingParticles />
-        <header className="fixed top-0 left-0 right-0 z-50 glass-card border-t-0 border-l-0 border-r-0 rounded-none">
+        <SEOHead title="Loading... - RT Airdrops Blog" />
+        <Suspense fallback={null}>
+          <FloatingParticles />
+        </Suspense>
+        <header className="fixed top-0 left-0 right-0 z-50 glass-card border-t-0 border-l-0 border-r-0 rounded-none" role="banner">
           <div className="container mx-auto px-4 py-4">
             <Link
               to="/blog"
-              className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors group"
+              className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg px-2 -mx-2"
+              aria-label="Go back to blog"
             >
-              <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+              <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" aria-hidden="true" />
               Back to Blog
             </Link>
           </div>
         </header>
-        <main className="pt-24 pb-20 relative z-10">
+        <main className="pt-24 pb-20 relative z-10" role="main" aria-busy="true">
           <div className="container mx-auto px-4">
             <div className="flex items-center justify-center gap-3 text-muted-foreground">
               <Loader2 className="w-6 h-6 animate-spin" />
@@ -100,28 +107,32 @@ const BlogPost = () => {
   if (!post) {
     return (
       <div className="min-h-screen bg-background relative">
-        <FloatingParticles />
+        <SEOHead title="Article Not Found - RT Airdrops Blog" />
+        <Suspense fallback={null}>
+          <FloatingParticles />
+        </Suspense>
         {/* Sticky Header */}
-        <header className="fixed top-0 left-0 right-0 z-50 glass-card border-t-0 border-l-0 border-r-0 rounded-none">
+        <header className="fixed top-0 left-0 right-0 z-50 glass-card border-t-0 border-l-0 border-r-0 rounded-none" role="banner">
           <div className="container mx-auto px-4 py-4">
             <Link
               to="/blog"
-              className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors group"
+              className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg px-2 -mx-2"
+              aria-label="Go back to blog"
             >
-              <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+              <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" aria-hidden="true" />
               Back to Blog
             </Link>
           </div>
         </header>
-        <main className="pt-24 pb-20 relative z-10">
+        <main className="pt-24 pb-20 relative z-10" role="main">
           <div className="container mx-auto px-4 text-center">
-            <div className="text-8xl mb-6">📄</div>
+            <div className="text-8xl mb-6" aria-hidden="true">📄</div>
             <h1 className="text-4xl font-bold mb-4">Article Not Found</h1>
             <p className="text-muted-foreground mb-8">
               The article you're looking for doesn't exist or has been moved.
             </p>
-            <Link to="/blog" className="glow-button inline-flex items-center gap-2">
-              <ArrowLeft className="w-4 h-4" />
+            <Link to="/blog" className="glow-button inline-flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+              <ArrowLeft className="w-4 h-4" aria-hidden="true" />
               Back to Blog
             </Link>
           </div>
@@ -197,48 +208,65 @@ const BlogPost = () => {
 
   return (
     <div className="min-h-screen bg-background relative">
-      <FloatingParticles />
+      <SEOHead 
+        title={`${post.title} - RT Airdrops Blog`}
+        description={post.excerpt}
+        image={post.featuredImage.startsWith("http") ? post.featuredImage : undefined}
+        type="article"
+        author={post.author}
+      />
+      <Suspense fallback={null}>
+        <FloatingParticles />
+      </Suspense>
       
       {/* Sticky Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 glass-card border-t-0 border-l-0 border-r-0 rounded-none">
+      <header className="fixed top-0 left-0 right-0 z-50 glass-card border-t-0 border-l-0 border-r-0 rounded-none" role="banner">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <Link
             to="/blog"
-            className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors group"
+            className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg px-2 -mx-2"
+            aria-label="Go back to blog"
           >
-            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" aria-hidden="true" />
             Back to Blog
           </Link>
           
           {/* Header Actions */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2" role="group" aria-label="Article actions">
             <button
               onClick={handleLike}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full transition-all duration-300 ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                 isLiked
                   ? "bg-pink-500/20 text-pink-400 border border-pink-500/30"
                   : "glass-card text-muted-foreground hover:text-foreground"
               }`}
+              aria-label={isLiked ? "Unlike article" : "Like article"}
+              aria-pressed={isLiked}
             >
-              <Heart className={`w-4 h-4 ${isLiked ? "fill-current" : ""}`} />
+              <Heart className={`w-4 h-4 ${isLiked ? "fill-current" : ""}`} aria-hidden="true" />
               <span className="text-sm font-medium">{likeCount}</span>
             </button>
             
             <button
               onClick={() => setIsBookmarked(!isBookmarked)}
-              className={`p-2 rounded-full transition-all duration-300 ${
+              className={`p-2 rounded-full transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                 isBookmarked
                   ? "bg-primary/20 text-primary border border-primary/30"
                   : "glass-card text-muted-foreground hover:text-foreground"
               }`}
+              aria-label={isBookmarked ? "Remove bookmark" : "Bookmark article"}
+              aria-pressed={isBookmarked}
             >
-              <Bookmark className={`w-4 h-4 ${isBookmarked ? "fill-current" : ""}`} />
+              <Bookmark className={`w-4 h-4 ${isBookmarked ? "fill-current" : ""}`} aria-hidden="true" />
             </button>
 
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <button className="p-2 rounded-full glass-card text-muted-foreground hover:text-foreground transition-all duration-300">
-                  <Share2 className="w-4 h-4" />
+                <button 
+                  className="p-2 rounded-full glass-card text-muted-foreground hover:text-foreground transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  aria-label="Share article"
+                >
+                  <Share2 className="w-4 h-4" aria-hidden="true" />
                 </button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="glass-card border-white/10 min-w-[160px]">
@@ -249,7 +277,7 @@ const BlogPost = () => {
                     rel="noopener noreferrer"
                     className="flex items-center gap-2 cursor-pointer"
                   >
-                    <Facebook className="w-4 h-4 text-blue-500" />
+                    <Facebook className="w-4 h-4 text-blue-500" aria-hidden="true" />
                     Facebook
                   </a>
                 </DropdownMenuItem>
@@ -260,7 +288,7 @@ const BlogPost = () => {
                     rel="noopener noreferrer"
                     className="flex items-center gap-2 cursor-pointer"
                   >
-                    <Twitter className="w-4 h-4 text-sky-400" />
+                    <Twitter className="w-4 h-4 text-sky-400" aria-hidden="true" />
                     Twitter
                   </a>
                 </DropdownMenuItem>
@@ -271,19 +299,19 @@ const BlogPost = () => {
                     rel="noopener noreferrer"
                     className="flex items-center gap-2 cursor-pointer"
                   >
-                    <Linkedin className="w-4 h-4 text-blue-600" />
+                    <Linkedin className="w-4 h-4 text-blue-600" aria-hidden="true" />
                     LinkedIn
                   </a>
                 </DropdownMenuItem>
                 <DropdownMenuItem onClick={handleCopyLink} className="flex items-center gap-2 cursor-pointer">
                   {copied ? (
                     <>
-                      <Check className="w-4 h-4 text-emerald-400" />
+                      <Check className="w-4 h-4 text-emerald-400" aria-hidden="true" />
                       Copied!
                     </>
                   ) : (
                     <>
-                      <LinkIcon className="w-4 h-4" />
+                      <LinkIcon className="w-4 h-4" aria-hidden="true" />
                       Copy Link
                     </>
                   )}

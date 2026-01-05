@@ -1,27 +1,35 @@
-import { useState } from "react";
+import { useState, lazy, Suspense } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import HeroSection from "@/components/HeroSection";
 import CategoryFilter from "@/components/CategoryFilter";
 import AirdropGrid from "@/components/AirdropGrid";
-import Newsletter from "@/components/Newsletter";
-import FloatingParticles from "@/components/FloatingParticles";
+import SEOHead from "@/components/SEOHead";
+
+// Lazy load non-critical components
+const Newsletter = lazy(() => import("@/components/Newsletter"));
+const FloatingParticles = lazy(() => import("@/components/FloatingParticles"));
 
 const Index = () => {
   const [activeCategory, setActiveCategory] = useState("all");
 
   return (
     <div className="min-h-screen bg-background relative">
-      <FloatingParticles />
+      <SEOHead />
+      <Suspense fallback={null}>
+        <FloatingParticles />
+      </Suspense>
       <Header />
-      <main className="relative z-10">
+      <main className="relative z-10" role="main">
         <HeroSection />
         <CategoryFilter
           activeCategory={activeCategory}
           onCategoryChange={setActiveCategory}
         />
         <AirdropGrid category={activeCategory} />
-        <Newsletter />
+        <Suspense fallback={<div className="py-20" />}>
+          <Newsletter />
+        </Suspense>
       </main>
       <Footer />
     </div>

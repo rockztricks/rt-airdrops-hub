@@ -8,6 +8,13 @@ const Header = () => {
   const [hasNotifications] = useState(true);
   const location = useLocation();
 
+  // Close menu on escape key
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "Escape" && isMenuOpen) {
+      setIsMenuOpen(false);
+    }
+  };
+
   const navLinks = [
     { name: "Home", path: "/" },
     { name: "Live Airdrops", path: "/#airdrops" },
@@ -24,24 +31,29 @@ const Header = () => {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-xl border-b border-white/5">
+    <header 
+      className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-xl border-b border-white/5"
+      role="banner"
+      onKeyDown={handleKeyDown}
+    >
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2 group">
+          <Link to="/" className="flex items-center gap-2 group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg" aria-label="RT Airdrops Home">
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-lg shadow-purple-500/25">
-              <Zap className="w-5 h-5 text-white" />
+              <Zap className="w-5 h-5 text-white" aria-hidden="true" />
             </div>
             <span className="text-xl font-bold gradient-text">RT Airdrops</span>
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-8">
+          <nav className="hidden lg:flex items-center gap-8" role="navigation" aria-label="Main navigation">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
                 to={link.path}
-                className={`nav-link font-medium ${isActive(link.path) ? "text-foreground" : ""}`}
+                className={`nav-link font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded px-2 py-1 ${isActive(link.path) ? "text-foreground" : ""}`}
+                aria-current={isActive(link.path) ? "page" : undefined}
               >
                 {link.name}
               </Link>
@@ -53,34 +65,42 @@ const Header = () => {
             {/* Sound Toggle */}
             <button
               onClick={() => setSoundEnabled(!soundEnabled)}
-              className="hidden sm:flex w-10 h-10 glass-card items-center justify-center hover:bg-white/10 transition-all duration-200"
+              className="hidden sm:flex w-10 h-10 glass-card items-center justify-center hover:bg-white/10 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              aria-label={soundEnabled ? "Mute sound" : "Enable sound"}
+              aria-pressed={soundEnabled}
             >
               {soundEnabled ? (
-                <Volume2 className="w-5 h-5 text-muted-foreground hover:text-foreground" />
+                <Volume2 className="w-5 h-5 text-muted-foreground hover:text-foreground" aria-hidden="true" />
               ) : (
-                <VolumeX className="w-5 h-5 text-muted-foreground hover:text-foreground" />
+                <VolumeX className="w-5 h-5 text-muted-foreground hover:text-foreground" aria-hidden="true" />
               )}
             </button>
 
             {/* Notifications */}
-            <button className="hidden sm:flex relative w-10 h-10 glass-card items-center justify-center hover:bg-white/10 transition-all duration-200">
-              <Bell className="w-5 h-5 text-muted-foreground hover:text-foreground" />
+            <button 
+              className="hidden sm:flex relative w-10 h-10 glass-card items-center justify-center hover:bg-white/10 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              aria-label={`Notifications${hasNotifications ? " (new)" : ""}`}
+            >
+              <Bell className="w-5 h-5 text-muted-foreground hover:text-foreground" aria-hidden="true" />
               {hasNotifications && (
-                <span className="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full animate-pulse" />
+                <span className="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full animate-pulse" aria-hidden="true" />
               )}
             </button>
 
             {/* CTA Button */}
-            <button className="hidden md:block glow-button text-sm">
+            <button className="hidden md:block glow-button text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background">
               Connect Wallet
             </button>
 
             {/* Mobile Menu Button */}
             <button
-              className="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center text-foreground"
+              className="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
+              aria-expanded={isMenuOpen}
+              aria-controls="mobile-menu"
+              aria-label={isMenuOpen ? "Close menu" : "Open menu"}
             >
-              {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {isMenuOpen ? <X className="w-6 h-6" aria-hidden="true" /> : <Menu className="w-6 h-6" aria-hidden="true" />}
             </button>
           </div>
         </div>
@@ -88,18 +108,25 @@ const Header = () => {
 
       {/* Mobile Menu */}
       {isMenuOpen && (
-        <div className="lg:hidden bg-background/95 backdrop-blur-xl border-t border-white/5">
-          <nav className="container mx-auto px-4 py-4 flex flex-col gap-2">
+        <div 
+          id="mobile-menu"
+          className="lg:hidden bg-background/95 backdrop-blur-xl border-t border-white/5"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile navigation menu"
+        >
+          <nav className="container mx-auto px-4 py-4 flex flex-col gap-2" role="navigation" aria-label="Mobile navigation">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
                 to={link.path}
-                className={`py-3 px-4 rounded-lg text-lg transition-colors ${
+                className={`py-3 px-4 rounded-lg text-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                   isActive(link.path) 
                     ? "bg-primary/10 text-foreground gradient-text font-semibold" 
                     : "text-muted-foreground hover:bg-white/5"
                 }`}
                 onClick={() => setIsMenuOpen(false)}
+                aria-current={isActive(link.path) ? "page" : undefined}
               >
                 {link.name}
               </Link>
@@ -107,20 +134,25 @@ const Header = () => {
             <div className="flex items-center gap-3 mt-4 pt-4 border-t border-white/10">
               <button
                 onClick={() => setSoundEnabled(!soundEnabled)}
-                className="flex-1 min-h-[44px] py-3 glass-card flex items-center justify-center gap-2"
+                className="flex-1 min-h-[44px] py-3 glass-card flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                aria-label={soundEnabled ? "Mute sound" : "Enable sound"}
+                aria-pressed={soundEnabled}
               >
-                {soundEnabled ? <Volume2 className="w-5 h-5" /> : <VolumeX className="w-5 h-5" />}
+                {soundEnabled ? <Volume2 className="w-5 h-5" aria-hidden="true" /> : <VolumeX className="w-5 h-5" aria-hidden="true" />}
                 <span>Sound</span>
               </button>
-              <button className="flex-1 min-h-[44px] py-3 glass-card flex items-center justify-center gap-2 relative">
-                <Bell className="w-5 h-5" />
+              <button 
+                className="flex-1 min-h-[44px] py-3 glass-card flex items-center justify-center gap-2 relative focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                aria-label={`Alerts${hasNotifications ? " (new)" : ""}`}
+              >
+                <Bell className="w-5 h-5" aria-hidden="true" />
                 <span>Alerts</span>
                 {hasNotifications && (
-                  <span className="absolute top-2 right-4 w-2 h-2 bg-red-500 rounded-full" />
+                  <span className="absolute top-2 right-4 w-2 h-2 bg-red-500 rounded-full" aria-hidden="true" />
                 )}
               </button>
             </div>
-            <button className="glow-button mt-4 min-h-[44px]">
+            <button className="glow-button mt-4 min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background">
               Connect Wallet
             </button>
           </nav>
