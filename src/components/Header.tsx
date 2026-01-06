@@ -1,12 +1,14 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, Zap, Volume2, VolumeX, Bell } from "lucide-react";
+import { Menu, X, Zap, Volume2, VolumeX, Bookmark } from "lucide-react";
+import NotificationDropdown from "./NotificationDropdown";
+import { useBookmarks } from "@/hooks/useBookmarks";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(true);
-  const [hasNotifications] = useState(true);
   const location = useLocation();
+  const { bookmarkCount } = useBookmarks();
 
   // Close menu on escape key
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -76,16 +78,24 @@ const Header = () => {
               )}
             </button>
 
-            {/* Notifications */}
-            <button 
+            {/* Bookmarks */}
+            <Link
+              to="/bookmarks"
               className="hidden sm:flex relative w-10 h-10 glass-card items-center justify-center hover:bg-white/10 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-              aria-label={`Notifications${hasNotifications ? " (new)" : ""}`}
+              aria-label={`Bookmarks${bookmarkCount > 0 ? ` (${bookmarkCount})` : ""}`}
             >
-              <Bell className="w-5 h-5 text-muted-foreground hover:text-foreground" aria-hidden="true" />
-              {hasNotifications && (
-                <span className="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full animate-pulse" aria-hidden="true" />
+              <Bookmark className="w-5 h-5 text-muted-foreground hover:text-foreground" aria-hidden="true" />
+              {bookmarkCount > 0 && (
+                <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] bg-primary rounded-full text-[10px] font-bold text-primary-foreground flex items-center justify-center">
+                  {bookmarkCount > 9 ? "9+" : bookmarkCount}
+                </span>
               )}
-            </button>
+            </Link>
+
+            {/* Notifications */}
+            <div className="hidden sm:block">
+              <NotificationDropdown />
+            </div>
 
             {/* CTA Button */}
             <button className="hidden md:block glow-button text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background">
@@ -141,16 +151,20 @@ const Header = () => {
                 {soundEnabled ? <Volume2 className="w-5 h-5" aria-hidden="true" /> : <VolumeX className="w-5 h-5" aria-hidden="true" />}
                 <span>Sound</span>
               </button>
-              <button 
+              <Link 
+                to="/bookmarks"
+                onClick={() => setIsMenuOpen(false)}
                 className="flex-1 min-h-[44px] py-3 glass-card flex items-center justify-center gap-2 relative focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                aria-label={`Alerts${hasNotifications ? " (new)" : ""}`}
+                aria-label={`Bookmarks${bookmarkCount > 0 ? ` (${bookmarkCount})` : ""}`}
               >
-                <Bell className="w-5 h-5" aria-hidden="true" />
-                <span>Alerts</span>
-                {hasNotifications && (
-                  <span className="absolute top-2 right-4 w-2 h-2 bg-red-500 rounded-full" aria-hidden="true" />
+                <Bookmark className="w-5 h-5" aria-hidden="true" />
+                <span>Saved</span>
+                {bookmarkCount > 0 && (
+                  <span className="absolute top-2 right-4 min-w-[16px] h-[16px] bg-primary rounded-full text-[10px] font-bold text-primary-foreground flex items-center justify-center">
+                    {bookmarkCount}
+                  </span>
                 )}
-              </button>
+              </Link>
             </div>
             <button className="glow-button mt-4 min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background">
               Connect Wallet

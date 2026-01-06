@@ -1,5 +1,6 @@
 import { Star, Bookmark, Clock, Users, Gift, ExternalLink, Flame, Zap, Timer, Sparkles } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useBookmarks } from "@/hooks/useBookmarks";
 
 export interface Airdrop {
   id: string;
@@ -32,14 +33,15 @@ interface AirdropCardPropsWithIndex extends AirdropCardProps {
 }
 
 const AirdropCard = ({ airdrop, index = 0 }: AirdropCardPropsWithIndex) => {
-  const [isBookmarked, setIsBookmarked] = useState(false);
+  const { isBookmarked, toggleBookmark } = useBookmarks();
   const [justBookmarked, setJustBookmarked] = useState(false);
+  const bookmarked = isBookmarked(airdrop.id, 'airdrop');
   const status = statusConfig[airdrop.status];
   const StatusIcon = status.icon;
 
   const handleBookmark = () => {
-    setIsBookmarked(!isBookmarked);
-    if (!isBookmarked) {
+    toggleBookmark(airdrop.id, 'airdrop');
+    if (!bookmarked) {
       setJustBookmarked(true);
       setTimeout(() => setJustBookmarked(false), 300);
     }
@@ -69,15 +71,15 @@ const AirdropCard = ({ airdrop, index = 0 }: AirdropCardPropsWithIndex) => {
         {/* Bookmark Button */}
         <button
           onClick={handleBookmark}
-          aria-label={isBookmarked ? `Remove ${airdrop.name} from bookmarks` : `Bookmark ${airdrop.name}`}
-          aria-pressed={isBookmarked}
+          aria-label={bookmarked ? `Remove ${airdrop.name} from bookmarks` : `Bookmark ${airdrop.name}`}
+          aria-pressed={bookmarked}
           className={`absolute top-3 right-3 w-9 h-9 rounded-full flex items-center justify-center transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
-            isBookmarked
+            bookmarked
               ? "bg-primary text-primary-foreground"
               : "bg-black/40 backdrop-blur-sm text-white/70 hover:text-white hover:bg-black/60"
           } ${justBookmarked ? 'animate-bookmark-pop' : ''}`}
         >
-          <Bookmark className={`w-4 h-4 transition-all duration-300 ${isBookmarked ? "fill-current" : ""}`} aria-hidden="true" />
+          <Bookmark className={`w-4 h-4 transition-all duration-300 ${bookmarked ? "fill-current" : ""}`} aria-hidden="true" />
         </button>
       </div>
 
