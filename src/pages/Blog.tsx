@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import BlogCard from "@/components/BlogCard";
 import SEOHead from "@/components/SEOHead";
+import BackToTop from "@/components/BackToTop";
 import { useBlogPosts } from "@/hooks/useBlogPosts";
 import { Search, ArrowLeft, ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -243,6 +244,7 @@ const Blog = () => {
         </div>
       </main>
       <Footer />
+      <BackToTop />
     </div>
   );
 };

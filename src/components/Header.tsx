@@ -97,11 +97,6 @@ const Header = () => {
               <NotificationDropdown />
             </div>
 
-            {/* CTA Button */}
-            <button className="hidden md:block glow-button text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background">
-              Connect Wallet
-            </button>
-
             {/* Mobile Menu Button */}
             <button
               className="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg"
@@ -166,9 +161,6 @@ const Header = () => {
                 )}
               </Link>
             </div>
-            <button className="glow-button mt-4 min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background">
-              Connect Wallet
-            </button>
           </nav>
         </div>
       )}

@@ -5,6 +5,7 @@ import HeroSection from "@/components/HeroSection";
 import CategoryFilter from "@/components/CategoryFilter";
 import AirdropGrid from "@/components/AirdropGrid";
 import SEOHead from "@/components/SEOHead";
+import BackToTop from "@/components/BackToTop";
 
 // Lazy load non-critical components
 const Newsletter = lazy(() => import("@/components/Newsletter"));
@@ -32,6 +33,7 @@ const Index = () => {
         </Suspense>
       </main>
       <Footer />
+      <BackToTop />
     </div>
   );
 };
