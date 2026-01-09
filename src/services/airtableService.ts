@@ -1,8 +1,7 @@
 import Airtable from 'airtable';
+import { AIRTABLE_CONFIG, isAirtableConfigured } from '@/config/airtable';
 
-const AIRTABLE_API_KEY = import.meta.env.VITE_AIRTABLE_API_KEY;
-const AIRTABLE_BASE_ID = import.meta.env.VITE_AIRTABLE_BASE_ID;
-const AIRTABLE_TABLE_NAME = 'Airdrops';
+export { isAirtableConfigured };
 
 export interface AirtableAirdrop {
   id: string;
@@ -28,14 +27,10 @@ export interface AirtableAirdrop {
 let base: Airtable.Base | null = null;
 
 const getBase = () => {
-  if (!base && AIRTABLE_API_KEY && AIRTABLE_BASE_ID) {
-    base = new Airtable({ apiKey: AIRTABLE_API_KEY }).base(AIRTABLE_BASE_ID);
+  if (!base && AIRTABLE_CONFIG.apiKey && AIRTABLE_CONFIG.baseId) {
+    base = new Airtable({ apiKey: AIRTABLE_CONFIG.apiKey }).base(AIRTABLE_CONFIG.baseId);
   }
   return base;
-};
-
-export const isAirtableConfigured = (): boolean => {
-  return Boolean(AIRTABLE_API_KEY && AIRTABLE_BASE_ID);
 };
 
 export const fetchAirdrops = async (): Promise<AirtableAirdrop[]> => {
@@ -46,7 +41,7 @@ export const fetchAirdrops = async (): Promise<AirtableAirdrop[]> => {
   }
 
   try {
-    const records = await airtableBase(AIRTABLE_TABLE_NAME)
+    const records = await airtableBase(AIRTABLE_CONFIG.tableName)
       .select({
         filterByFormula: '{Active} = 1',
         sort: [{ field: 'Date Added', direction: 'desc' }]
