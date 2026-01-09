@@ -180,6 +180,7 @@ export const useAirdrops = (): UseAirdropsReturn => {
   const [isUsingAirtable, setIsUsingAirtable] = useState(false);
 
   const loadAirdrops = useCallback(async (skipCache = false) => {
+    console.log('[Airtable Debug] Starting loadAirdrops, skipCache:', skipCache);
     setIsLoading(true);
     setError(null);
 
@@ -187,6 +188,7 @@ export const useAirdrops = (): UseAirdropsReturn => {
     if (!skipCache) {
       const cached = getCache();
       if (cached) {
+        console.log('[Airtable Debug] Using cached data:', cached.airdrops.length, 'items');
         setAirdrops(cached.airdrops);
         setIsUsingAirtable(true);
         setIsLoading(false);
@@ -195,7 +197,11 @@ export const useAirdrops = (): UseAirdropsReturn => {
     }
 
     // Check if Airtable is configured
-    if (!isAirtableConfigured()) {
+    const configured = isAirtableConfigured();
+    console.log('[Airtable Debug] Airtable configured:', configured);
+    
+    if (!configured) {
+      console.log('[Airtable Debug] Using mock data - Airtable not configured');
       setAirdrops(mockAirdrops);
       setIsUsingAirtable(false);
       setIsLoading(false);
@@ -203,12 +209,14 @@ export const useAirdrops = (): UseAirdropsReturn => {
     }
 
     try {
+      console.log('[Airtable Debug] Fetching from Airtable...');
       const data = await fetchAirdrops();
+      console.log('[Airtable Debug] Airtable fetch successful:', data.length, 'items');
       setAirdrops(data);
       setIsUsingAirtable(true);
       setCache(data);
     } catch (err) {
-      console.error('Failed to fetch from Airtable, using mock data:', err);
+      console.error('[Airtable Debug] Failed to fetch from Airtable:', err);
       setError('Failed to load airdrops. Using cached data.');
       setAirdrops(mockAirdrops);
       setIsUsingAirtable(false);
