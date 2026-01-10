@@ -33,6 +33,34 @@ const getBase = () => {
   return base;
 };
 
+// Exponential backoff retry logic
+const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
+
+const fetchWithRetry = async <T>(
+  fetchFn: () => Promise<T>,
+  maxRetries = 3,
+  baseDelay = 1000
+): Promise<T> => {
+  let lastError: Error | null = null;
+  
+  for (let attempt = 0; attempt < maxRetries; attempt++) {
+    try {
+      return await fetchFn();
+    } catch (error) {
+      lastError = error as Error;
+      console.warn(`[Airtable] Attempt ${attempt + 1}/${maxRetries} failed:`, error);
+      
+      if (attempt < maxRetries - 1) {
+        const waitTime = baseDelay * Math.pow(2, attempt);
+        console.log(`[Airtable] Retrying in ${waitTime}ms...`);
+        await delay(waitTime);
+      }
+    }
+  }
+  
+  throw lastError || new Error('All retry attempts failed');
+};
+
 export const fetchAirdrops = async (): Promise<AirtableAirdrop[]> => {
   const airtableBase = getBase();
   
@@ -40,7 +68,7 @@ export const fetchAirdrops = async (): Promise<AirtableAirdrop[]> => {
     throw new Error('Airtable is not configured. Please set VITE_AIRTABLE_API_KEY and VITE_AIRTABLE_BASE_ID.');
   }
 
-  try {
+  return fetchWithRetry(async () => {
     const records = await airtableBase(AIRTABLE_CONFIG.tableName)
       .select({
         filterByFormula: '{Active} = 1',
@@ -81,8 +109,5 @@ export const fetchAirdrops = async (): Promise<AirtableAirdrop[]> => {
         dateAdded: record.get('Date Added') as string | undefined,
       };
     });
-  } catch (error) {
-    console.error('Airtable fetch error:', error);
-    throw error;
-  }
+  });
 };

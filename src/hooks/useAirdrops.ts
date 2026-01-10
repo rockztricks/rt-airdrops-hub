@@ -1,5 +1,6 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { fetchAirdrops, isAirtableConfigured, AirtableAirdrop } from '@/services/airtableService';
+import { getCachedData, setCachedData, clearCache, getCacheAge, CACHE_KEYS } from '@/utils/cache';
 
 // Fallback mock data when Airtable is not configured
 const mockAirdrops: AirtableAirdrop[] = [
@@ -131,114 +132,181 @@ const mockAirdrops: AirtableAirdrop[] = [
   },
 ];
 
-const CACHE_KEY = 'airdrops_cache';
-const CACHE_DURATION = 5 * 60 * 1000; // 5 minutes
-
-interface CacheData {
-  airdrops: AirtableAirdrop[];
-  timestamp: number;
-}
-
-const getCache = (): CacheData | null => {
-  try {
-    const cached = localStorage.getItem(CACHE_KEY);
-    if (cached) {
-      const data = JSON.parse(cached) as CacheData;
-      if (Date.now() - data.timestamp < CACHE_DURATION) {
-        return data;
-      }
-    }
-  } catch {
-    // Ignore cache errors
-  }
-  return null;
-};
-
-const setCache = (airdrops: AirtableAirdrop[]) => {
-  try {
-    localStorage.setItem(CACHE_KEY, JSON.stringify({
-      airdrops,
-      timestamp: Date.now(),
-    }));
-  } catch {
-    // Ignore cache errors
-  }
-};
+const CACHE_DURATION = 30 * 60 * 1000; // 30 minutes
+const AUTO_REFRESH_INTERVAL = 5 * 60 * 1000; // 5 minutes
 
 interface UseAirdropsReturn {
   airdrops: AirtableAirdrop[];
   isLoading: boolean;
+  isBackgroundRefreshing: boolean;
   error: string | null;
   isUsingAirtable: boolean;
+  isUsingCache: boolean;
+  lastUpdated: number | null;
+  lastUpdatedText: string;
   refetch: () => Promise<void>;
 }
 
 export const useAirdrops = (): UseAirdropsReturn => {
   const [airdrops, setAirdrops] = useState<AirtableAirdrop[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [isBackgroundRefreshing, setIsBackgroundRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isUsingAirtable, setIsUsingAirtable] = useState(false);
+  const [isUsingCache, setIsUsingCache] = useState(false);
+  const [lastUpdated, setLastUpdated] = useState<number | null>(null);
+  const [lastUpdatedText, setLastUpdatedText] = useState('');
+  const isInitialLoad = useRef(true);
 
-  const loadAirdrops = useCallback(async (skipCache = false) => {
-    console.log('[Airtable Debug] Starting loadAirdrops, skipCache:', skipCache);
-    setIsLoading(true);
-    setError(null);
+  // Update "last updated" text periodically
+  useEffect(() => {
+    if (!lastUpdated) {
+      setLastUpdatedText('');
+      return;
+    }
 
-    // Check cache first (unless skipping)
+    const updateText = () => {
+      setLastUpdatedText(`Updated ${getCacheAge(lastUpdated)}`);
+    };
+
+    updateText();
+    const interval = setInterval(updateText, 10000); // Update every 10 seconds
+
+    return () => clearInterval(interval);
+  }, [lastUpdated]);
+
+  const loadAirdrops = useCallback(async (options: { 
+    skipCache?: boolean; 
+    silent?: boolean;
+  } = {}) => {
+    const { skipCache = false, silent = false } = options;
+    
+    console.log('[Airtable] Starting loadAirdrops', { skipCache, silent });
+    
+    if (!silent) {
+      setIsLoading(true);
+    } else {
+      setIsBackgroundRefreshing(true);
+    }
+
+    // Check cache first for instant load (unless skipping)
     if (!skipCache) {
-      const cached = getCache();
+      const cached = getCachedData<AirtableAirdrop[]>(CACHE_KEYS.AIRDROPS, true);
       if (cached) {
-        console.log('[Airtable Debug] Using cached data:', cached.airdrops.length, 'items');
-        setAirdrops(cached.airdrops);
+        console.log('[Airtable] Using cached data:', cached.data.length, 'items', cached.isExpired ? '(expired)' : '(fresh)');
+        setAirdrops(cached.data);
+        setLastUpdated(cached.timestamp);
+        setIsUsingCache(true);
         setIsUsingAirtable(true);
-        setIsLoading(false);
-        return;
+        
+        // If cache is fresh, we're done
+        if (!cached.isExpired) {
+          setIsLoading(false);
+          setIsBackgroundRefreshing(false);
+          setError(null);
+          isInitialLoad.current = false;
+          return;
+        }
+        
+        // Cache is expired but we have data - show it and refresh in background
+        if (!silent && isInitialLoad.current) {
+          setIsLoading(false);
+        }
       }
     }
 
     // Check if Airtable is configured
     const configured = isAirtableConfigured();
-    console.log('[Airtable Debug] Airtable configured:', configured);
+    console.log('[Airtable] Configured:', configured);
     
     if (!configured) {
-      console.log('[Airtable Debug] Using mock data - Airtable not configured');
+      console.log('[Airtable] Using mock data - not configured');
       setAirdrops(mockAirdrops);
       setIsUsingAirtable(false);
+      setIsUsingCache(false);
+      setLastUpdated(Date.now());
       setIsLoading(false);
+      setIsBackgroundRefreshing(false);
+      setError(null);
+      isInitialLoad.current = false;
       return;
     }
 
     try {
-      console.log('[Airtable Debug] Fetching from Airtable...');
+      console.log('[Airtable] Fetching from Airtable...');
       const data = await fetchAirdrops();
-      console.log('[Airtable Debug] Airtable fetch successful:', data.length, 'items');
-      setAirdrops(data);
+      console.log('[Airtable] Fetch successful:', data.length, 'items');
+      
+      // Check if data actually changed (for silent refresh)
+      const hasChanged = JSON.stringify(data) !== JSON.stringify(airdrops);
+      
+      if (hasChanged || !silent) {
+        setAirdrops(data);
+        setLastUpdated(Date.now());
+      }
+      
       setIsUsingAirtable(true);
-      setCache(data);
+      setIsUsingCache(false);
+      setError(null);
+      
+      // Update cache
+      setCachedData(CACHE_KEYS.AIRDROPS, data, CACHE_DURATION);
     } catch (err) {
-      console.error('[Airtable Debug] Failed to fetch from Airtable:', err);
-      setError('Failed to load airdrops. Using cached data.');
-      setAirdrops(mockAirdrops);
+      console.error('[Airtable] Fetch failed:', err);
+      
+      // Try to use expired cache on error
+      const cached = getCachedData<AirtableAirdrop[]>(CACHE_KEYS.AIRDROPS, true);
+      if (cached) {
+        console.log('[Airtable] Using expired cache as fallback');
+        setAirdrops(cached.data);
+        setLastUpdated(cached.timestamp);
+        setIsUsingCache(true);
+        setError('Failed to refresh. Using cached data.');
+      } else {
+        // No cache available, use mock data
+        console.log('[Airtable] No cache, using mock data');
+        setAirdrops(mockAirdrops);
+        setIsUsingCache(false);
+        setError('Failed to load airdrops. Showing sample data.');
+      }
       setIsUsingAirtable(false);
     } finally {
       setIsLoading(false);
+      setIsBackgroundRefreshing(false);
+      isInitialLoad.current = false;
     }
-  }, []);
+  }, [airdrops]);
 
   const refetch = useCallback(async () => {
-    await loadAirdrops(true);
+    console.log('[Airtable] Manual refresh triggered');
+    clearCache(CACHE_KEYS.AIRDROPS);
+    await loadAirdrops({ skipCache: true, silent: false });
   }, [loadAirdrops]);
 
+  // Initial load
   useEffect(() => {
     loadAirdrops();
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-    // Auto-refresh every 5 minutes
+  // Auto-refresh every 5 minutes (silent)
+  useEffect(() => {
     const interval = setInterval(() => {
-      loadAirdrops(true);
-    }, CACHE_DURATION);
+      console.log('[Airtable] Auto-refresh triggered');
+      loadAirdrops({ skipCache: true, silent: true });
+    }, AUTO_REFRESH_INTERVAL);
 
     return () => clearInterval(interval);
   }, [loadAirdrops]);
 
-  return { airdrops, isLoading, error, isUsingAirtable, refetch };
+  return { 
+    airdrops, 
+    isLoading, 
+    isBackgroundRefreshing,
+    error, 
+    isUsingAirtable, 
+    isUsingCache,
+    lastUpdated,
+    lastUpdatedText,
+    refetch 
+  };
 };
