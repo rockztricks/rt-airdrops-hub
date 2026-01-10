@@ -30,7 +30,14 @@ const AirdropCardSkeleton = () => (
 
 const AirdropGrid = ({ category }: AirdropGridProps) => {
   const [currentPage, setCurrentPage] = useState(1);
-  const { airdrops, isLoading, error, isUsingAirtable, refetch } = useAirdrops();
+  const { airdrops, isLoading, isBackgroundRefreshing, error, isUsingAirtable, isUsingCache, lastUpdatedText, refetch } = useAirdrops();
+  const [isRetrying, setIsRetrying] = useState(false);
+  
+  const handleRetry = async () => {
+    setIsRetrying(true);
+    await refetch();
+    setIsRetrying(false);
+  };
 
   // Map Airtable data to component format
   const mappedAirdrops: Airdrop[] = useMemo(() => {
@@ -103,33 +110,41 @@ const AirdropGrid = ({ category }: AirdropGridProps) => {
             </h2>
             <p className="text-muted-foreground text-sm md:text-base mt-1">
               {isLoading ? "Loading..." : `${filteredAirdrops.length} opportunities available`}
-              {isUsingAirtable && (
+              {isUsingAirtable && !isUsingCache && (
                 <span className="ml-2 text-xs text-primary">(Live data)</span>
               )}
+              {isUsingCache && (
+                <span className="ml-2 text-xs text-yellow-500">📦 Using cached data</span>
+              )}
             </p>
+            {lastUpdatedText && (
+              <p className="text-xs text-muted-foreground mt-1">{lastUpdatedText}</p>
+            )}
           </div>
           
           {/* Refresh button */}
           <button
             onClick={refetch}
-            disabled={isLoading}
+            disabled={isLoading || isBackgroundRefreshing}
             className="flex items-center gap-2 px-3 py-2 glass-card hover:bg-white/10 transition-colors disabled:opacity-50"
             aria-label="Refresh airdrops"
           >
-            <RefreshCw className={`w-4 h-4 ${isLoading ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`w-4 h-4 ${isLoading || isBackgroundRefreshing ? 'animate-spin' : ''}`} />
             <span className="hidden sm:inline text-sm">Refresh</span>
           </button>
         </div>
 
         {/* Error message */}
         {error && (
-          <div className="flex items-center gap-2 p-4 mb-6 glass-card border border-destructive/50 text-destructive">
+          <div className="flex items-center gap-2 p-4 mb-6 glass-card border border-yellow-500/50 text-yellow-500">
             <AlertCircle className="w-5 h-5 flex-shrink-0" />
             <p className="text-sm">{error}</p>
             <button
-              onClick={refetch}
-              className="ml-auto px-3 py-1 text-sm bg-destructive/20 hover:bg-destructive/30 rounded transition-colors"
+              onClick={handleRetry}
+              disabled={isRetrying}
+              className="ml-auto px-3 py-1 text-sm bg-yellow-500/20 hover:bg-yellow-500/30 rounded transition-colors flex items-center gap-2"
             >
+              {isRetrying && <RefreshCw className="w-3 h-3 animate-spin" />}
               Retry
             </button>
           </div>

@@ -1,14 +1,37 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, Zap, Volume2, VolumeX, Bookmark } from "lucide-react";
+import { Menu, X, Zap, Volume2, VolumeX, Bookmark, RefreshCw } from "lucide-react";
 import NotificationDropdown from "./NotificationDropdown";
 import { useBookmarks } from "@/hooks/useBookmarks";
+import { useAirdrops } from "@/hooks/useAirdrops";
+import { toast } from "@/hooks/use-toast";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(true);
   const location = useLocation();
   const { bookmarkCount } = useBookmarks();
+  const { refetch, isBackgroundRefreshing, lastUpdatedText, isUsingCache } = useAirdrops();
+  const [isManualRefreshing, setIsManualRefreshing] = useState(false);
+
+  const handleRefresh = async () => {
+    setIsManualRefreshing(true);
+    try {
+      await refetch();
+      toast({
+        title: "Data refreshed",
+        description: "Airdrops have been updated with the latest data.",
+      });
+    } catch {
+      toast({
+        title: "Refresh failed",
+        description: "Could not refresh data. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsManualRefreshing(false);
+    }
+  };
 
   // Close menu on escape key
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -31,6 +54,8 @@ const Header = () => {
     }
     return location.pathname === path;
   };
+
+  const isRefreshing = isManualRefreshing || isBackgroundRefreshing;
 
   return (
     <header 
@@ -64,6 +89,28 @@ const Header = () => {
 
           {/* Action Buttons */}
           <div className="flex items-center gap-3">
+            {/* Last Updated & Refresh Button */}
+            <div className="hidden md:flex items-center gap-2">
+              {lastUpdatedText && (
+                <span className={`text-xs ${isUsingCache ? 'text-yellow-500' : 'text-muted-foreground'}`}>
+                  {isUsingCache && '📦 '}
+                  {lastUpdatedText}
+                </span>
+              )}
+              <button
+                onClick={handleRefresh}
+                disabled={isRefreshing}
+                className="w-10 h-10 glass-card flex items-center justify-center hover:bg-white/10 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:opacity-50"
+                aria-label="Refresh data"
+                title="Refresh airdrops data"
+              >
+                <RefreshCw 
+                  className={`w-4 h-4 text-muted-foreground hover:text-foreground ${isRefreshing ? 'animate-spin' : ''}`} 
+                  aria-hidden="true" 
+                />
+              </button>
+            </div>
+
             {/* Sound Toggle */}
             <button
               onClick={() => setSoundEnabled(!soundEnabled)}
@@ -136,6 +183,25 @@ const Header = () => {
                 {link.name}
               </Link>
             ))}
+            
+            {/* Mobile Refresh & Status */}
+            <div className="flex items-center justify-between py-3 px-4 text-sm text-muted-foreground">
+              {lastUpdatedText && (
+                <span className={isUsingCache ? 'text-yellow-500' : ''}>
+                  {isUsingCache && '📦 '}
+                  {lastUpdatedText}
+                </span>
+              )}
+              <button
+                onClick={handleRefresh}
+                disabled={isRefreshing}
+                className="flex items-center gap-2 text-primary"
+              >
+                <RefreshCw className={`w-4 h-4 ${isRefreshing ? 'animate-spin' : ''}`} />
+                Refresh
+              </button>
+            </div>
+
             <div className="flex items-center gap-3 mt-4 pt-4 border-t border-white/10">
               <button
                 onClick={() => setSoundEnabled(!soundEnabled)}
