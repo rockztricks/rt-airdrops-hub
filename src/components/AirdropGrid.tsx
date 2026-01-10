@@ -1,8 +1,11 @@
 import { useState, useMemo, useEffect } from "react";
 import AirdropCard, { Airdrop } from "./AirdropCard";
-import { ChevronLeft, ChevronRight, RefreshCw, AlertCircle } from "lucide-react";
+import { ChevronLeft, ChevronRight, RefreshCw, CheckCircle } from "lucide-react";
 import { useAirdrops } from "@/hooks/useAirdrops";
-import { Skeleton } from "@/components/ui/skeleton";
+import EmptyState from "./EmptyState";
+import ErrorState from "./ErrorState";
+import LoadingIndicator from "./LoadingIndicator";
+import { toast } from "@/hooks/use-toast";
 
 interface AirdropGridProps {
   category: string;
@@ -10,33 +13,94 @@ interface AirdropGridProps {
 
 const ITEMS_PER_PAGE = 9;
 
-// Skeleton loading card
-const AirdropCardSkeleton = () => (
-  <div className="glass-card p-4 space-y-4">
-    <Skeleton className="h-40 w-full rounded-lg" />
-    <Skeleton className="h-6 w-3/4" />
-    <Skeleton className="h-4 w-full" />
-    <div className="flex gap-2">
-      <Skeleton className="h-6 w-16 rounded-full" />
-      <Skeleton className="h-6 w-20 rounded-full" />
+// Premium skeleton card matching exact airdrop card design
+const AirdropCardSkeleton = ({ index = 0 }: { index?: number }) => (
+  <div 
+    className="glass-card overflow-hidden animate-fade-in-up opacity-0"
+    style={{ animationDelay: `${index * 50}ms`, animationFillMode: 'forwards' }}
+  >
+    {/* Image area */}
+    <div className="relative h-44 overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-r from-slate-800 via-slate-700 to-slate-800 bg-[length:200%_100%] animate-shimmer" />
+      {/* Status badge skeleton */}
+      <div className="absolute top-3 left-3 w-20 h-7 rounded-full bg-slate-700/50" />
+      {/* Bookmark skeleton */}
+      <div className="absolute top-3 right-3 w-9 h-9 rounded-full bg-slate-700/50" />
     </div>
-    <div className="flex justify-between">
-      <Skeleton className="h-4 w-20" />
-      <Skeleton className="h-4 w-16" />
+    
+    {/* Content area */}
+    <div className="p-5 space-y-4">
+      {/* Title */}
+      <div className="h-6 w-3/4 rounded bg-gradient-to-r from-slate-800 via-slate-700 to-slate-800 bg-[length:200%_100%] animate-shimmer" />
+      
+      {/* Subtitle */}
+      <div className="h-4 w-full rounded bg-gradient-to-r from-slate-800 via-slate-700 to-slate-800 bg-[length:200%_100%] animate-shimmer" />
+      
+      {/* Tags */}
+      <div className="flex gap-2">
+        <div className="h-6 w-16 rounded-md bg-slate-800/50" />
+        <div className="h-6 w-20 rounded-md bg-slate-800/50" />
+      </div>
+      
+      {/* Rating */}
+      <div className="flex gap-1">
+        {[...Array(5)].map((_, i) => (
+          <div key={i} className="w-4 h-4 rounded bg-slate-800/50" />
+        ))}
+        <div className="ml-2 w-10 h-4 rounded bg-slate-800/50" />
+      </div>
+      
+      {/* Metrics */}
+      <div className="grid grid-cols-3 gap-3">
+        {[...Array(3)].map((_, i) => (
+          <div key={i} className="p-2 bg-slate-800/30 rounded-lg space-y-2">
+            <div className="w-4 h-4 mx-auto rounded bg-slate-700/50" />
+            <div className="h-3 w-12 mx-auto rounded bg-slate-700/50" />
+            <div className="h-4 w-16 mx-auto rounded bg-slate-700/50" />
+          </div>
+        ))}
+      </div>
+      
+      {/* Buttons */}
+      <div className="flex gap-3 pt-1">
+        <div className="flex-1 h-10 rounded-lg bg-slate-800/50" />
+        <div className="flex-1 h-10 rounded-lg bg-gradient-to-r from-blue-600/30 via-purple-600/30 to-pink-600/30" />
+      </div>
     </div>
-    <Skeleton className="h-10 w-full rounded-lg" />
   </div>
 );
 
 const AirdropGrid = ({ category }: AirdropGridProps) => {
   const [currentPage, setCurrentPage] = useState(1);
-  const { airdrops, isLoading, isBackgroundRefreshing, error, isUsingAirtable, isUsingCache, lastUpdatedText, refetch } = useAirdrops();
-  const [isRetrying, setIsRetrying] = useState(false);
-  
-  const handleRetry = async () => {
-    setIsRetrying(true);
-    await refetch();
-    setIsRetrying(false);
+  const [showSuccessIndicator, setShowSuccessIndicator] = useState(false);
+  const { 
+    airdrops, 
+    isLoading, 
+    isBackgroundRefreshing, 
+    error, 
+    isUsingAirtable, 
+    isUsingCache, 
+    lastUpdatedText, 
+    refetch 
+  } = useAirdrops();
+
+  // Handle refresh with success feedback
+  const handleRefresh = async () => {
+    try {
+      await refetch();
+      setShowSuccessIndicator(true);
+      toast({
+        title: "Data refreshed successfully",
+        description: "You're now viewing the latest airdrops.",
+      });
+      setTimeout(() => setShowSuccessIndicator(false), 2000);
+    } catch {
+      toast({
+        title: "Refresh failed",
+        description: "Unable to fetch latest data. Please try again.",
+        variant: "destructive",
+      });
+    }
   };
 
   // Map Airtable data to component format
@@ -63,7 +127,7 @@ const AirdropGrid = ({ category }: AirdropGridProps) => {
     );
   }, [category, mappedAirdrops]);
 
-  // Reset to page 1 when category changes
+  // Reset to page 1 when category changes with smooth scroll
   useEffect(() => {
     setCurrentPage(1);
   }, [category]);
@@ -98,8 +162,22 @@ const AirdropGrid = ({ category }: AirdropGridProps) => {
     return pages;
   };
 
+  const isRefreshing = isLoading || isBackgroundRefreshing;
+
   return (
-    <section id="airdrops" className="py-8 md:py-12">
+    <section id="airdrops" className="py-8 md:py-12 relative">
+      {/* Background refresh loading bar */}
+      {isBackgroundRefreshing && !isLoading && (
+        <LoadingIndicator variant="bar" isVisible={true} />
+      )}
+
+      {/* Corner loading indicator for background refresh */}
+      <LoadingIndicator 
+        variant="corner" 
+        message="Syncing data..." 
+        isVisible={isBackgroundRefreshing && !isLoading} 
+      />
+
       <div className="container mx-auto px-4">
         {/* Section Header */}
         <div className="flex items-center justify-between mb-6 md:mb-8">
@@ -109,115 +187,159 @@ const AirdropGrid = ({ category }: AirdropGridProps) => {
               <span className="gradient-text">Airdrops</span>
             </h2>
             <p className="text-muted-foreground text-sm md:text-base mt-1">
-              {isLoading ? "Loading..." : `${filteredAirdrops.length} opportunities available`}
-              {isUsingAirtable && !isUsingCache && (
-                <span className="ml-2 text-xs text-primary">(Live data)</span>
-              )}
-              {isUsingCache && (
-                <span className="ml-2 text-xs text-yellow-500">📦 Using cached data</span>
+              {isLoading ? (
+                <span className="inline-flex items-center gap-2">
+                  <span className="inline-block w-3 h-3 rounded-full bg-primary animate-pulse" />
+                  Loading opportunities...
+                </span>
+              ) : (
+                <>
+                  {filteredAirdrops.length} opportunities available
+                  {isUsingAirtable && !isUsingCache && (
+                    <span className="ml-2 text-xs text-emerald-400 inline-flex items-center gap-1">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                      Live data
+                    </span>
+                  )}
+                  {isUsingCache && (
+                    <span className="ml-2 text-xs text-yellow-500">📦 Using cached data</span>
+                  )}
+                </>
               )}
             </p>
-            {lastUpdatedText && (
-              <p className="text-xs text-muted-foreground mt-1">{lastUpdatedText}</p>
+            {lastUpdatedText && !isLoading && (
+              <p className="text-xs text-muted-foreground mt-1 flex items-center gap-1">
+                {showSuccessIndicator && (
+                  <CheckCircle className="w-3 h-3 text-emerald-400 animate-success-check" />
+                )}
+                {lastUpdatedText}
+              </p>
             )}
           </div>
           
           {/* Refresh button */}
           <button
-            onClick={refetch}
-            disabled={isLoading || isBackgroundRefreshing}
-            className="flex items-center gap-2 px-3 py-2 glass-card hover:bg-white/10 transition-colors disabled:opacity-50"
+            onClick={handleRefresh}
+            disabled={isRefreshing}
+            className={`flex items-center gap-2 px-3 py-2 glass-card hover:bg-white/10 transition-all disabled:opacity-50 ${
+              isRefreshing ? 'cursor-wait' : 'cursor-pointer'
+            }`}
             aria-label="Refresh airdrops"
           >
-            <RefreshCw className={`w-4 h-4 ${isLoading || isBackgroundRefreshing ? 'animate-spin' : ''}`} />
-            <span className="hidden sm:inline text-sm">Refresh</span>
+            {showSuccessIndicator ? (
+              <CheckCircle className="w-4 h-4 text-emerald-400" />
+            ) : (
+              <RefreshCw className={`w-4 h-4 ${isRefreshing ? 'animate-spin' : ''}`} />
+            )}
+            <span className="hidden sm:inline text-sm">
+              {isRefreshing ? 'Refreshing...' : 'Refresh'}
+            </span>
           </button>
         </div>
 
-        {/* Error message */}
-        {error && (
-          <div className="flex items-center gap-2 p-4 mb-6 glass-card border border-yellow-500/50 text-yellow-500">
-            <AlertCircle className="w-5 h-5 flex-shrink-0" />
-            <p className="text-sm">{error}</p>
+        {/* Error state - full error display when no data */}
+        {error && !isLoading && filteredAirdrops.length === 0 && (
+          <ErrorState
+            title="Unable to Load Airdrops"
+            message={error}
+            onRetry={handleRefresh}
+            hasCachedData={isUsingCache}
+          />
+        )}
+
+        {/* Error banner - when we have data but refresh failed */}
+        {error && filteredAirdrops.length > 0 && (
+          <div className="flex items-center gap-3 p-4 mb-6 glass-card border border-yellow-500/30 text-yellow-400 animate-fade-in">
+            <div className="w-2 h-2 rounded-full bg-yellow-400 animate-pulse" />
+            <p className="text-sm flex-1">{error}</p>
             <button
-              onClick={handleRetry}
-              disabled={isRetrying}
-              className="ml-auto px-3 py-1 text-sm bg-yellow-500/20 hover:bg-yellow-500/30 rounded transition-colors flex items-center gap-2"
+              onClick={handleRefresh}
+              disabled={isRefreshing}
+              className="flex items-center gap-2 px-3 py-1.5 text-sm bg-yellow-500/20 hover:bg-yellow-500/30 rounded-lg transition-colors disabled:opacity-50"
             >
-              {isRetrying && <RefreshCw className="w-3 h-3 animate-spin" />}
+              <RefreshCw className={`w-3 h-3 ${isRefreshing ? 'animate-spin' : ''}`} />
               Retry
             </button>
           </div>
         )}
 
-        {/* Loading state */}
+        {/* Loading state with skeleton cards */}
         {isLoading ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 mb-8 md:mb-12">
             {Array.from({ length: ITEMS_PER_PAGE }).map((_, index) => (
-              <AirdropCardSkeleton key={index} />
+              <AirdropCardSkeleton key={index} index={index} />
             ))}
           </div>
         ) : (
           <>
-            {/* Grid - 1 col mobile, 2 col tablet, 3 col desktop */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 mb-8 md:mb-12">
-              {paginatedAirdrops.map((airdrop, index) => (
-                <AirdropCard key={airdrop.id} airdrop={airdrop} index={index} />
-              ))}
-            </div>
-
             {/* Empty state */}
-            {filteredAirdrops.length === 0 && (
-              <div className="text-center py-12">
-                <p className="text-muted-foreground text-lg">
-                  No airdrops found in this category.
-                </p>
-              </div>
-            )}
-
-            {/* Pagination */}
-            {totalPages > 1 && (
-              <div className="flex items-center justify-center gap-1 sm:gap-2">
-                <button
-                  onClick={() => goToPage(currentPage - 1)}
-                  disabled={currentPage === 1}
-                  className="flex items-center gap-1 px-3 sm:px-4 py-2 min-h-[44px] glass-card disabled:opacity-50 disabled:cursor-not-allowed hover:bg-white/10 transition-colors"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                  <span className="hidden sm:inline">Previous</span>
-                </button>
-
-                <div className="flex items-center gap-1">
-                  {getPageNumbers().map((page, index) =>
-                    page === "..." ? (
-                      <span key={index} className="px-2 sm:px-3 py-2 text-muted-foreground">
-                        ...
-                      </span>
-                    ) : (
-                      <button
-                        key={index}
-                        onClick={() => goToPage(page as number)}
-                        className={`min-w-[40px] min-h-[44px] w-10 h-10 rounded-lg font-medium transition-all duration-200 ${
-                          currentPage === page
-                            ? "bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 text-white shadow-lg"
-                            : "glass-card hover:bg-white/10"
-                        }`}
-                      >
-                        {page}
-                      </button>
-                    )
-                  )}
+            {filteredAirdrops.length === 0 && !error ? (
+              <EmptyState
+                icon={category === "all" ? "inbox" : "filter"}
+                title={category === "all" ? "No Airdrops Available" : `No ${category} Airdrops`}
+                message={
+                  category === "all"
+                    ? "There are currently no airdrops available. Check back soon for new opportunities!"
+                    : `We couldn't find any airdrops in the ${category} category.`
+                }
+                onAction={handleRefresh}
+                actionLabel="Refresh Data"
+                showFilterHint={category !== "all"}
+              />
+            ) : (
+              <>
+                {/* Grid with staggered animation */}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 mb-8 md:mb-12">
+                  {paginatedAirdrops.map((airdrop, index) => (
+                    <AirdropCard key={airdrop.id} airdrop={airdrop} index={index} />
+                  ))}
                 </div>
 
-                <button
-                  onClick={() => goToPage(currentPage + 1)}
-                  disabled={currentPage === totalPages}
-                  className="flex items-center gap-1 px-3 sm:px-4 py-2 min-h-[44px] glass-card disabled:opacity-50 disabled:cursor-not-allowed hover:bg-white/10 transition-colors"
-                >
-                  <span className="hidden sm:inline">Next</span>
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
+                {/* Pagination */}
+                {totalPages > 1 && (
+                  <div className="flex items-center justify-center gap-1 sm:gap-2 animate-fade-in">
+                    <button
+                      onClick={() => goToPage(currentPage - 1)}
+                      disabled={currentPage === 1}
+                      className="flex items-center gap-1 px-3 sm:px-4 py-2 min-h-[44px] glass-card disabled:opacity-50 disabled:cursor-not-allowed hover:bg-white/10 transition-colors"
+                    >
+                      <ChevronLeft className="w-4 h-4" />
+                      <span className="hidden sm:inline">Previous</span>
+                    </button>
+
+                    <div className="flex items-center gap-1">
+                      {getPageNumbers().map((page, index) =>
+                        page === "..." ? (
+                          <span key={index} className="px-2 sm:px-3 py-2 text-muted-foreground">
+                            ...
+                          </span>
+                        ) : (
+                          <button
+                            key={index}
+                            onClick={() => goToPage(page as number)}
+                            className={`min-w-[40px] min-h-[44px] w-10 h-10 rounded-lg font-medium transition-all duration-200 ${
+                              currentPage === page
+                                ? "bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 text-white shadow-lg"
+                                : "glass-card hover:bg-white/10"
+                            }`}
+                          >
+                            {page}
+                          </button>
+                        )
+                      )}
+                    </div>
+
+                    <button
+                      onClick={() => goToPage(currentPage + 1)}
+                      disabled={currentPage === totalPages}
+                      className="flex items-center gap-1 px-3 sm:px-4 py-2 min-h-[44px] glass-card disabled:opacity-50 disabled:cursor-not-allowed hover:bg-white/10 transition-colors"
+                    >
+                      <span className="hidden sm:inline">Next</span>
+                      <ChevronRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                )}
+              </>
             )}
           </>
         )}

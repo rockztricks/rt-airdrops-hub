@@ -1,5 +1,5 @@
-import { Star, Bookmark, Clock, Users, Gift, ExternalLink, Flame, Zap, Timer, Sparkles } from "lucide-react";
-import { useState, useEffect } from "react";
+import { Star, Bookmark, Clock, Users, Gift, ExternalLink, Flame, Zap, Timer, Sparkles, Loader2 } from "lucide-react";
+import { useState } from "react";
 import { useBookmarks } from "@/hooks/useBookmarks";
 
 export interface Airdrop {
@@ -35,6 +35,8 @@ interface AirdropCardPropsWithIndex extends AirdropCardProps {
 const AirdropCard = ({ airdrop, index = 0 }: AirdropCardPropsWithIndex) => {
   const { isBookmarked, toggleBookmark } = useBookmarks();
   const [justBookmarked, setJustBookmarked] = useState(false);
+  const [imageLoaded, setImageLoaded] = useState(false);
+  const [imageError, setImageError] = useState(false);
   const bookmarked = isBookmarked(airdrop.id, 'airdrop');
   const status = statusConfig[airdrop.status];
   const StatusIcon = status.icon;
@@ -48,6 +50,8 @@ const AirdropCard = ({ airdrop, index = 0 }: AirdropCardPropsWithIndex) => {
   };
 
   const isLive = airdrop.status === "live";
+  const isHttpImage = airdrop.image.startsWith('http');
+  const isEmoji = !isHttpImage && airdrop.image.length <= 4;
 
   return (
     <article 
@@ -57,9 +61,37 @@ const AirdropCard = ({ airdrop, index = 0 }: AirdropCardPropsWithIndex) => {
     >
       {/* Featured Image */}
       <div className="relative h-44 overflow-hidden" aria-hidden="true">
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-600/30 via-purple-600/30 to-pink-600/30 flex items-center justify-center text-6xl transition-transform duration-500 group-hover:scale-110">
-          {airdrop.image}
-        </div>
+        {/* Gradient background - always visible as base */}
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-600/30 via-purple-600/30 to-pink-600/30" />
+        
+        {/* Loading shimmer */}
+        {isHttpImage && !imageLoaded && !imageError && (
+          <div className="absolute inset-0 bg-gradient-to-r from-slate-800 via-slate-700 to-slate-800 bg-[length:200%_100%] animate-shimmer flex items-center justify-center">
+            <Loader2 className="w-6 h-6 text-muted-foreground animate-spin" />
+          </div>
+        )}
+
+        {/* HTTP Image with lazy loading and fade-in */}
+        {isHttpImage && !imageError && (
+          <img
+            src={airdrop.image}
+            alt={airdrop.name}
+            loading="lazy"
+            onLoad={() => setImageLoaded(true)}
+            onError={() => setImageError(true)}
+            className={`absolute inset-0 w-full h-full object-cover transition-all duration-500 group-hover:scale-110 ${
+              imageLoaded ? 'opacity-100 blur-0' : 'opacity-0 blur-sm'
+            }`}
+          />
+        )}
+
+        {/* Emoji fallback */}
+        {(isEmoji || imageError) && (
+          <div className="absolute inset-0 flex items-center justify-center text-6xl transition-transform duration-500 group-hover:scale-110">
+            {isEmoji ? airdrop.image : '🪂'}
+          </div>
+        )}
+
         <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent" />
         
         {/* Status Badge */}
