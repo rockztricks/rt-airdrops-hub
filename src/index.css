@@ -109,6 +109,37 @@
     filter: brightness(0.95);
   }
 
+  /* Mobile: Remove hover states, use active states */
+  @media (hover: none) and (pointer: coarse) {
+    .glow-button:hover {
+      box-shadow: 0 0 20px hsl(250 80% 60% / 0.3);
+      transform: none;
+      filter: none;
+    }
+    
+    .glass-card-hover:hover {
+      @apply bg-card/60 border-white/10;
+      box-shadow: none;
+    }
+    
+    .nav-link:hover::after {
+      @apply w-0;
+    }
+    
+    .card-premium:hover::before {
+      @apply opacity-0;
+    }
+    
+    .card-premium:hover {
+      box-shadow: none;
+    }
+    
+    .btn-premium:hover {
+      transform: none;
+      filter: none;
+    }
+  }
+
   .status-badge {
     @apply px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wide;
   }
@@ -383,4 +414,46 @@
 
 .animate-success-check {
   animation: success-check 0.5s ease-out forwards;
+}
+
+/* Pull-to-refresh indicator */
+@keyframes pull-indicator {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(4px) rotate(180deg);
+  }
+}
+
+.animate-pull-indicator {
+  animation: pull-indicator 1s ease-in-out infinite;
+}
+
+/* Slide in from right animation */
+@keyframes slide-in-from-right {
+  0% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-in-right {
+  animation: slide-in-from-right 0.3s ease-out forwards;
+}
+
+/* Mobile touch feedback */
+@media (hover: none) and (pointer: coarse) {
+  .touch-feedback {
+    @apply active:bg-white/10 active:scale-[0.98] transition-all duration-150;
+  }
+  
+  /* Larger touch targets on mobile */
+  .touch-target {
+    @apply min-h-[44px] min-w-[44px];
+  }
 }

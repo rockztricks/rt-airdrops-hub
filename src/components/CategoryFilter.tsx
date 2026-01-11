@@ -34,17 +34,19 @@ const CategoryFilter = ({ activeCategory, onCategoryChange }: CategoryFilterProp
               <button
                 key={category.id}
                 onClick={() => onCategoryChange(category.id)}
-                className={`flex items-center gap-1.5 md:gap-2 px-3 md:px-5 py-2.5 md:py-3 min-h-[44px] rounded-full whitespace-nowrap transition-all duration-300 ${
+                className={`flex items-center gap-1.5 md:gap-2 px-4 md:px-5 py-3 md:py-3 min-h-[48px] rounded-full whitespace-nowrap transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.97] ${
                   isActive
                     ? "bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 text-white shadow-lg shadow-purple-500/25"
-                    : "glass-card hover:bg-white/10 text-muted-foreground hover:text-foreground"
+                    : "glass-card text-muted-foreground active:bg-white/15"
                 }`}
+                aria-pressed={isActive}
+                aria-label={`Filter by ${category.name} (${category.count} items)`}
               >
-                <Icon className="w-4 h-4" />
+                <Icon className="w-4 h-4" aria-hidden="true" />
                 <span className="font-medium text-sm md:text-base">{category.name}</span>
                 <span className={`text-xs px-1.5 md:px-2 py-0.5 rounded-full ${
                   isActive ? "bg-white/20" : "bg-white/5"
-                }`}>
+                }`} aria-hidden="true">
                   {category.count}
                 </span>
               </button>

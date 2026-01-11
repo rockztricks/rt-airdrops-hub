@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useMemo } from "react";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 interface Particle {
   id: number;
@@ -20,6 +21,7 @@ const particleColors = [
 
 const FloatingParticles = React.forwardRef<HTMLDivElement>((_, ref) => {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const isMobile = useIsMobile();
 
   // Check for reduced motion preference
   useEffect(() => {
@@ -31,11 +33,11 @@ const FloatingParticles = React.forwardRef<HTMLDivElement>((_, ref) => {
     return () => mediaQuery.removeEventListener("change", handler);
   }, []);
 
-  // Generate particles once
+  // Generate particles - reduced on mobile for performance
   const particles = useMemo(() => {
     const newParticles: Particle[] = [];
-    // Reduce particle count for accessibility
-    const count = prefersReducedMotion ? 0 : 30;
+    // Disable on mobile, reduce for accessibility
+    const count = prefersReducedMotion || isMobile ? 0 : 30;
     for (let i = 0; i < count; i++) {
       newParticles.push({
         id: i,
@@ -47,10 +49,10 @@ const FloatingParticles = React.forwardRef<HTMLDivElement>((_, ref) => {
       });
     }
     return newParticles;
-  }, [prefersReducedMotion]);
+  }, [prefersReducedMotion, isMobile]);
 
-  // Don't render anything if user prefers reduced motion
-  if (prefersReducedMotion) {
+  // Don't render anything if user prefers reduced motion or on mobile
+  if (prefersReducedMotion || isMobile) {
     return null;
   }
 

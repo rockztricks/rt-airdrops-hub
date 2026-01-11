@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, Zap, Volume2, VolumeX, Bookmark, RefreshCw } from "lucide-react";
+import { Menu, X, Zap, Volume2, VolumeX, Bookmark, RefreshCw, Bell, Share2 } from "lucide-react";
 import NotificationDropdown from "./NotificationDropdown";
 import { useBookmarks } from "@/hooks/useBookmarks";
 import { useAirdrops } from "@/hooks/useAirdrops";
@@ -13,6 +13,62 @@ const Header = () => {
   const { bookmarkCount } = useBookmarks();
   const { refetch, isBackgroundRefreshing, lastUpdatedText, isUsingCache } = useAirdrops();
   const [isManualRefreshing, setIsManualRefreshing] = useState(false);
+
+  // Close mobile menu on route change
+  useEffect(() => {
+    setIsMenuOpen(false);
+  }, [location.pathname]);
+
+  // Close menu on backdrop click or escape - handled via effect
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsMenuOpen(false);
+    };
+    
+    // Prevent body scroll when menu is open
+    document.body.style.overflow = 'hidden';
+    document.addEventListener('keydown', handleEscape);
+    
+    return () => {
+      document.body.style.overflow = '';
+      document.removeEventListener('keydown', handleEscape);
+    };
+  }, [isMenuOpen]);
+
+  // Native Share API handler
+  const handleNativeShare = useCallback(async () => {
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: 'RT Airdrops',
+          text: 'Discover the latest crypto airdrops and opportunities!',
+          url: window.location.href,
+        });
+      } catch (err) {
+        // User cancelled or error
+        if ((err as Error).name !== 'AbortError') {
+          console.error('Share failed:', err);
+        }
+      }
+    } else {
+      // Fallback to clipboard
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        toast({
+          title: "Link copied!",
+          description: "Share this page with your friends.",
+        });
+      } catch {
+        toast({
+          title: "Unable to share",
+          description: "Please copy the URL manually.",
+          variant: "destructive",
+        });
+      }
+    }
+  }, []);
 
   const handleRefresh = async () => {
     setIsManualRefreshing(true);
@@ -33,12 +89,6 @@ const Header = () => {
     }
   };
 
-  // Close menu on escape key
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "Escape" && isMenuOpen) {
-      setIsMenuOpen(false);
-    }
-  };
 
   const navLinks = [
     { name: "Home", path: "/" },
@@ -61,7 +111,6 @@ const Header = () => {
     <header 
       className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-xl border-b border-white/5"
       role="banner"
-      onKeyDown={handleKeyDown}
     >
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16 md:h-20">
@@ -158,78 +207,105 @@ const Header = () => {
         </div>
       </div>
 
-      {/* Mobile Menu */}
+      {/* Mobile Menu Backdrop */}
       {isMenuOpen && (
         <div 
-          id="mobile-menu"
-          className="lg:hidden bg-background/95 backdrop-blur-xl border-t border-white/5"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Mobile navigation menu"
-        >
-          <nav className="container mx-auto px-4 py-4 flex flex-col gap-2" role="navigation" aria-label="Mobile navigation">
-            {navLinks.map((link) => (
+          className="fixed inset-0 top-16 md:top-20 bg-black/60 backdrop-blur-sm z-40 lg:hidden animate-fade-in"
+          onClick={() => setIsMenuOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
+      {/* Mobile Menu - Slide-in Drawer */}
+      <div 
+        id="mobile-menu"
+        className={`fixed top-16 md:top-20 right-0 bottom-0 w-[85%] max-w-sm bg-background/98 backdrop-blur-xl border-l border-white/10 z-50 lg:hidden transform transition-transform duration-300 ease-out ${
+          isMenuOpen ? 'translate-x-0' : 'translate-x-full'
+        }`}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Mobile navigation menu"
+        aria-hidden={!isMenuOpen}
+      >
+        <nav className="h-full overflow-y-auto overscroll-contain px-4 py-6 flex flex-col" role="navigation" aria-label="Mobile navigation">
+          {/* Navigation Links */}
+          <div className="flex flex-col gap-1">
+            {navLinks.map((link, index) => (
               <Link
                 key={link.name}
                 to={link.path}
-                className={`py-3 px-4 rounded-lg text-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                className={`min-h-[48px] py-3 px-4 rounded-xl text-lg transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.98] ${
                   isActive(link.path) 
-                    ? "bg-primary/10 text-foreground gradient-text font-semibold" 
-                    : "text-muted-foreground hover:bg-white/5"
+                    ? "bg-primary/15 text-foreground gradient-text font-semibold" 
+                    : "text-muted-foreground active:bg-white/10"
                 }`}
                 onClick={() => setIsMenuOpen(false)}
                 aria-current={isActive(link.path) ? "page" : undefined}
+                style={{ animationDelay: `${index * 50}ms` }}
               >
                 {link.name}
               </Link>
             ))}
+          </div>
             
-            {/* Mobile Refresh & Status */}
-            <div className="flex items-center justify-between py-3 px-4 text-sm text-muted-foreground">
-              {lastUpdatedText && (
-                <span className={isUsingCache ? 'text-yellow-500' : ''}>
-                  {isUsingCache && '📦 '}
-                  {lastUpdatedText}
+          {/* Mobile Refresh & Status */}
+          <div className="flex items-center justify-between py-4 px-4 mt-4 text-sm text-muted-foreground border-t border-white/10">
+            {lastUpdatedText && (
+              <span className={isUsingCache ? 'text-yellow-500' : ''}>
+                {isUsingCache && '📦 '}
+                {lastUpdatedText}
+              </span>
+            )}
+            <button
+              onClick={handleRefresh}
+              disabled={isRefreshing}
+              className="flex items-center gap-2 text-primary min-h-[44px] px-3 active:scale-95 transition-transform"
+            >
+              <RefreshCw className={`w-4 h-4 ${isRefreshing ? 'animate-spin' : ''}`} />
+              Refresh
+            </button>
+          </div>
+
+          {/* Quick Actions Grid */}
+          <div className="grid grid-cols-2 gap-3 mt-4 pt-4 border-t border-white/10">
+            <button
+              onClick={() => setSoundEnabled(!soundEnabled)}
+              className="min-h-[56px] py-4 glass-card flex flex-col items-center justify-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-95 transition-transform"
+              aria-label={soundEnabled ? "Mute sound" : "Enable sound"}
+              aria-pressed={soundEnabled}
+            >
+              {soundEnabled ? <Volume2 className="w-5 h-5" aria-hidden="true" /> : <VolumeX className="w-5 h-5" aria-hidden="true" />}
+              <span className="text-xs">Sound</span>
+            </button>
+            <Link 
+              to="/bookmarks"
+              onClick={() => setIsMenuOpen(false)}
+              className="min-h-[56px] py-4 glass-card flex flex-col items-center justify-center gap-1.5 relative focus:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-95 transition-transform"
+              aria-label={`Bookmarks${bookmarkCount > 0 ? ` (${bookmarkCount})` : ""}`}
+            >
+              <Bookmark className="w-5 h-5" aria-hidden="true" />
+              <span className="text-xs">Saved</span>
+              {bookmarkCount > 0 && (
+                <span className="absolute top-2 right-4 min-w-[18px] h-[18px] bg-primary rounded-full text-[10px] font-bold text-primary-foreground flex items-center justify-center">
+                  {bookmarkCount}
                 </span>
               )}
-              <button
-                onClick={handleRefresh}
-                disabled={isRefreshing}
-                className="flex items-center gap-2 text-primary"
-              >
-                <RefreshCw className={`w-4 h-4 ${isRefreshing ? 'animate-spin' : ''}`} />
-                Refresh
-              </button>
-            </div>
+            </Link>
+            <NotificationDropdown />
+            <button
+              onClick={handleNativeShare}
+              className="min-h-[56px] py-4 glass-card flex flex-col items-center justify-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-95 transition-transform"
+              aria-label="Share this page"
+            >
+              <Share2 className="w-5 h-5" aria-hidden="true" />
+              <span className="text-xs">Share</span>
+            </button>
+          </div>
 
-            <div className="flex items-center gap-3 mt-4 pt-4 border-t border-white/10">
-              <button
-                onClick={() => setSoundEnabled(!soundEnabled)}
-                className="flex-1 min-h-[44px] py-3 glass-card flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                aria-label={soundEnabled ? "Mute sound" : "Enable sound"}
-                aria-pressed={soundEnabled}
-              >
-                {soundEnabled ? <Volume2 className="w-5 h-5" aria-hidden="true" /> : <VolumeX className="w-5 h-5" aria-hidden="true" />}
-                <span>Sound</span>
-              </button>
-              <Link 
-                to="/bookmarks"
-                onClick={() => setIsMenuOpen(false)}
-                className="flex-1 min-h-[44px] py-3 glass-card flex items-center justify-center gap-2 relative focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                aria-label={`Bookmarks${bookmarkCount > 0 ? ` (${bookmarkCount})` : ""}`}
-              >
-                <Bookmark className="w-5 h-5" aria-hidden="true" />
-                <span>Saved</span>
-                {bookmarkCount > 0 && (
-                  <span className="absolute top-2 right-4 min-w-[16px] h-[16px] bg-primary rounded-full text-[10px] font-bold text-primary-foreground flex items-center justify-center">
-                    {bookmarkCount}
-                  </span>
-                )}
-              </Link>
-            </div>
-          </nav>
-        </div>
-      )}
+          {/* Spacer */}
+          <div className="flex-1" />
+        </nav>
+      </div>
     </header>
   );
 };
