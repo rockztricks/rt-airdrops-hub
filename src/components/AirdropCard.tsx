@@ -171,16 +171,16 @@ const AirdropCard = ({ airdrop, index = 0 }: AirdropCardPropsWithIndex) => {
           </div>
         </div>
 
-        {/* Buttons */}
+        {/* Buttons - min 44px touch targets */}
         <div className="flex gap-3">
           <button 
-            className="flex-1 py-2.5 glass-card text-sm font-medium hover:bg-white/10 transition-colors flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="flex-1 min-h-[44px] py-2.5 glass-card text-sm font-medium hover:bg-white/10 active:scale-[0.98] transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             aria-label={`View details for ${airdrop.name}`}
           >
             Details
           </button>
           <button 
-            className="flex-1 py-2.5 glow-button text-sm flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            className="flex-1 min-h-[44px] py-2.5 glow-button text-sm flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.98] transition-transform"
             aria-label={`Join ${airdrop.name} airdrop`}
           >
             Join Now
