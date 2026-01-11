@@ -9,6 +9,8 @@ import { toast } from "@/hooks/use-toast";
 
 interface AirdropGridProps {
   category: string;
+  externalAirdrops?: Airdrop[];
+  searchQuery?: string;
 }
 
 const ITEMS_PER_PAGE = 9;
@@ -70,7 +72,7 @@ const AirdropCardSkeleton = ({ index = 0 }: { index?: number }) => (
   </div>
 );
 
-const AirdropGrid = ({ category }: AirdropGridProps) => {
+const AirdropGrid = ({ category, externalAirdrops, searchQuery }: AirdropGridProps) => {
   const [currentPage, setCurrentPage] = useState(1);
   const [showSuccessIndicator, setShowSuccessIndicator] = useState(false);
   const { 
@@ -83,6 +85,9 @@ const AirdropGrid = ({ category }: AirdropGridProps) => {
     lastUpdatedText, 
     refetch 
   } = useAirdrops();
+
+  // Use external airdrops if provided (for filtered views)
+  const useExternal = externalAirdrops && externalAirdrops.length > 0;
 
   // Handle refresh with success feedback
   const handleRefresh = async () => {
@@ -121,11 +126,14 @@ const AirdropGrid = ({ category }: AirdropGridProps) => {
   }, [airdrops]);
 
   const filteredAirdrops = useMemo(() => {
+    // If external airdrops provided, use those directly
+    if (useExternal) return externalAirdrops!;
+    
     if (category === "all") return mappedAirdrops;
     return mappedAirdrops.filter(
       (airdrop) => airdrop.category.toLowerCase() === category.toLowerCase()
     );
-  }, [category, mappedAirdrops]);
+  }, [category, mappedAirdrops, useExternal, externalAirdrops]);
 
   // Reset to page 1 when category changes with smooth scroll
   useEffect(() => {
