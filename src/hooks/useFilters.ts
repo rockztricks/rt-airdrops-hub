@@ -41,15 +41,34 @@ const DEFAULT_FILTERS: FilterState = {
 
 const VIEW_MODE_KEY = 'rt-airdrops-view-mode';
 
+// Safe localStorage access
+const getSavedViewMode = (): ViewMode => {
+  try {
+    const saved = localStorage.getItem(VIEW_MODE_KEY);
+    if (saved === 'grid' || saved === 'list' || saved === 'table') {
+      return saved;
+    }
+  } catch {
+    // localStorage not available
+  }
+  return 'grid';
+};
+
 export const useFilters = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const [debouncedSearch, setDebouncedSearch] = useState('');
+  const [isInitialized, setIsInitialized] = useState(false);
 
-  // Initialize filters from URL params
-  const [filters, setFilters] = useState<FilterState>(() => {
-    const savedViewMode = localStorage.getItem(VIEW_MODE_KEY) as ViewMode | null;
+  // Initialize with defaults first, then hydrate from URL/localStorage
+  const [filters, setFilters] = useState<FilterState>(DEFAULT_FILTERS);
+
+  // Hydrate filters from URL params and localStorage on mount
+  useEffect(() => {
+    if (isInitialized) return;
     
-    return {
+    const savedViewMode = getSavedViewMode();
+    
+    setFilters({
       search: searchParams.get('search') || '',
       categories: searchParams.get('categories')?.split(',').filter(Boolean) || [],
       statuses: searchParams.get('statuses')?.split(',').filter(Boolean) || [],
@@ -60,9 +79,11 @@ export const useFilters = () => {
       deadlineFilter: (searchParams.get('deadline') as FilterState['deadlineFilter']) || 'all',
       bookmarkedOnly: searchParams.get('bookmarked') === 'true',
       sortBy: (searchParams.get('sort') as SortOption) || 'newest',
-      viewMode: savedViewMode || 'grid',
-    };
-  });
+      viewMode: savedViewMode,
+    });
+    
+    setIsInitialized(true);
+  }, [searchParams, isInitialized]);
 
   // Debounce search input
   useEffect(() => {
@@ -72,8 +93,10 @@ export const useFilters = () => {
     return () => clearTimeout(timer);
   }, [filters.search]);
 
-  // Sync filters to URL params
+  // Sync filters to URL params (only after initialization)
   useEffect(() => {
+    if (!isInitialized) return;
+    
     const params = new URLSearchParams();
     
     if (filters.search) params.set('search', filters.search);
@@ -88,12 +111,17 @@ export const useFilters = () => {
     if (filters.sortBy !== 'newest') params.set('sort', filters.sortBy);
 
     setSearchParams(params, { replace: true });
-  }, [filters, setSearchParams]);
+  }, [filters, setSearchParams, isInitialized]);
 
   // Save view mode to localStorage
   useEffect(() => {
-    localStorage.setItem(VIEW_MODE_KEY, filters.viewMode);
-  }, [filters.viewMode]);
+    if (!isInitialized) return;
+    try {
+      localStorage.setItem(VIEW_MODE_KEY, filters.viewMode);
+    } catch {
+      // localStorage not available
+    }
+  }, [filters.viewMode, isInitialized]);
 
   const updateFilter = useCallback(<K extends keyof FilterState>(
     key: K, 
@@ -116,11 +144,11 @@ export const useFilters = () => {
   }, []);
 
   const clearFilters = useCallback(() => {
-    setFilters({
+    setFilters(prev => ({
       ...DEFAULT_FILTERS,
-      viewMode: filters.viewMode, // Preserve view mode
-    });
-  }, [filters.viewMode]);
+      viewMode: prev.viewMode, // Preserve view mode
+    }));
+  }, []);
 
   const hasActiveFilters = useMemo(() => {
     return (
