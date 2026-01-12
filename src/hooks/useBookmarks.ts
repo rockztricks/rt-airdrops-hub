@@ -34,24 +34,48 @@ export const useBookmarks = () => {
   }, []);
 
   const addBookmark = useCallback((id: string, type: 'airdrop' | 'post') => {
-    const newBookmark: BookmarkItem = { id, type, timestamp: Date.now() };
-    const updated = [...bookmarks.filter(b => !(b.id === id && b.type === type)), newBookmark];
-    saveBookmarks(updated);
-  }, [bookmarks, saveBookmarks]);
+    setBookmarks(prev => {
+      const newBookmark: BookmarkItem = { id, type, timestamp: Date.now() };
+      const updated = [...prev.filter(b => !(b.id === id && b.type === type)), newBookmark];
+      try {
+        localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(updated));
+      } catch (error) {
+        console.error('Failed to save bookmarks:', error);
+      }
+      return updated;
+    });
+  }, []);
 
   const removeBookmark = useCallback((id: string, type: 'airdrop' | 'post') => {
-    const updated = bookmarks.filter(b => !(b.id === id && b.type === type));
-    saveBookmarks(updated);
-  }, [bookmarks, saveBookmarks]);
+    setBookmarks(prev => {
+      const updated = prev.filter(b => !(b.id === id && b.type === type));
+      try {
+        localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(updated));
+      } catch (error) {
+        console.error('Failed to save bookmarks:', error);
+      }
+      return updated;
+    });
+  }, []);
 
   const toggleBookmark = useCallback((id: string, type: 'airdrop' | 'post') => {
-    const exists = bookmarks.some(b => b.id === id && b.type === type);
-    if (exists) {
-      removeBookmark(id, type);
-    } else {
-      addBookmark(id, type);
-    }
-  }, [bookmarks, addBookmark, removeBookmark]);
+    setBookmarks(prev => {
+      const exists = prev.some(b => b.id === id && b.type === type);
+      let updated: BookmarkItem[];
+      if (exists) {
+        updated = prev.filter(b => !(b.id === id && b.type === type));
+      } else {
+        const newBookmark: BookmarkItem = { id, type, timestamp: Date.now() };
+        updated = [...prev, newBookmark];
+      }
+      try {
+        localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(updated));
+      } catch (error) {
+        console.error('Failed to save bookmarks:', error);
+      }
+      return updated;
+    });
+  }, []);
 
   const isBookmarked = useCallback((id: string, type: 'airdrop' | 'post') => {
     return bookmarks.some(b => b.id === id && b.type === type);
