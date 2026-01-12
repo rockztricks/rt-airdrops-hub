@@ -87,7 +87,7 @@ const AirdropGrid = ({ category, externalAirdrops, searchQuery }: AirdropGridPro
   } = useAirdrops();
 
   // Use external airdrops if provided (for filtered views)
-  const useExternal = externalAirdrops && externalAirdrops.length > 0;
+  const useExternal = externalAirdrops && externalAirdrops.length >= 0;
 
   // Handle refresh with success feedback
   const handleRefresh = async () => {
@@ -172,6 +172,79 @@ const AirdropGrid = ({ category, externalAirdrops, searchQuery }: AirdropGridPro
 
   const isRefreshing = isLoading || isBackgroundRefreshing;
 
+  // Pagination component (reused in both modes)
+  const PaginationControls = () => (
+    totalPages > 1 ? (
+      <div className="flex items-center justify-center gap-1 sm:gap-2 animate-fade-in">
+        <button
+          onClick={() => goToPage(currentPage - 1)}
+          disabled={currentPage === 1}
+          className="flex items-center gap-1 px-3 sm:px-4 py-2 min-h-[44px] glass-card disabled:opacity-50 disabled:cursor-not-allowed hover:bg-white/10 transition-colors"
+        >
+          <ChevronLeft className="w-4 h-4" />
+          <span className="hidden sm:inline">Previous</span>
+        </button>
+
+        <div className="flex items-center gap-1">
+          {getPageNumbers().map((page, index) =>
+            page === "..." ? (
+              <span key={index} className="px-2 sm:px-3 py-2 text-muted-foreground">
+                ...
+              </span>
+            ) : (
+              <button
+                key={index}
+                onClick={() => goToPage(page as number)}
+                className={`min-w-[40px] min-h-[44px] w-10 h-10 rounded-lg font-medium transition-all duration-200 ${
+                  currentPage === page
+                    ? "bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 text-white shadow-lg"
+                    : "glass-card hover:bg-white/10"
+                }`}
+              >
+                {page}
+              </button>
+            )
+          )}
+        </div>
+
+        <button
+          onClick={() => goToPage(currentPage + 1)}
+          disabled={currentPage === totalPages}
+          className="flex items-center gap-1 px-3 sm:px-4 py-2 min-h-[44px] glass-card disabled:opacity-50 disabled:cursor-not-allowed hover:bg-white/10 transition-colors"
+        >
+          <span className="hidden sm:inline">Next</span>
+          <ChevronRight className="w-4 h-4" />
+        </button>
+      </div>
+    ) : null
+  );
+
+  // If using external airdrops (from Index.tsx with filters), render just the grid without section wrapper
+  if (useExternal) {
+    return (
+      <>
+        {filteredAirdrops.length === 0 ? (
+          <EmptyState
+            icon="filter"
+            title="No Airdrops Found"
+            message="No airdrops match your current filters."
+            showFilterHint={true}
+          />
+        ) : (
+          <>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 mb-8 md:mb-12">
+              {paginatedAirdrops.map((airdrop, index) => (
+                <AirdropCard key={airdrop.id} airdrop={airdrop} index={index} />
+              ))}
+            </div>
+            <PaginationControls />
+          </>
+        )}
+      </>
+    );
+  }
+
+  // Standalone mode with full section header (used when no external airdrops)
   return (
     <section id="airdrops" className="py-8 md:py-12 relative">
       {/* Background refresh loading bar */}
@@ -285,49 +358,7 @@ const AirdropGrid = ({ category, externalAirdrops, searchQuery }: AirdropGridPro
                 </div>
 
                 {/* Pagination */}
-                {totalPages > 1 && (
-                  <div className="flex items-center justify-center gap-1 sm:gap-2 animate-fade-in">
-                    <button
-                      onClick={() => goToPage(currentPage - 1)}
-                      disabled={currentPage === 1}
-                      className="flex items-center gap-1 px-3 sm:px-4 py-2 min-h-[44px] glass-card disabled:opacity-50 disabled:cursor-not-allowed hover:bg-white/10 transition-colors"
-                    >
-                      <ChevronLeft className="w-4 h-4" />
-                      <span className="hidden sm:inline">Previous</span>
-                    </button>
-
-                    <div className="flex items-center gap-1">
-                      {getPageNumbers().map((page, index) =>
-                        page === "..." ? (
-                          <span key={index} className="px-2 sm:px-3 py-2 text-muted-foreground">
-                            ...
-                          </span>
-                        ) : (
-                          <button
-                            key={index}
-                            onClick={() => goToPage(page as number)}
-                            className={`min-w-[40px] min-h-[44px] w-10 h-10 rounded-lg font-medium transition-all duration-200 ${
-                              currentPage === page
-                                ? "bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 text-white shadow-lg"
-                                : "glass-card hover:bg-white/10"
-                            }`}
-                          >
-                            {page}
-                          </button>
-                        )
-                      )}
-                    </div>
-
-                    <button
-                      onClick={() => goToPage(currentPage + 1)}
-                      disabled={currentPage === totalPages}
-                      className="flex items-center gap-1 px-3 sm:px-4 py-2 min-h-[44px] glass-card disabled:opacity-50 disabled:cursor-not-allowed hover:bg-white/10 transition-colors"
-                    >
-                      <span className="hidden sm:inline">Next</span>
-                      <ChevronRight className="w-4 h-4" />
-                    </button>
-                  </div>
-                )}
+                <PaginationControls />
               </>
             )}
           </>
