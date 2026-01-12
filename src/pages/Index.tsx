@@ -1,4 +1,5 @@
 import { useState, lazy, Suspense, useCallback, useMemo, useRef } from "react";
+import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import HeroSection from "@/components/HeroSection";
@@ -18,6 +19,8 @@ import { useBookmarks } from "@/hooks/useBookmarks";
 import { useKeyboardShortcuts } from "@/hooks/useKeyboardShortcuts";
 import { toast } from "@/hooks/use-toast";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { blogPosts } from "@/data/blogPosts";
+import { Calendar, ArrowRight } from "lucide-react";
 
 // Lazy load non-critical components
 const Newsletter = lazy(() => import("@/components/Newsletter"));
@@ -287,6 +290,63 @@ const Index = () => {
                 onSort={(v) => updateFilter('sortBy', v)}
               />
             )}
+          </div>
+        </section>
+
+        {/* Latest Blog Posts Section */}
+        <section className="py-12 md:py-16" aria-label="Latest articles">
+          <div className="container mx-auto px-4">
+            <div className="flex items-center justify-between mb-8">
+              <div>
+                <h2 className="text-xl sm:text-2xl md:text-3xl font-bold">
+                  Latest <span className="gradient-text">Articles</span>
+                </h2>
+                <p className="text-muted-foreground text-sm mt-1">
+                  Stay informed with our latest guides and insights
+                </p>
+              </div>
+              <Link 
+                to="/blog" 
+                className="flex items-center gap-2 text-sm text-primary hover:text-primary/80 transition-colors"
+              >
+                View All
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {blogPosts.slice(0, 3).map((post, index) => (
+                <Link
+                  key={post.id}
+                  to={`/blog/${post.slug}`}
+                  className="group glass-card overflow-hidden hover:border-purple-500/30 transition-all duration-300 hover:scale-[1.02] animate-fade-in-up opacity-0"
+                  style={{ animationDelay: `${index * 100}ms`, animationFillMode: 'forwards' }}
+                >
+                  {/* Thumbnail */}
+                  <div className="relative h-40 overflow-hidden bg-gradient-to-br from-blue-600/20 via-purple-600/20 to-pink-600/20 flex items-center justify-center">
+                    <span className="text-5xl">{post.featuredImage}</span>
+                    <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent" />
+                    {/* Category Badge */}
+                    <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-medium bg-primary/20 text-primary border border-primary/30">
+                      {post.category}
+                    </div>
+                  </div>
+
+                  {/* Content */}
+                  <div className="p-5">
+                    <h3 className="font-bold text-lg mb-2 line-clamp-2 group-hover:text-primary transition-colors">
+                      {post.title}
+                    </h3>
+                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                      <Calendar className="w-4 h-4" />
+                      <span>{post.date}</span>
+                      <span className="text-muted-foreground/50">•</span>
+                      <span>{post.readTime} read</span>
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
           </div>
         </section>
 
