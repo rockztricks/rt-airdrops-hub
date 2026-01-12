@@ -2,6 +2,7 @@ import { useParams, Link } from "react-router-dom";
 import { useState, lazy, Suspense } from "react";
 import BlogCard from "@/components/BlogCard";
 import SEOHead from "@/components/SEOHead";
+import BackToTop from "@/components/BackToTop";
 import { useSinglePost } from "@/hooks/useBlogPosts";
 import { 
   ArrowLeft, 
@@ -607,6 +608,7 @@ const BlogPost = () => {
           </section>
         )}
       </main>
+      <BackToTop />
     </div>
   );
 };
