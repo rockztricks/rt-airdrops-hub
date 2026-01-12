@@ -138,27 +138,6 @@ const Header = () => {
 
           {/* Action Buttons */}
           <div className="flex items-center gap-3">
-            {/* Last Updated & Refresh Button */}
-            <div className="hidden md:flex items-center gap-2">
-              {lastUpdatedText && (
-                <span className={`text-xs ${isUsingCache ? 'text-yellow-500' : 'text-muted-foreground'}`}>
-                  {isUsingCache && '📦 '}
-                  {lastUpdatedText}
-                </span>
-              )}
-              <button
-                onClick={handleRefresh}
-                disabled={isRefreshing}
-                className="w-10 h-10 glass-card flex items-center justify-center hover:bg-white/10 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:opacity-50"
-                aria-label="Refresh data"
-                title="Refresh airdrops data"
-              >
-                <RefreshCw 
-                  className={`w-4 h-4 text-muted-foreground hover:text-foreground ${isRefreshing ? 'animate-spin' : ''}`} 
-                  aria-hidden="true" 
-                />
-              </button>
-            </div>
 
             {/* Sound Toggle */}
             <button

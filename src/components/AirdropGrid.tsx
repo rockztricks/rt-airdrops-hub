@@ -224,25 +224,6 @@ const AirdropGrid = ({ category, externalAirdrops, searchQuery }: AirdropGridPro
               </p>
             )}
           </div>
-          
-          {/* Refresh button */}
-          <button
-            onClick={handleRefresh}
-            disabled={isRefreshing}
-            className={`flex items-center gap-2 px-3 py-2 glass-card hover:bg-white/10 transition-all disabled:opacity-50 ${
-              isRefreshing ? 'cursor-wait' : 'cursor-pointer'
-            }`}
-            aria-label="Refresh airdrops"
-          >
-            {showSuccessIndicator ? (
-              <CheckCircle className="w-4 h-4 text-emerald-400" />
-            ) : (
-              <RefreshCw className={`w-4 h-4 ${isRefreshing ? 'animate-spin' : ''}`} />
-            )}
-            <span className="hidden sm:inline text-sm">
-              {isRefreshing ? 'Refreshing...' : 'Refresh'}
-            </span>
-          </button>
         </div>
 
         {/* Error state - full error display when no data */}
