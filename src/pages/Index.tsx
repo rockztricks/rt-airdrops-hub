@@ -24,7 +24,7 @@ import { Calendar, ArrowRight } from "lucide-react";
 
 // Lazy load non-critical components
 const Newsletter = lazy(() => import("@/components/Newsletter"));
-const FloatingParticles = lazy(() => import("@/components/FloatingParticles"));
+const ParticleNetwork = lazy(() => import("@/components/ParticleNetwork"));
 
 const Index = () => {
   const { airdrops, refetch, isLoading, error, isBackgroundRefreshing, lastUpdatedText, isUsingCache } = useAirdrops();
@@ -191,7 +191,7 @@ const Index = () => {
     <div className="min-h-screen bg-background relative">
       <SEOHead />
       <Suspense fallback={null}>
-        <FloatingParticles />
+        <ParticleNetwork />
       </Suspense>
       <Header />
       <main className="relative z-10" role="main">
