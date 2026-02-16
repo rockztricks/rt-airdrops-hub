@@ -9,6 +9,7 @@ import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
 import Bookmarks from "./pages/Bookmarks";
 import AllAirdrops from "./pages/AllAirdrops";
+import AirdropDetail from "./pages/AirdropDetail";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -26,6 +27,7 @@ const App = () => (
           <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/bookmarks" element={<Bookmarks />} />
           <Route path="/airdrops" element={<AllAirdrops />} />
+          <Route path="/airdrop/:id" element={<AirdropDetail />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
