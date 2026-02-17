@@ -13,7 +13,8 @@ import SortDropdown from "@/components/SortDropdown";
 import ViewModeToggle from "@/components/ViewModeToggle";
 import AirdropListItem from "@/components/AirdropListItem";
 import AirdropTable from "@/components/AirdropTable";
-import { useAirdrops } from "@/hooks/useAirdrops";
+import AirdropModal from "@/components/AirdropModal";
+import { useAirdrops, AirtableAirdrop } from "@/hooks/useAirdrops";
 import { useFilters, CATEGORY_OPTIONS, SortOption } from "@/hooks/useFilters";
 import { useBookmarks } from "@/hooks/useBookmarks";
 import { useKeyboardShortcuts } from "@/hooks/useKeyboardShortcuts";
@@ -21,6 +22,7 @@ import { toast } from "@/hooks/use-toast";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { blogPosts } from "@/data/blogPosts";
 import { Calendar, ArrowRight } from "lucide-react";
+import { Airdrop } from "@/components/AirdropCard";
 
 // Lazy load non-critical components
 const Newsletter = lazy(() => import("@/components/Newsletter"));
@@ -42,6 +44,7 @@ const Index = () => {
   const isMobile = useIsMobile();
   const searchRef = useRef<HTMLInputElement>(null);
   const [currentPage, setCurrentPage] = useState(1);
+  const [selectedAirdrop, setSelectedAirdrop] = useState<AirtableAirdrop | null>(null);
 
   // Keyboard shortcuts
   useKeyboardShortcuts({
@@ -168,8 +171,14 @@ const Index = () => {
       participants: airdrop.participants,
       timeRequired: airdrop.timeRequired,
       featured: airdrop.verified,
+      taskLink: airdrop.taskLink,
     }));
   }, [filteredAirdrops]);
+
+  const handleDetails = useCallback((cardAirdrop: Airdrop) => {
+    const original = airdrops.find(a => a.id === cardAirdrop.id);
+    if (original) setSelectedAirdrop(original);
+  }, [airdrops]);
 
   const handlePullRefresh = useCallback(async () => {
     try {
@@ -266,6 +275,7 @@ const Index = () => {
                 category="all" 
                 externalAirdrops={mappedAirdrops}
                 searchQuery={debouncedSearch}
+                onDetails={handleDetails}
               />
             )}
             
@@ -356,6 +366,12 @@ const Index = () => {
       </main>
       <Footer />
       <BackToTop />
+      {selectedAirdrop && (
+        <AirdropModal
+          airdrop={selectedAirdrop}
+          onClose={() => setSelectedAirdrop(null)}
+        />
+      )}
     </div>
   );
 
