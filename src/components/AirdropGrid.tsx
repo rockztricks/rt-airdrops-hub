@@ -11,6 +11,7 @@ interface AirdropGridProps {
   category: string;
   externalAirdrops?: Airdrop[];
   searchQuery?: string;
+  onDetails?: (airdrop: Airdrop) => void;
 }
 
 const ITEMS_PER_PAGE = 9;
@@ -72,7 +73,7 @@ const AirdropCardSkeleton = ({ index = 0 }: { index?: number }) => (
   </div>
 );
 
-const AirdropGrid = ({ category, externalAirdrops, searchQuery }: AirdropGridProps) => {
+const AirdropGrid = ({ category, externalAirdrops, searchQuery, onDetails }: AirdropGridProps) => {
   const [currentPage, setCurrentPage] = useState(1);
   const [showSuccessIndicator, setShowSuccessIndicator] = useState(false);
   const { 
@@ -233,7 +234,7 @@ const AirdropGrid = ({ category, externalAirdrops, searchQuery }: AirdropGridPro
           <>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 mb-8 md:mb-12">
               {paginatedAirdrops.map((airdrop, index) => (
-                <AirdropCard key={airdrop.id} airdrop={airdrop} index={index} />
+                <AirdropCard key={airdrop.id} airdrop={airdrop} index={index} onDetails={onDetails} />
               ))}
             </div>
             <PaginationControls />
@@ -352,7 +353,7 @@ const AirdropGrid = ({ category, externalAirdrops, searchQuery }: AirdropGridPro
                 {/* Grid with staggered animation */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 mb-8 md:mb-12">
                   {paginatedAirdrops.map((airdrop, index) => (
-                    <AirdropCard key={airdrop.id} airdrop={airdrop} index={index} />
+                    <AirdropCard key={airdrop.id} airdrop={airdrop} index={index} onDetails={onDetails} />
                   ))}
                 </div>
 

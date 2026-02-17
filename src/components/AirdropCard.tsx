@@ -15,10 +15,12 @@ export interface Airdrop {
   participants: string;
   timeRequired: string;
   featured?: boolean;
+  taskLink?: string;
 }
 
 interface AirdropCardProps {
   airdrop: Airdrop;
+  onDetails?: (airdrop: Airdrop) => void;
 }
 
 const statusConfig = {
@@ -30,9 +32,10 @@ const statusConfig = {
 
 interface AirdropCardPropsWithIndex extends AirdropCardProps {
   index?: number;
+  onDetails?: (airdrop: Airdrop) => void;
 }
 
-const AirdropCard = ({ airdrop, index = 0 }: AirdropCardPropsWithIndex) => {
+const AirdropCard = ({ airdrop, index = 0, onDetails }: AirdropCardPropsWithIndex) => {
   const { isBookmarked, toggleBookmark } = useBookmarks();
   const [justBookmarked, setJustBookmarked] = useState(false);
   const [imageLoaded, setImageLoaded] = useState(false);
@@ -174,18 +177,32 @@ const AirdropCard = ({ airdrop, index = 0 }: AirdropCardPropsWithIndex) => {
         {/* Buttons - min 44px touch targets */}
         <div className="flex gap-3">
           <button 
+            onClick={() => onDetails?.(airdrop)}
             className="flex-1 min-h-[44px] py-2.5 glass-card text-sm font-medium hover:bg-white/10 active:scale-[0.98] transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             aria-label={`View details for ${airdrop.name}`}
           >
             Details
           </button>
-          <button 
-            className="flex-1 min-h-[44px] py-2.5 glow-button text-sm flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.98] transition-transform"
-            aria-label={`Join ${airdrop.name} airdrop`}
-          >
-            Join Now
-            <ExternalLink className="w-4 h-4" aria-hidden="true" />
-          </button>
+          {airdrop.taskLink ? (
+            <a 
+              href={airdrop.taskLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 min-h-[44px] py-2.5 glow-button text-sm flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.98] transition-transform"
+              aria-label={`Join ${airdrop.name} airdrop`}
+            >
+              Join Now
+              <ExternalLink className="w-4 h-4" aria-hidden="true" />
+            </a>
+          ) : (
+            <button 
+              disabled
+              className="flex-1 min-h-[44px] py-2.5 bg-secondary text-muted-foreground text-sm flex items-center justify-center gap-2 rounded-lg cursor-not-allowed"
+              aria-label="Task link coming soon"
+            >
+              Coming Soon
+            </button>
+          )}
         </div>
       </div>
 
