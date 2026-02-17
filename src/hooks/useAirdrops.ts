@@ -18,7 +18,13 @@ export interface AirtableAirdrop {
   description?: string;
   requirements?: string[];
   externalLink?: string;
+  taskLink?: string;
   blogPostLink?: string;
+  funding?: string;
+  backedBy?: string;
+  startDate?: string;
+  endDate?: string;
+  tags?: string[];
   views?: number;
   dateAdded?: string;
 }
@@ -41,7 +47,7 @@ interface UseAirdropsReturn {
  * Map raw Airtable record fields to the AirtableAirdrop shape.
  * The serverless proxy returns objects like { id, Name, Status, Category, ... }.
  */
-function mapRecord(r: Record<string, unknown>): AirtableAirdrop {
+export function mapRecord(r: Record<string, unknown>): AirtableAirdrop {
   const statusRaw = ((r.Status as string) || 'active').toLowerCase().replace(' ', '-');
   const status = (['active', 'upcoming', 'ending-soon', 'ended'].includes(statusRaw)
     ? statusRaw
@@ -68,7 +74,13 @@ function mapRecord(r: Record<string, unknown>): AirtableAirdrop {
     description: r.Description as string | undefined,
     requirements: typeof r.Requirements === 'string' ? (r.Requirements as string).split('\n').filter(Boolean) : [],
     externalLink: r['External Link'] as string | undefined,
+    taskLink: r['Task Link'] as string | undefined,
     blogPostLink: r['Blog Post Link'] as string | undefined,
+    funding: r.Funding as string | undefined,
+    backedBy: r['Backed By'] as string | undefined,
+    startDate: r['Start Date'] as string | undefined,
+    endDate: r['End Date'] as string | undefined,
+    tags: typeof r.Tags === 'string' ? (r.Tags as string).split(',').map(t => t.trim()).filter(Boolean) : Array.isArray(r.Tags) ? r.Tags as string[] : undefined,
     views: (r.Views as number) || 0,
     dateAdded: r['Date Added'] as string | undefined,
   };
