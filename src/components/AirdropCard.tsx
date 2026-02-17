@@ -50,7 +50,7 @@ const AirdropCard = ({ airdrop, index = 0 }: AirdropCardPropsWithIndex) => {
   };
 
   const isLive = airdrop.status === "live";
-  const isHttpImage = airdrop.image.startsWith('http');
+  const isHttpImage = typeof airdrop.image === 'string' && airdrop.image.startsWith('http');
   const isEmoji = !isHttpImage && airdrop.image.length <= 4;
 
   return (

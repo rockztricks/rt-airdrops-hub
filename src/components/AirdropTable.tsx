@@ -106,7 +106,7 @@ const AirdropTable = ({ airdrops, searchQuery, sortBy, onSort }: AirdropTablePro
                   <td className="px-4 py-4">
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-600/30 via-purple-600/30 to-pink-600/30 flex items-center justify-center shrink-0">
-                        {airdrop.image.startsWith('http') ? (
+                        {typeof airdrop.image === 'string' && airdrop.image.startsWith('http') ? (
                           <img 
                             src={airdrop.image} 
                             alt=""

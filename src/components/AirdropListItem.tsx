@@ -34,7 +34,7 @@ const AirdropListItem = ({ airdrop, searchQuery, index = 0 }: AirdropListItemPro
     >
       {/* Image/Icon */}
       <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-600/30 via-purple-600/30 to-pink-600/30 flex items-center justify-center shrink-0">
-        {airdrop.image.startsWith('http') ? (
+        {typeof airdrop.image === 'string' && airdrop.image.startsWith('http') ? (
           <img 
             src={airdrop.image} 
             alt={airdrop.name}

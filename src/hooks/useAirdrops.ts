@@ -47,13 +47,16 @@ function mapRecord(r: Record<string, unknown>): AirtableAirdrop {
     ? statusRaw
     : 'active') as AirtableAirdrop['status'];
 
-  const logoArr = r.Logo as Array<{ url: string }> | undefined;
+  const logoArr = Array.isArray(r.Logo) ? r.Logo as Array<{ url: string }> : [];
+  const featuredImage = typeof r['Featured Image'] === 'string' ? r['Featured Image'] : '';
+  const rawImage = logoArr?.[0]?.url || featuredImage || '/placeholder.svg';
+  const image = typeof rawImage === 'string' ? rawImage : '/placeholder.svg';
 
   return {
     id: r.id as string,
     name: (r.Name as string) || 'Unknown',
     subtitle: (r.Subtitle as string) || '',
-    image: logoArr?.[0]?.url || (r['Featured Image'] as string) || '/placeholder.svg',
+    image,
     status,
     network: (r.Network as string) || 'Unknown',
     category: (r.Category as string) || 'Other',
