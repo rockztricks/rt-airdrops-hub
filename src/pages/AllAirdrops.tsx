@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { AirtableService } from "@/lib/airtable-service";
+import { fetchAirdrops } from "@/lib/airtable";
 import {
   Loader2,
   SearchX,
@@ -47,6 +47,7 @@ const statusClass: Record<string, string> = {
 const AllAirdrops = () => {
   const [airdrops, setAirdrops] = useState<AirdropRecord[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const [status, setStatus] = useState("all");
   const [category, setCategory] = useState("all");
 
@@ -54,10 +55,20 @@ const AllAirdrops = () => {
     let cancelled = false;
     const load = async () => {
       setLoading(true);
-      const data = await AirtableService.fetchAirdrops({ status, category });
-      if (!cancelled) {
-        setAirdrops(data);
-        setLoading(false);
+      setError(null);
+      try {
+        const data = await fetchAirdrops({ status, category });
+        if (!cancelled) {
+          setAirdrops(data);
+        }
+      } catch (err) {
+        console.error("Failed to fetch airdrops:", err);
+        if (!cancelled) {
+          setAirdrops([]);
+          setError("Failed to load airdrops. Please try again later.");
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
       }
     };
     load();
@@ -124,8 +135,17 @@ const AllAirdrops = () => {
           </div>
         )}
 
+        {/* Error */}
+        {!loading && error && (
+          <div className="flex flex-col items-center justify-center py-24 gap-3 text-muted-foreground">
+            <SearchX className="w-10 h-10" />
+            <p className="text-lg font-medium">Something went wrong</p>
+            <p className="text-sm">{error}</p>
+          </div>
+        )}
+
         {/* Empty */}
-        {!loading && airdrops.length === 0 && (
+        {!loading && !error && airdrops.length === 0 && (
           <div className="flex flex-col items-center justify-center py-24 gap-3 text-muted-foreground">
             <SearchX className="w-10 h-10" />
             <p className="text-lg font-medium">No airdrops found</p>
@@ -134,7 +154,7 @@ const AllAirdrops = () => {
         )}
 
         {/* Grid */}
-        {!loading && airdrops.length > 0 && (
+        {!loading && !error && airdrops.length > 0 && (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {airdrops.map((a, i) => (
               <article

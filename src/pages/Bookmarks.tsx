@@ -1,104 +1,22 @@
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
-import { Bookmark, ArrowLeft, Trash2 } from "lucide-react";
+import { Bookmark, ArrowLeft, Trash2, Loader2 } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
-import AirdropCard, { Airdrop } from "@/components/AirdropCard";
 import BlogCard from "@/components/BlogCard";
 import { useBookmarks } from "@/hooks/useBookmarks";
+import { useAirdrops } from "@/hooks/useAirdrops";
 import { blogPosts } from "@/data/blogPosts";
-
-// Mock airdrops data - same as used in AirdropGrid
-const airdrops: Airdrop[] = [
-  {
-    id: "1",
-    name: "Arbitrum",
-    subtitle: "Layer 2 scaling solution for Ethereum",
-    image: "🔵",
-    status: "live",
-    network: "Ethereum",
-    category: "Layer 2",
-    rating: 5,
-    reward: "$500+",
-    participants: "125K",
-    timeRequired: "30 min",
-    featured: true,
-  },
-  {
-    id: "2",
-    name: "zkSync",
-    subtitle: "ZK rollup for fast & cheap transactions",
-    image: "⚡",
-    status: "hot",
-    network: "Ethereum",
-    category: "Layer 2",
-    rating: 5,
-    reward: "$800+",
-    participants: "89K",
-    timeRequired: "45 min",
-  },
-  {
-    id: "3",
-    name: "LayerZero",
-    subtitle: "Omnichain interoperability protocol",
-    image: "🌐",
-    status: "ending-soon",
-    network: "Multi-chain",
-    category: "Infrastructure",
-    rating: 4,
-    reward: "$1000+",
-    participants: "256K",
-    timeRequired: "60 min",
-  },
-  {
-    id: "4",
-    name: "Starknet",
-    subtitle: "Permissionless decentralized ZK-Rollup",
-    image: "🔷",
-    status: "live",
-    network: "Ethereum",
-    category: "Layer 2",
-    rating: 4,
-    reward: "$400+",
-    participants: "78K",
-    timeRequired: "25 min",
-  },
-  {
-    id: "5",
-    name: "Scroll",
-    subtitle: "Native zkEVM scaling solution",
-    image: "📜",
-    status: "new",
-    network: "Ethereum",
-    category: "Layer 2",
-    rating: 4,
-    reward: "$300+",
-    participants: "45K",
-    timeRequired: "20 min",
-  },
-  {
-    id: "6",
-    name: "Linea",
-    subtitle: "ConsenSys-backed zkEVM network",
-    image: "🔶",
-    status: "live",
-    network: "Ethereum",
-    category: "Layer 2",
-    rating: 4,
-    reward: "$250+",
-    participants: "67K",
-    timeRequired: "35 min",
-  },
-];
 
 const Bookmarks = () => {
   const { bookmarks, getBookmarksByType, clearAllBookmarks } = useBookmarks();
+  const { airdrops, isLoading } = useAirdrops();
 
   const bookmarkedAirdrops = useMemo(() => {
     const airdropBookmarks = getBookmarksByType("airdrop");
     return airdrops.filter(a => airdropBookmarks.some(b => b.id === a.id));
-  }, [getBookmarksByType]);
+  }, [getBookmarksByType, airdrops]);
 
   const bookmarkedPosts = useMemo(() => {
     const postBookmarks = getBookmarksByType("post");
@@ -117,16 +35,10 @@ const Bookmarks = () => {
       
       <main className="pt-24 pb-16">
         <div className="container mx-auto px-4">
-          {/* Back Link */}
-          <Link
-            to="/"
-            className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors mb-8"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Back to Home
+          <Link to="/" className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors mb-8">
+            <ArrowLeft className="w-4 h-4" /> Back to Home
           </Link>
 
-          {/* Header */}
           <div className="flex items-center justify-between mb-8">
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 flex items-center justify-center">
@@ -141,12 +53,8 @@ const Bookmarks = () => {
             </div>
 
             {!isEmpty && (
-              <button
-                onClick={clearAllBookmarks}
-                className="flex items-center gap-2 px-4 py-2 text-sm text-muted-foreground hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-colors"
-              >
-                <Trash2 className="w-4 h-4" />
-                Clear All
+              <button onClick={clearAllBookmarks} className="flex items-center gap-2 px-4 py-2 text-sm text-muted-foreground hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-colors">
+                <Trash2 className="w-4 h-4" /> Clear All
               </button>
             )}
           </div>
@@ -155,30 +63,34 @@ const Bookmarks = () => {
             <div className="text-center py-20">
               <Bookmark className="w-16 h-16 mx-auto mb-4 text-muted-foreground/50" />
               <h2 className="text-xl font-semibold mb-2">No bookmarks yet</h2>
-              <p className="text-muted-foreground mb-6">
-                Start saving airdrops and blog posts to access them easily later.
-              </p>
-              <Link
-                to="/"
-                className="inline-flex items-center gap-2 glow-button"
-              >
-                Explore Airdrops
-              </Link>
+              <p className="text-muted-foreground mb-6">Start saving airdrops and blog posts to access them easily later.</p>
+              <Link to="/" className="inline-flex items-center gap-2 glow-button">Explore Airdrops</Link>
             </div>
           ) : (
             <>
               {/* Bookmarked Airdrops */}
-              {bookmarkedAirdrops.length > 0 && (
+              {getBookmarksByType("airdrop").length > 0 && (
                 <section className="mb-12">
                   <h2 className="text-xl font-semibold mb-6 flex items-center gap-2">
                     <span className="text-2xl">🎁</span>
                     Saved Airdrops ({bookmarkedAirdrops.length})
                   </h2>
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {bookmarkedAirdrops.map((airdrop, index) => (
-                      <AirdropCard key={airdrop.id} airdrop={airdrop} index={index} />
-                    ))}
-                  </div>
+                  {isLoading ? (
+                    <div className="flex items-center justify-center py-12 text-muted-foreground gap-2">
+                      <Loader2 className="w-5 h-5 animate-spin" /> Loading…
+                    </div>
+                  ) : bookmarkedAirdrops.length > 0 ? (
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                      {bookmarkedAirdrops.map((a) => (
+                        <Link key={a.id} to={`/airdrop/${a.id}`} className="glass-card p-5 hover:border-primary/30 transition-all">
+                          <h3 className="font-bold text-lg mb-1">{a.name}</h3>
+                          <p className="text-sm text-muted-foreground">{a.subtitle}</p>
+                        </Link>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="text-sm text-muted-foreground">Your bookmarked airdrops could not be found in current data.</p>
+                  )}
                 </section>
               )}
 

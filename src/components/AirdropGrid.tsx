@@ -80,7 +80,6 @@ const AirdropGrid = ({ category, externalAirdrops, searchQuery }: AirdropGridPro
     isLoading, 
     isBackgroundRefreshing, 
     error, 
-    isUsingAirtable, 
     isUsingCache, 
     lastUpdatedText, 
     refetch 
@@ -276,7 +275,7 @@ const AirdropGrid = ({ category, externalAirdrops, searchQuery }: AirdropGridPro
               ) : (
                 <>
                   {filteredAirdrops.length} opportunities available
-                  {isUsingAirtable && !isUsingCache && (
+                  {!isUsingCache && (
                     <span className="ml-2 text-xs text-emerald-400 inline-flex items-center gap-1">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                       Live data
