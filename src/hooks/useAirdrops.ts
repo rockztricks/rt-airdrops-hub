@@ -119,6 +119,9 @@ export const useAirdrops = (): UseAirdropsReturn => {
 
     try {
       const raw: Record<string, unknown>[] = await apiFetchAirdrops();
+      if (raw.length > 0) {
+        console.log('[DEBUG] Raw Airtable record #1:', JSON.stringify(raw[0], null, 2));
+      }
       const mapped = raw.map(mapRecord);
       setAirdrops(mapped);
       setLastUpdated(Date.now());
