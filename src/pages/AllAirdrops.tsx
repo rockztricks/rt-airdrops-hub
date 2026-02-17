@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
 import { fetchAirdrops } from "@/lib/airtable";
+import AirdropModal from "@/components/AirdropModal";
+import { AirtableAirdrop, mapRecord } from "@/hooks/useAirdrops";
 import {
   Loader2,
   SearchX,
@@ -50,6 +51,7 @@ const AllAirdrops = () => {
   const [error, setError] = useState<string | null>(null);
   const [status, setStatus] = useState("all");
   const [category, setCategory] = useState("all");
+  const [selectedAirdrop, setSelectedAirdrop] = useState<AirtableAirdrop | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -223,13 +225,13 @@ const AllAirdrops = () => {
 
                 {/* CTA */}
                 <div className="p-5 pt-4">
-                  <Link
-                    to={`/airdrop/${a.id}`}
+                  <button
+                    onClick={() => setSelectedAirdrop(mapRecord(a as unknown as Record<string, unknown>))}
                     className="glow-button w-full min-h-[44px] flex items-center justify-center gap-2 text-sm"
                   >
                     View Details
                     <ExternalLink className="w-4 h-4" />
-                  </Link>
+                  </button>
                 </div>
               </article>
             ))}
@@ -238,6 +240,13 @@ const AllAirdrops = () => {
       </main>
 
       <Footer />
+
+      {selectedAirdrop && (
+        <AirdropModal
+          airdrop={selectedAirdrop}
+          onClose={() => setSelectedAirdrop(null)}
+        />
+      )}
     </div>
   );
 };
