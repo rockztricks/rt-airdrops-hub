@@ -159,7 +159,7 @@ const Index = () => {
       id: airdrop.id,
       name: airdrop.name,
       subtitle: airdrop.subtitle,
-      image: airdrop.image.startsWith('http') ? airdrop.image : getEmojiForCategory(airdrop.category),
+      image: typeof airdrop.image === 'string' && airdrop.image.startsWith('http') ? airdrop.image : getEmojiForCategory(airdrop.category),
       status: mapStatus(airdrop.status),
       network: airdrop.network,
       category: airdrop.category,
