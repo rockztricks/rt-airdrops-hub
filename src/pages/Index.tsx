@@ -14,6 +14,7 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import { blogPosts } from "@/data/blogPosts";
 import { Calendar, ArrowRight } from "lucide-react";
 import { Airdrop } from "@/components/AirdropCard";
+import { toCardAirdrop } from "@/utils/airdropHelpers";
 
 const Newsletter = lazy(() => import("@/components/Newsletter"));
 const ParticleNetwork = lazy(() => import("@/components/ParticleNetwork"));
@@ -23,24 +24,7 @@ const Index = () => {
   const isMobile = useIsMobile();
   const [selectedAirdrop, setSelectedAirdrop] = useState<AirtableAirdrop | null>(null);
 
-  // Only show first 6 airdrops on homepage
-  const latestAirdrops = useMemo(() => {
-    return airdrops.slice(0, 6).map(airdrop => ({
-      id: airdrop.id,
-      name: airdrop.name,
-      subtitle: airdrop.subtitle,
-      image: typeof airdrop.image === 'string' && airdrop.image.startsWith('http') ? airdrop.image : getEmojiForCategory(airdrop.category),
-      status: mapStatus(airdrop.status),
-      network: airdrop.network,
-      category: airdrop.category,
-      rating: Math.round(airdrop.rating),
-      reward: airdrop.reward,
-      participants: airdrop.participants,
-      timeRequired: airdrop.timeRequired,
-      featured: airdrop.verified,
-      taskLink: airdrop.taskLink,
-    }));
-  }, [airdrops]);
+  const latestAirdrops = useMemo(() => airdrops.slice(0, 6).map(toCardAirdrop), [airdrops]);
 
   const handleDetails = useCallback((cardAirdrop: Airdrop) => {
     const original = airdrops.find(a => a.id === cardAirdrop.id);
@@ -180,20 +164,5 @@ const Index = () => {
 
   return content;
 };
-
-function mapStatus(status: string): 'live' | 'ending-soon' | 'new' | 'hot' {
-  const statusMap: Record<string, 'live' | 'ending-soon' | 'new' | 'hot'> = {
-    'active': 'live', 'upcoming': 'new', 'ending-soon': 'ending-soon', 'ended': 'live',
-  };
-  return statusMap[status] || 'live';
-}
-
-function getEmojiForCategory(category: string): string {
-  const emojiMap: Record<string, string> = {
-    'Infrastructure': '🌐', 'DeFi': '💰', 'Layer 2': '⚡', 'Layer 1': '🔷',
-    'NFT': '🎨', 'Gaming': '🎮', 'AI': '🧠', 'Other': '✨',
-  };
-  return emojiMap[category] || '🪂';
-}
 
 export default Index;

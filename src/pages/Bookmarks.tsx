@@ -1,22 +1,33 @@
-import { useMemo } from "react";
+import { useMemo, useState, useCallback } from "react";
 import { Link } from "react-router-dom";
 import { Bookmark, ArrowLeft, Trash2, Loader2 } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
 import BlogCard from "@/components/BlogCard";
+import AirdropCard, { Airdrop } from "@/components/AirdropCard";
+import AirdropModal from "@/components/AirdropModal";
 import { useBookmarks } from "@/hooks/useBookmarks";
-import { useAirdrops } from "@/hooks/useAirdrops";
+import { useAirdrops, AirtableAirdrop } from "@/hooks/useAirdrops";
 import { blogPosts } from "@/data/blogPosts";
+import { toCardAirdrop } from "@/utils/airdropHelpers";
 
 const Bookmarks = () => {
   const { bookmarks, getBookmarksByType, clearAllBookmarks } = useBookmarks();
   const { airdrops, isLoading } = useAirdrops();
+  const [selectedAirdrop, setSelectedAirdrop] = useState<AirtableAirdrop | null>(null);
 
   const bookmarkedAirdrops = useMemo(() => {
     const airdropBookmarks = getBookmarksByType("airdrop");
     return airdrops.filter(a => airdropBookmarks.some(b => b.id === a.id));
   }, [getBookmarksByType, airdrops]);
+
+  const cardAirdrops = useMemo(() => bookmarkedAirdrops.map(toCardAirdrop), [bookmarkedAirdrops]);
+
+  const handleDetails = useCallback((card: Airdrop) => {
+    const original = airdrops.find(a => a.id === card.id);
+    if (original) setSelectedAirdrop(original);
+  }, [airdrops]);
 
   const bookmarkedPosts = useMemo(() => {
     const postBookmarks = getBookmarksByType("post");
@@ -72,20 +83,16 @@ const Bookmarks = () => {
               {getBookmarksByType("airdrop").length > 0 && (
                 <section className="mb-12">
                   <h2 className="text-xl font-semibold mb-6 flex items-center gap-2">
-                    <span className="text-2xl">🎁</span>
                     Saved Airdrops ({bookmarkedAirdrops.length})
                   </h2>
                   {isLoading ? (
                     <div className="flex items-center justify-center py-12 text-muted-foreground gap-2">
                       <Loader2 className="w-5 h-5 animate-spin" /> Loading…
                     </div>
-                  ) : bookmarkedAirdrops.length > 0 ? (
+                  ) : cardAirdrops.length > 0 ? (
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                      {bookmarkedAirdrops.map((a) => (
-                        <Link key={a.id} to={`/airdrop/${a.id}`} className="glass-card p-5 hover:border-primary/30 transition-all">
-                          <h3 className="font-bold text-lg mb-1">{a.name}</h3>
-                          <p className="text-sm text-muted-foreground">{a.subtitle}</p>
-                        </Link>
+                      {cardAirdrops.map((a, i) => (
+                        <AirdropCard key={a.id} airdrop={a} index={i} onDetails={handleDetails} />
                       ))}
                     </div>
                   ) : (
@@ -98,7 +105,6 @@ const Bookmarks = () => {
               {bookmarkedPosts.length > 0 && (
                 <section>
                   <h2 className="text-xl font-semibold mb-6 flex items-center gap-2">
-                    <span className="text-2xl">📚</span>
                     Saved Articles ({bookmarkedPosts.length})
                   </h2>
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -114,6 +120,13 @@ const Bookmarks = () => {
       </main>
 
       <Footer />
+
+      {selectedAirdrop && (
+        <AirdropModal
+          airdrop={selectedAirdrop}
+          onClose={() => setSelectedAirdrop(null)}
+        />
+      )}
     </div>
   );
 };
