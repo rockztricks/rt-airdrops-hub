@@ -19,7 +19,7 @@ const Newsletter = lazy(() => import("@/components/Newsletter"));
 const ParticleNetwork = lazy(() => import("@/components/ParticleNetwork"));
 
 const Index = () => {
-  const { airdrops, refetch, isUsingCache, lastUpdatedText } = useAirdrops();
+  const { airdrops, refetch, lastUpdatedText } = useAirdrops();
   const isMobile = useIsMobile();
   const [selectedAirdrop, setSelectedAirdrop] = useState<AirtableAirdrop | null>(null);
 
@@ -72,11 +72,10 @@ const Index = () => {
             {/* Section Heading */}
             <div className="text-center mb-8">
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold">
-                🎁 Latest <span className="gradient-text">Airdrops</span>
+                Latest <span className="gradient-text">Airdrops</span>
               </h2>
               <p className="text-muted-foreground text-sm mt-2">
                 Discover the newest crypto airdrops
-                {isUsingCache && <span className="ml-2 text-yellow-500">📦 Cached</span>}
               </p>
               {lastUpdatedText && (
                 <span className="text-xs text-muted-foreground mt-1 block">{lastUpdatedText}</span>
