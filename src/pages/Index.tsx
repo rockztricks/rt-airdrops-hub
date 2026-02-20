@@ -1,4 +1,4 @@
-import { useState, lazy, Suspense, useCallback, useMemo } from "react";
+import { useState, useEffect, lazy, Suspense, useCallback, useMemo } from "react";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -11,10 +11,12 @@ import AirdropModal from "@/components/AirdropModal";
 import { useAirdrops, AirtableAirdrop } from "@/hooks/useAirdrops";
 import { toast } from "@/hooks/use-toast";
 import { useIsMobile } from "@/hooks/use-mobile";
-import { blogPosts } from "@/data/blogPosts";
-import { Calendar, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Airdrop } from "@/components/AirdropCard";
 import { toCardAirdrop } from "@/utils/airdropHelpers";
+import ArticleCard from "@/components/ArticleCard";
+import { fetchWordPressPosts, type WordPressPost } from "@/lib/wordpress";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const Newsletter = lazy(() => import("@/components/Newsletter"));
 const ParticleNetwork = lazy(() => import("@/components/ParticleNetwork"));
@@ -22,7 +24,18 @@ const ParticleNetwork = lazy(() => import("@/components/ParticleNetwork"));
 const Index = () => {
   const { airdrops, refetch, lastUpdatedText } = useAirdrops();
   const isMobile = useIsMobile();
+  const [articles, setArticles] = useState<WordPressPost[]>([]);
+  const [articlesLoading, setArticlesLoading] = useState(true);
+  const [articlesError, setArticlesError] = useState(false);
+
   const [selectedAirdrop, setSelectedAirdrop] = useState<AirtableAirdrop | null>(null);
+
+  useEffect(() => {
+    fetchWordPressPosts(1, 6)
+      .then(data => setArticles(data.posts))
+      .catch(() => setArticlesError(true))
+      .finally(() => setArticlesLoading(false));
+  }, []);
 
   const latestAirdrops = useMemo(() => airdrops.slice(0, 6).map(toCardAirdrop), [airdrops]);
 
@@ -86,55 +99,51 @@ const Index = () => {
           </div>
         </section>
 
-        {/* Latest Blog Posts Section */}
-        <section className="py-12 md:py-16" aria-label="Latest articles">
+        {/* Latest Articles Section */}
+        <section className="py-8 md:py-12" aria-label="Latest articles">
           <div className="container mx-auto px-4">
-            <div className="flex items-center justify-between mb-8">
-              <div>
-                <h2 className="text-xl sm:text-2xl md:text-3xl font-bold">
-                  Latest <span className="gradient-text">Articles</span>
-                </h2>
-                <p className="text-muted-foreground text-sm mt-1">
-                  Stay informed with our latest guides and insights
-                </p>
-              </div>
-              <Link
-                to="/blog"
-                className="flex items-center gap-2 text-sm text-primary hover:text-primary/80 transition-colors"
-              >
-                View All
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+            <div className="text-center mb-8">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold">
+                Latest <span className="gradient-text">Articles</span>
+              </h2>
+              <p className="text-muted-foreground text-sm mt-2">
+                Stay updated with crypto airdrop guides
+              </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {blogPosts.slice(0, 3).map((post, index) => (
-                <Link
-                  key={post.id}
-                  to={`/blog/${post.slug}`}
-                  className="group glass-card overflow-hidden hover:border-purple-500/30 transition-all duration-300 hover:scale-[1.02] animate-fade-in-up opacity-0"
-                  style={{ animationDelay: `${index * 100}ms`, animationFillMode: 'forwards' }}
-                >
-                  <div className="relative h-40 overflow-hidden bg-gradient-to-br from-blue-600/20 via-purple-600/20 to-pink-600/20 flex items-center justify-center">
-                    <span className="text-5xl">{post.featuredImage}</span>
-                    <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent" />
-                    <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-medium bg-primary/20 text-primary border border-primary/30">
-                      {post.category}
+            {articlesLoading ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {[...Array(6)].map((_, i) => (
+                  <div key={i} className="rounded-xl border border-white/10 bg-white/5 backdrop-blur-md overflow-hidden">
+                    <Skeleton className="aspect-video w-full bg-white/5" />
+                    <div className="p-4 space-y-3">
+                      <Skeleton className="h-5 w-3/4 bg-white/5" />
+                      <Skeleton className="h-4 w-full bg-white/5" />
+                      <Skeleton className="h-4 w-2/3 bg-white/5" />
                     </div>
                   </div>
-                  <div className="p-5">
-                    <h3 className="font-bold text-lg mb-2 line-clamp-2 group-hover:text-primary transition-colors">
-                      {post.title}
-                    </h3>
-                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                      <Calendar className="w-4 h-4" />
-                      <span>{post.date}</span>
-                      <span className="text-muted-foreground/50">•</span>
-                      <span>{post.readTime} read</span>
-                    </div>
-                  </div>
-                </Link>
-              ))}
+                ))}
+              </div>
+            ) : articlesError ? (
+              <p className="text-center text-muted-foreground text-sm">Failed to load articles.</p>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {articles.slice(0, 6).map(post => (
+                  <Link key={post.id} to={`/blog/${post.slug}`}>
+                    <ArticleCard post={post} />
+                  </Link>
+                ))}
+              </div>
+            )}
+
+            <div className="flex justify-center mt-10">
+              <Link
+                to="/blog"
+                className="glow-button px-8 py-3 text-base font-semibold flex items-center gap-2 rounded-xl"
+              >
+                View All Articles
+                <ArrowRight className="w-5 h-5" />
+              </Link>
             </div>
           </div>
         </section>
