@@ -107,10 +107,7 @@ const Blog = () => {
                 Latest crypto airdrop insights, guides, and market analysis
               </p>
               {isUsingWordPress && (
-                <span className="inline-flex items-center gap-1.5 mt-3 px-3 py-1 text-xs bg-emerald-500/20 text-emerald-400 rounded-full">
-                  <span className="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse" />
-                  Powered by WordPress
-                </span>
+                null
               )}
             </div>
           </div>
