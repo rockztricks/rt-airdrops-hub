@@ -7,6 +7,7 @@ import ScrollToTop from "@/components/ScrollToTop";
 import Index from "./pages/Index";
 import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
+import ArticleDetail from "./pages/ArticleDetail";
 import Bookmarks from "./pages/Bookmarks";
 import AllAirdrops from "./pages/AllAirdrops";
 import AirdropDetail from "./pages/AirdropDetail";
@@ -24,7 +25,7 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/blog" element={<Blog />} />
-          <Route path="/blog/:slug" element={<BlogPost />} />
+          <Route path="/blog/:slug" element={<ArticleDetail />} />
           <Route path="/bookmarks" element={<Bookmarks />} />
           <Route path="/airdrops" element={<AllAirdrops />} />
           <Route path="/airdrop/:id" element={<AirdropDetail />} />
