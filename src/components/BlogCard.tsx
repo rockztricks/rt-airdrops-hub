@@ -23,7 +23,7 @@ const BlogCard = ({ post, index = 0 }: BlogCardProps) => {
   };
 
   return (
-    <Link to={`/blog/${post.slug}`} className="group block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg">
+    <Link to={`/${post.slug}`} className="group block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg">
       <article 
         className="glass-card-hover card-premium overflow-hidden h-full flex flex-col transition-all duration-500 hover:scale-[1.02] hover:border-purple-500/30 animate-fade-in-up opacity-0"
         style={{ animationDelay: `${index * 100}ms`, animationFillMode: 'forwards' }}
