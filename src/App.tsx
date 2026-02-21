@@ -25,11 +25,11 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/blog" element={<Blog />} />
-          <Route path="/blog/:slug" element={<ArticleDetail />} />
           <Route path="/bookmarks" element={<Bookmarks />} />
           <Route path="/airdrops" element={<AllAirdrops />} />
           <Route path="/airdrop/:id" element={<AirdropDetail />} />
           <Route path="*" element={<NotFound />} />
+          <Route path="/:slug" element={<ArticleDetail />} />
         </Routes>
       </BrowserRouter>
     </TooltipProvider>
