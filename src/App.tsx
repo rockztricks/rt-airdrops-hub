@@ -28,8 +28,8 @@ const App = () => (
           <Route path="/bookmarks" element={<Bookmarks />} />
           <Route path="/airdrops" element={<AllAirdrops />} />
           <Route path="/airdrop/:id" element={<AirdropDetail />} />
-          <Route path="*" element={<NotFound />} />
           <Route path="/:slug" element={<ArticleDetail />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
     </TooltipProvider>
