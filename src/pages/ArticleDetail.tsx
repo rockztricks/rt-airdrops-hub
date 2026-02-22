@@ -30,13 +30,17 @@ const ArticleDetail = () => {
 
   useEffect(() => {
     if (!slug) return;
+    console.log("[ArticleDetail] slug from useParams:", slug);
+    console.log("[ArticleDetail] Fetching from:", `/api/wordpress/${slug}`);
     setLoading(true);
     setError(false);
 
     fetchWordPressPostBySlug(slug)
       .then((p) => {
+        console.log("[ArticleDetail] Fetch SUCCESS. Post:", p);
+        console.log("[ArticleDetail] Title:", p?.title?.rendered);
+        console.log("[ArticleDetail] Content length:", p?.content?.rendered?.length);
         setPost(p);
-        // Fetch related by first category
         const catId = p._embedded?.["wp:term"]?.[0]?.[0]?.id;
         if (catId) {
           fetchWordPressPosts(1, 4, { categories: String(catId) })
@@ -44,7 +48,10 @@ const ArticleDetail = () => {
             .catch(() => {});
         }
       })
-      .catch(() => setError(true))
+      .catch((err) => {
+        console.error("[ArticleDetail] Fetch FAILED:", err);
+        setError(true);
+      })
       .finally(() => setLoading(false));
   }, [slug]);
 
