@@ -101,6 +101,22 @@ const Blog = () => {
     if (page < totalPages) fetchArticles(page + 1, true);
   };
 
+  const handleDebug = async () => {
+    try {
+      console.log("=== DEBUG: Fetching directly from WordPress ===");
+      const res = await fetch("https://airdrops.rockztricks.com/wp-json/wp/v2/posts?per_page=1&_embed=true");
+      console.log("Status:", res.status);
+      const data = await res.json();
+      console.log("Full WP response (first post):", JSON.stringify(data[0], null, 2));
+      console.log("Title:", data[0]?.title);
+      console.log("Excerpt:", data[0]?.excerpt);
+      console.log("Content (first 500 chars):", data[0]?.content?.rendered?.substring(0, 500));
+      console.log("Featured media:", data[0]?._embedded?.["wp:featuredmedia"]?.[0]?.source_url);
+    } catch (err) {
+      console.error("DEBUG fetch error:", err);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-background relative">
       <SEOHead
@@ -164,7 +180,17 @@ const Blog = () => {
             )}
           </div>
 
-          {/* Error */}
+          {/* Debug Button - TEMPORARY */}
+          <div className="mb-6 text-center">
+            <button
+              onClick={handleDebug}
+              className="px-4 py-2 rounded-lg text-xs font-mono bg-yellow-600/20 border border-yellow-500/30 text-yellow-300 hover:bg-yellow-600/30 transition-colors"
+            >
+              🔍 Debug: Fetch WordPress Directly (check console)
+            </button>
+          </div>
+
+
           {error && (
             <div className="mb-6 p-4 glass-card border-yellow-500/30 bg-yellow-500/10 text-center">
               <p className="text-yellow-400 text-sm">Failed to load articles. Please try again.</p>
