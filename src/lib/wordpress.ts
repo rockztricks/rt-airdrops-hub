@@ -22,6 +22,7 @@ export interface WordPressPost {
     }>>;
     author?: Array<{
       name: string;
+      description?: string;
       avatar_urls: { [key: string]: string };
     }>;
   };

@@ -448,13 +448,31 @@
 
 /* WordPress Article Content Styles */
 .article-content {
-  font-size: 1.125rem;
-  line-height: 1.8;
+  font-size: 1rem;
+  line-height: 1.9;
   color: hsl(var(--muted-foreground));
 }
 
+@media (min-width: 640px) {
+  .article-content {
+    font-size: 1.125rem;
+  }
+}
+
+/* Drop cap */
+.article-drop-cap > p:first-of-type::first-letter,
+.article-drop-cap > .article-content > p:first-of-type::first-letter {
+  float: left;
+  font-size: 3.5em;
+  line-height: 0.8;
+  font-weight: 800;
+  margin-right: 0.1em;
+  margin-top: 0.05em;
+  color: hsl(var(--primary));
+}
+
 .article-content h1 {
-  font-size: 2rem;
+  font-size: 1.75rem;
   font-weight: 800;
   color: hsl(var(--foreground));
   margin-top: 2.5rem;
@@ -462,21 +480,27 @@
 }
 
 .article-content h2 {
-  font-size: 1.75rem;
+  font-size: 1.5rem;
   font-weight: 700;
   color: hsl(var(--foreground));
-  margin-top: 2.5rem;
+  margin-top: 3rem;
   margin-bottom: 1.25rem;
   padding-bottom: 0.5rem;
   border-bottom: 1px solid hsl(var(--border));
 }
 
 .article-content h3 {
-  font-size: 1.375rem;
+  font-size: 1.25rem;
   font-weight: 600;
   color: hsl(var(--foreground));
-  margin-top: 2rem;
+  margin-top: 2.5rem;
   margin-bottom: 1rem;
+}
+
+@media (min-width: 640px) {
+  .article-content h1 { font-size: 2rem; }
+  .article-content h2 { font-size: 1.75rem; }
+  .article-content h3 { font-size: 1.375rem; }
 }
 
 .article-content h4 {
@@ -488,7 +512,7 @@
 }
 
 .article-content p {
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
   color: hsl(var(--muted-foreground));
 }
 
@@ -499,18 +523,23 @@
 
 .article-content a {
   color: hsl(var(--primary));
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  transition: color 0.2s;
+  text-decoration: none;
+  background-image: linear-gradient(hsl(var(--primary)), hsl(var(--accent)));
+  background-size: 0% 2px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.3s ease, color 0.2s;
+  padding-bottom: 1px;
 }
 
 .article-content a:hover {
+  background-size: 100% 2px;
   color: hsl(var(--accent));
 }
 
 .article-content ul, .article-content ol {
   margin-left: 1.5rem;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
   color: hsl(var(--muted-foreground));
 }
 
@@ -523,7 +552,7 @@
 }
 
 .article-content li {
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.6rem;
 }
 
 .article-content li::marker {
@@ -534,15 +563,19 @@
   max-width: 100%;
   height: auto;
   border-radius: 0.75rem;
-  margin: 1.5rem 0;
+  margin: 2rem 0;
+  border: 1px solid hsl(var(--border));
 }
 
 .article-content blockquote {
   border-left: 4px solid hsl(var(--primary));
   padding-left: 1.25rem;
-  margin: 1.5rem 0;
+  margin: 2rem 0;
   font-style: italic;
   color: hsl(var(--muted-foreground));
+  background: hsl(var(--card));
+  padding: 1.25rem;
+  border-radius: 0 0.5rem 0.5rem 0;
 }
 
 .article-content code {
@@ -556,10 +589,10 @@
 
 .article-content pre {
   background: hsl(var(--card));
-  padding: 1rem;
+  padding: 1.25rem;
   border-radius: 0.75rem;
   overflow-x: auto;
-  margin: 1.25rem 0;
+  margin: 1.5rem 0;
   border: 1px solid hsl(var(--border));
 }
 
@@ -572,12 +605,13 @@
 .article-content table {
   width: 100%;
   border-collapse: collapse;
-  margin: 1.5rem 0;
+  margin: 2rem 0;
+  font-size: 0.9375rem;
 }
 
 .article-content th, .article-content td {
   border: 1px solid hsl(var(--border));
-  padding: 0.75rem;
+  padding: 0.75rem 1rem;
   text-align: left;
 }
 
@@ -588,7 +622,7 @@
 }
 
 .article-content figure {
-  margin: 2rem 0;
+  margin: 2.5rem 0;
 }
 
 .article-content figcaption {
@@ -599,7 +633,7 @@
 }
 
 .article-content .wp-block-image {
-  margin: 2rem 0;
+  margin: 2.5rem 0;
 }
 
 /* Hide WordPress TOC plugin */
@@ -612,13 +646,13 @@
 .article-content hr {
   border: none;
   border-top: 1px solid hsl(var(--border));
-  margin: 2rem 0;
+  margin: 2.5rem 0;
 }
 
 .article-content iframe {
   max-width: 100%;
   border-radius: 0.75rem;
-  margin: 1.5rem 0;
+  margin: 2rem 0;
 }
 
 /* Mobile touch feedback */
