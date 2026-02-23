@@ -179,18 +179,7 @@ const ArticleDetail = () => {
 
           {/* Content */}
           <div
-            className="prose prose-invert prose-lg max-w-none
-              prose-headings:text-foreground prose-headings:font-bold
-              prose-p:text-muted-foreground prose-p:leading-relaxed
-              prose-a:text-primary prose-a:no-underline hover:prose-a:underline
-              prose-strong:text-foreground
-              prose-ul:text-muted-foreground prose-ol:text-muted-foreground
-              prose-li:marker:text-primary
-              prose-img:rounded-xl prose-img:my-8
-              prose-blockquote:border-primary/50 prose-blockquote:text-muted-foreground
-              prose-code:text-primary prose-code:bg-white/5 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded
-              prose-pre:bg-white/5 prose-pre:border prose-pre:border-white/10 prose-pre:rounded-xl
-              mb-12"
+            className="article-content mb-12"
             dangerouslySetInnerHTML={{ __html: contentHtml }}
           />
 
