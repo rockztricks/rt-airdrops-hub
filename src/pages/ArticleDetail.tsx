@@ -19,14 +19,14 @@ import {
 } from "@/lib/wordpress";
 import { ArrowLeft, Calendar, Clock, User, Tag, ChevronRight, Home } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useIsMobile } from "@/hooks/use-mobile";
+
 
 const FloatingParticles = lazy(() => import("@/components/FloatingParticles"));
 
 const ArticleDetail = () => {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
-  const isMobile = useIsMobile();
+  
   const [post, setPost] = useState<WordPressPost | null>(null);
   const [related, setRelated] = useState<WordPressPost[]>([]);
   const [loading, setLoading] = useState(true);
@@ -190,20 +190,15 @@ const ArticleDetail = () => {
             </span>
           </div>
 
-          {/* Layout: TOC sidebar + Content */}
-          <div className="flex gap-8 items-start">
-            {/* TOC - Desktop sidebar */}
-            {!isMobile && (
-              <aside className="hidden lg:block w-64 flex-shrink-0">
-                <ArticleTableOfContents contentHtml={contentHtml} />
-              </aside>
-            )}
+          {/* Mobile TOC */}
+          <div className="lg:hidden">
+            <ArticleTableOfContents contentHtml={contentHtml} />
+          </div>
 
+          {/* Layout: Content + TOC sidebar */}
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-10 items-start">
             {/* Main content column */}
-            <div className="flex-1 min-w-0 max-w-3xl">
-              {/* TOC - Mobile collapsible */}
-              {isMobile && <ArticleTableOfContents contentHtml={contentHtml} />}
-
+            <article className="min-w-0 max-w-3xl">
               {/* Article Content */}
               <div
                 className="article-content article-drop-cap mb-12"
@@ -231,7 +226,12 @@ const ArticleDetail = () => {
                 authorAvatar={authorAvatar}
                 authorBio={authorBio}
               />
-            </div>
+            </article>
+
+            {/* TOC - Desktop sticky sidebar */}
+            <aside className="hidden lg:block">
+              <ArticleTableOfContents contentHtml={contentHtml} />
+            </aside>
           </div>
         </div>
 
