@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Bookmark, ArrowLeft, Trash2, Loader2 } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import SEOHead from "@/components/SEOHead";
+import SEO from "@/components/SEO";
 import BlogCard from "@/components/BlogCard";
 import AirdropCard, { Airdrop } from "@/components/AirdropCard";
 import AirdropModal from "@/components/AirdropModal";
@@ -38,9 +38,10 @@ const Bookmarks = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <SEOHead
-        title="My Bookmarks | RT Airdrops"
+      <SEO
+        title="My Bookmarks"
         description="View your saved airdrops and blog posts. Manage your bookmarked content for easy access."
+        url="/bookmarks"
       />
       <Header />
       

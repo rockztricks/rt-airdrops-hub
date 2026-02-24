@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
+import SEO from "@/components/SEO";
 import { fetchAirdropById } from "@/lib/airtable";
 import { useBookmarks } from "@/hooks/useBookmarks";
 import SocialShare from "@/components/SocialShare";
@@ -125,6 +126,12 @@ const AirdropDetail = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <SEO
+        title={airdrop.Name || "Airdrop Details"}
+        description={airdrop.Description?.substring(0, 160) || `Details for ${airdrop.Name} airdrop`}
+        image={logoUrl !== "/placeholder.svg" ? logoUrl : undefined}
+        url={`/airdrop/${id}`}
+      />
       <Header />
 
       <main className="max-w-4xl mx-auto px-4 sm:px-6 py-10">

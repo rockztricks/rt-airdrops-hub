@@ -1,4 +1,5 @@
 import { useState, useMemo, useCallback } from "react";
+import SEO from "@/components/SEO";
 import { Loader2, SearchX, Filter } from "lucide-react";
 import {
   Select,
@@ -40,6 +41,11 @@ const AllAirdrops = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <SEO
+        title="All Crypto Airdrops"
+        description="Browse all active, upcoming, and ended cryptocurrency airdrops. Filter by category and status."
+        url="/airdrops"
+      />
       <Header />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-10">

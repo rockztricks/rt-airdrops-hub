@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ArticleCard from "@/components/ArticleCard";
-import SEOHead from "@/components/SEOHead";
+import SEO from "@/components/SEO";
 import BackToTop from "@/components/BackToTop";
 import { fetchWordPressPosts, type WordPressPost } from "@/lib/wordpress";
 import { Search, ArrowLeft, Loader2 } from "lucide-react";
@@ -119,9 +119,10 @@ const Blog = () => {
 
   return (
     <div className="min-h-screen bg-background relative">
-      <SEOHead
-        title="Blog - RT Airdrops | Crypto Guides & Insights"
-        description="Latest cryptocurrency airdrop insights, step-by-step guides, and market analysis."
+      <SEO
+        title="Crypto Airdrop Guides & Tutorials"
+        description="Learn how to participate in crypto airdrops with our detailed guides and tutorials."
+        url="/blog"
       />
       <Suspense fallback={null}>
         <FloatingParticles />
