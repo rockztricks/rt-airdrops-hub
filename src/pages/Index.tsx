@@ -4,7 +4,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import HeroSection from "@/components/HeroSection";
 import AirdropGrid from "@/components/AirdropGrid";
-import SEOHead from "@/components/SEOHead";
+import SEO from "@/components/SEO";
 import BackToTop from "@/components/BackToTop";
 import PullToRefresh from "@/components/PullToRefresh";
 import AirdropModal from "@/components/AirdropModal";
@@ -55,7 +55,11 @@ const Index = () => {
 
   const content = (
     <div className="min-h-screen bg-background relative">
-      <SEOHead />
+      <SEO
+        title="Discover Free Crypto Airdrops"
+        description="Find the latest cryptocurrency airdrops, guides, and tutorials. Join active airdrops and earn free tokens."
+        url="/"
+      />
       <Suspense fallback={null}>
         <ParticleNetwork />
       </Suspense>

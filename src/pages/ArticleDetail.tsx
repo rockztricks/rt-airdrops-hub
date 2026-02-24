@@ -3,7 +3,7 @@ import { useState, useEffect, lazy, Suspense } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ArticleCard from "@/components/ArticleCard";
-import SEOHead from "@/components/SEOHead";
+import SEO from "@/components/SEO";
 import BackToTop from "@/components/BackToTop";
 import ReadingProgressBar from "@/components/ReadingProgressBar";
 import ArticleTableOfContents from "@/components/ArticleTableOfContents";
@@ -69,7 +69,7 @@ const ArticleDetail = () => {
   if (loading) {
     return (
       <div className="min-h-screen bg-background relative">
-        <SEOHead title="Loading... - RT Airdrops Blog" />
+        <SEO title="Loading..." description="Loading article..." />
         <Suspense fallback={null}><FloatingParticles /></Suspense>
         <Header />
         <main className="pt-24 pb-20 relative z-10">
@@ -97,7 +97,7 @@ const ArticleDetail = () => {
   if (error || !post) {
     return (
       <div className="min-h-screen bg-background relative">
-        <SEOHead title="Article Not Found - RT Airdrops Blog" />
+        <SEO title="Article Not Found" description="The article you're looking for doesn't exist or has been removed." />
         <Suspense fallback={null}><FloatingParticles /></Suspense>
         <Header />
         <main className="pt-24 pb-20 relative z-10">
@@ -116,11 +116,13 @@ const ArticleDetail = () => {
 
   return (
     <div className="min-h-screen bg-background relative">
-      <SEOHead
-        title={`${title} - RT Airdrops Blog`}
+      <SEO
+        title={title}
         description={getPlainExcerpt(post.excerpt.rendered).substring(0, 160)}
         image={image !== "/placeholder.svg" ? image : undefined}
+        url={`/${post.slug}`}
         type="article"
+        publishedDate={post.date}
         author={authorName}
       />
       <ReadingProgressBar />
