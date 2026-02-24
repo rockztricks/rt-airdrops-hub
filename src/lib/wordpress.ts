@@ -1,3 +1,9 @@
+import { decode } from 'html-entities';
+
+export function decodeHtml(text: string): string {
+  return decode(text);
+}
+
 export interface WordPressPost {
   id: number;
   slug: string;
@@ -127,7 +133,7 @@ function transformWPPostToLegacy(post: WordPressPost) {
   return {
     id: post.id.toString(),
     slug: post.slug,
-    title: post.title.rendered.replace(/&#8217;/g, "'").replace(/&#8220;/g, '"').replace(/&#8221;/g, '"').replace(/&amp;/g, "&"),
+    title: decodeHtml(post.title.rendered),
     excerpt: getPlainExcerpt(post.excerpt.rendered).substring(0, 200),
     author: authorName,
     authorAvatar: avatars[hash % avatars.length],

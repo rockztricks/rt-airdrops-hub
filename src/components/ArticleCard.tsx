@@ -3,7 +3,8 @@ import {
   getFeaturedImage, 
   getCategories, 
   formatPostDate, 
-  getPlainExcerpt 
+  getPlainExcerpt,
+  decodeHtml 
 } from "@/lib/wordpress";
 
 interface ArticleCardProps {
@@ -16,11 +17,7 @@ const ArticleCard = ({ post, onClick }: ArticleCardProps) => {
   const categories = getCategories(post);
   const date = formatPostDate(post.date);
   const excerpt = getPlainExcerpt(post.excerpt.rendered);
-  const title = post.title.rendered
-    .replace(/&#8217;/g, "'")
-    .replace(/&#8220;/g, '"')
-    .replace(/&#8221;/g, '"')
-    .replace(/&amp;/g, "&");
+  const title = decodeHtml(post.title.rendered);
 
   const authorName = post._embedded?.author?.[0]?.name || "Anonymous";
   const contentText = (post.content?.rendered || "").replace(/<[^>]*>/g, "");
