@@ -16,6 +16,7 @@ import {
   getCategories,
   formatPostDate,
   getPlainExcerpt,
+  decodeHtml,
 } from "@/lib/wordpress";
 import { ArrowLeft, Calendar, Clock, User, Tag, ChevronRight, Home } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -55,13 +56,7 @@ const ArticleDetail = () => {
   const image = post ? getFeaturedImage(post) : "";
   const categories = post ? getCategories(post) : [];
   const date = post ? formatPostDate(post.date) : "";
-  const title = post
-    ? post.title.rendered
-        .replace(/&#8217;/g, "'")
-        .replace(/&#8220;/g, '"')
-        .replace(/&#8221;/g, '"')
-        .replace(/&amp;/g, "&")
-    : "";
+  const title = post ? decodeHtml(post.title.rendered) : "";
   const authorName = post?._embedded?.author?.[0]?.name || "Anonymous";
   const authorAvatar = post?._embedded?.author?.[0]?.avatar_urls?.["96"] || "";
   const authorBio = post?._embedded?.author?.[0]?.description || "";
