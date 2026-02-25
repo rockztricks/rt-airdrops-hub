@@ -1,6 +1,7 @@
 import { useState, useMemo, useCallback } from "react";
 import SEO from "@/components/SEO";
-import { Loader2, SearchX, Filter } from "lucide-react";
+import { SearchX, Filter } from "lucide-react";
+import AirdropCardSkeleton from "@/components/skeletons/AirdropCardSkeleton";
 import {
   Select,
   SelectContent,
@@ -94,9 +95,10 @@ const AllAirdrops = () => {
 
         {/* Loading */}
         {isLoading && (
-          <div className="flex flex-col items-center justify-center py-24 gap-3 text-muted-foreground">
-            <Loader2 className="w-8 h-8 animate-spin text-primary" />
-            <span className="text-sm">Fetching airdrops…</span>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[...Array(9)].map((_, i) => (
+              <AirdropCardSkeleton key={i} />
+            ))}
           </div>
         )}
 
