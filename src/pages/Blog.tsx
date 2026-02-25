@@ -7,24 +7,12 @@ import SEO from "@/components/SEO";
 import BackToTop from "@/components/BackToTop";
 import { fetchWordPressPosts, type WordPressPost } from "@/lib/wordpress";
 import { Search, ArrowLeft, Loader2 } from "lucide-react";
-import { Skeleton } from "@/components/ui/skeleton";
+import ArticleCardSkeleton from "@/components/skeletons/ArticleCardSkeleton";
 
 const FloatingParticles = lazy(() => import("@/components/FloatingParticles"));
 
 const ITEMS_PER_PAGE = 12;
 
-const BlogCardSkeleton = () => (
-  <div className="rounded-xl border border-white/10 bg-white/5 backdrop-blur-md p-4 space-y-4">
-    <Skeleton className="aspect-video w-full rounded-lg bg-white/5" />
-    <Skeleton className="h-4 w-20 rounded bg-white/5" />
-    <Skeleton className="h-6 w-full rounded bg-white/5" />
-    <Skeleton className="h-4 w-3/4 rounded bg-white/5" />
-    <div className="flex items-center gap-3">
-      <Skeleton className="h-4 w-24 rounded bg-white/5" />
-      <Skeleton className="h-4 w-20 rounded bg-white/5" />
-    </div>
-  </div>
-);
 
 const Blog = () => {
   const navigate = useNavigate();
@@ -209,8 +197,8 @@ const Blog = () => {
                 Loading articles...
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-                {[...Array(6)].map((_, i) => (
-                  <BlogCardSkeleton key={i} />
+              {[...Array(6)].map((_, i) => (
+                  <ArticleCardSkeleton key={i} />
                 ))}
               </div>
             </div>
