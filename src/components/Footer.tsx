@@ -126,6 +126,7 @@ const Footer = React.forwardRef<HTMLElement>((_, ref) => {
             <Link to="/privacy" className="hover:text-foreground transition-colors focus:outline-none focus-visible:underline">Privacy</Link>
             <Link to="/terms" className="hover:text-foreground transition-colors focus:outline-none focus-visible:underline">Terms</Link>
             <Link to="/cookies" className="hover:text-foreground transition-colors focus:outline-none focus-visible:underline">Cookies</Link>
+            <a href="/api/sitemap.xml" className="hover:text-foreground transition-colors focus:outline-none focus-visible:underline" target="_blank" rel="noopener noreferrer">Sitemap</a>
           </nav>
         </div>
       </div>
