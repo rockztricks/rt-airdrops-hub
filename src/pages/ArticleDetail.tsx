@@ -1,4 +1,5 @@
 import { useParams, Link, useNavigate } from "react-router-dom";
+import NotFound from "./NotFound";
 import { useState, useEffect, lazy, Suspense } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -18,7 +19,7 @@ import {
   getPlainExcerpt,
   decodeHtml,
 } from "@/lib/wordpress";
-import { ArrowLeft, Calendar, Clock, User, Tag, ChevronRight, Home } from "lucide-react";
+import { Calendar, Clock, User, Tag, ChevronRight, Home } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 
 
@@ -93,25 +94,9 @@ const ArticleDetail = () => {
     );
   }
 
-  // Error / Not found
+  // Not found → render 404 page
   if (error || !post) {
-    return (
-      <div className="min-h-screen bg-background relative">
-        <SEO title="Article Not Found" description="The article you're looking for doesn't exist or has been removed." />
-        <Suspense fallback={null}><FloatingParticles /></Suspense>
-        <Header />
-        <main className="pt-24 pb-20 relative z-10">
-          <div className="container mx-auto px-4 text-center">
-            <div className="text-7xl mb-6">📄</div>
-            <h1 className="text-3xl md:text-4xl font-bold mb-4">Article Not Found</h1>
-            <p className="text-muted-foreground mb-8">The article you're looking for doesn't exist or has been removed.</p>
-            <Link to="/blog" className="glow-button inline-flex items-center gap-2">
-              <ArrowLeft className="w-4 h-4" /> Back to Blog
-            </Link>
-          </div>
-        </main>
-      </div>
-    );
+    return <NotFound />;
   }
 
   return (
