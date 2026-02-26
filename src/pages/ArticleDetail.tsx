@@ -4,7 +4,6 @@ import { useState, useEffect, lazy, Suspense } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ArticleCard from "@/components/ArticleCard";
-import NewsletterSignup from "@/components/NewsletterSignup";
 import SEO from "@/components/SEO";
 import BackToTop from "@/components/BackToTop";
 import ReadingProgressBar from "@/components/ReadingProgressBar";
@@ -209,18 +208,6 @@ const ArticleDetail = () => {
                 authorAvatar={authorAvatar}
                 authorBio={authorBio}
               />
-
-              {/* Newsletter Signup */}
-              <div className="mt-12">
-                <NewsletterSignup
-                  variant="inline"
-                  title="Get Crypto Airdrop Alerts"
-                  description="Join crypto enthusiasts getting exclusive airdrop alerts every week. Never miss high-value opportunities."
-                  buttonText="Subscribe"
-                  showPrivacyCheckbox={false}
-                  showBenefits={false}
-                />
-              </div>
             </article>
 
             {/* TOC - Desktop sticky sidebar */}
