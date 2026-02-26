@@ -80,23 +80,23 @@ export function NewsletterSignup({
     return (
       <section className="py-20" aria-labelledby="newsletter-heading-footer">
         <div className="container mx-auto px-4">
-          <div className="relative overflow-hidden rounded-3xl">
-            <div className="absolute inset-0 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 opacity-90" aria-hidden="true" />
+          <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl shadow-2xl shadow-purple-500/10">
+            <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 via-purple-500/10 to-pink-500/10" aria-hidden="true" />
             <div className="relative px-6 py-16 md:px-12 md:py-20">
               <div className="max-w-2xl mx-auto text-center">
-                <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-white/20 backdrop-blur-sm mb-6" aria-hidden="true">
-                  <Mail className="w-8 h-8 text-white" />
+                <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-primary/20 backdrop-blur-sm mb-6" aria-hidden="true">
+                  <Mail className="w-8 h-8 text-primary" />
                 </div>
 
-                <h2 id="newsletter-heading-footer" className="text-3xl md:text-4xl font-bold text-white mb-4">
+                <h2 id="newsletter-heading-footer" className="text-3xl md:text-4xl font-bold text-foreground mb-4">
                   {title}
                 </h2>
-                <p className="text-white/80 text-lg mb-8">{description}</p>
+                <p className="text-muted-foreground text-lg mb-8">{description}</p>
 
                 {status === "success" ? (
-                  <div className="bg-white/20 backdrop-blur-sm rounded-xl p-6" role="alert">
-                    <div className="text-white text-lg font-semibold mb-2">🎉 Welcome to the VIP list!</div>
-                    <p className="text-white/80">Check your inbox for a confirmation email.</p>
+                  <div className="bg-emerald-500/10 border border-emerald-500/20 backdrop-blur-sm rounded-xl p-6" role="alert">
+                    <div className="text-foreground text-lg font-semibold mb-2">🎉 Welcome to the VIP list!</div>
+                    <p className="text-muted-foreground">Check your inbox for a confirmation email.</p>
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="max-w-lg mx-auto mb-8" aria-label="Newsletter signup">
@@ -114,16 +114,16 @@ export function NewsletterSignup({
                           }}
                           disabled={status === "loading"}
                           aria-invalid={status === "error" ? "true" : "false"}
-                          className={`w-full px-5 py-4 rounded-xl bg-white/20 backdrop-blur-sm border ${
-                            status === "error" ? "border-red-400" : "border-white/30"
-                          } text-white placeholder:text-white/60 focus:outline-none focus:border-white/60 focus:ring-2 focus:ring-white/30 transition-colors disabled:opacity-50`}
+                          className={`w-full px-5 py-4 rounded-xl bg-white/5 backdrop-blur-sm border ${
+                            status === "error" ? "border-red-400" : "border-white/10"
+                          } text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/20 transition-colors disabled:opacity-50`}
                           required
                         />
                       </div>
                       <button
                         type="submit"
                         disabled={status === "loading"}
-                        className="px-8 py-4 bg-white text-purple-600 font-bold rounded-xl hover:bg-white/90 transition-colors whitespace-nowrap shadow-lg focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-purple-600 disabled:opacity-50 flex items-center justify-center gap-2"
+                        className="glow-button px-8 py-4 font-bold rounded-xl whitespace-nowrap focus:outline-none disabled:opacity-50 flex items-center justify-center gap-2"
                       >
                         {status === "loading" ? (
                           <><Loader2 className="w-5 h-5 animate-spin" aria-hidden="true" /> Subscribing...</>
@@ -143,11 +143,11 @@ export function NewsletterSignup({
                             if (status === "error" && e.target.checked) { setStatus("idle"); setMessage(""); }
                           }}
                           disabled={status === "loading"}
-                          className="mt-1 w-4 h-4 rounded border-white/30 bg-white/20 text-purple-600 focus:ring-white/30 focus:ring-offset-0"
+                          className="mt-1 w-4 h-4 rounded border-white/10 bg-white/5 text-primary focus:ring-primary/30 focus:ring-offset-0"
                         />
-                        <span className="text-sm text-white/70 group-hover:text-white/90 transition-colors">
+                        <span className="text-sm text-muted-foreground group-hover:text-foreground transition-colors">
                           I agree to receive newsletters and accept the{" "}
-                          <Link to="/privacy" className="underline hover:text-white">Privacy Policy</Link>.
+                          <Link to="/privacy" className="underline hover:text-foreground">Privacy Policy</Link>.
                           You can unsubscribe at any time.
                         </span>
                       </label>
@@ -161,15 +161,15 @@ export function NewsletterSignup({
 
                 {showBenefits && (
                   <div className="flex flex-wrap items-center justify-center gap-6" role="list" aria-label="Benefits">
-                    <div className="flex items-center gap-2 text-white/80" role="listitem">
+                    <div className="flex items-center gap-2 text-muted-foreground" role="listitem">
                       <Shield className="w-5 h-5" aria-hidden="true" />
                       <span className="text-sm font-medium">Spam-Free</span>
                     </div>
-                    <div className="flex items-center gap-2 text-white/80" role="listitem">
+                    <div className="flex items-center gap-2 text-muted-foreground" role="listitem">
                       <Zap className="w-5 h-5" aria-hidden="true" />
                       <span className="text-sm font-medium">Weekly Updates</span>
                     </div>
-                    <div className="flex items-center gap-2 text-white/80" role="listitem">
+                    <div className="flex items-center gap-2 text-muted-foreground" role="listitem">
                       <Gift className="w-5 h-5" aria-hidden="true" />
                       <span className="text-sm font-medium">Exclusive Drops</span>
                     </div>
