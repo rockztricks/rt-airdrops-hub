@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Mail, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
+import { Mail, CheckCircle2, AlertCircle, Loader2, Shield, Zap, Gift } from "lucide-react";
+import { Link } from "react-router-dom";
 import { z } from "zod";
 
 const emailSchema = z.string().trim().email({ message: "Please enter a valid email address" }).max(255);
@@ -8,16 +9,23 @@ interface NewsletterSignupProps {
   variant?: "inline" | "modal" | "footer";
   title?: string;
   description?: string;
+  buttonText?: string;
+  showPrivacyCheckbox?: boolean;
+  showBenefits?: boolean;
 }
 
 export function NewsletterSignup({
   variant = "inline",
   title = "Get Crypto Airdrop Alerts",
   description = "Never miss a lucrative airdrop. Get notifications for new opportunities directly in your inbox.",
+  buttonText = "Subscribe for Free",
+  showPrivacyCheckbox = false,
+  showBenefits = false,
 }: NewsletterSignupProps) {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [message, setMessage] = useState("");
+  const [privacyConsent, setPrivacyConsent] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -26,6 +34,12 @@ export function NewsletterSignup({
     if (!result.success) {
       setStatus("error");
       setMessage(result.error.errors[0].message);
+      return;
+    }
+
+    if (showPrivacyCheckbox && !privacyConsent) {
+      setStatus("error");
+      setMessage("Please accept the privacy policy to subscribe.");
       return;
     }
 
@@ -44,6 +58,7 @@ export function NewsletterSignup({
         setStatus("success");
         setMessage("Success! Check your email to confirm subscription.");
         setEmail("");
+        setPrivacyConsent(false);
         setTimeout(() => {
           setStatus("idle");
           setMessage("");
@@ -61,6 +76,114 @@ export function NewsletterSignup({
     }
   };
 
+  if (variant === "footer") {
+    return (
+      <section className="py-20" aria-labelledby="newsletter-heading-footer">
+        <div className="container mx-auto px-4">
+          <div className="relative overflow-hidden rounded-3xl">
+            <div className="absolute inset-0 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 opacity-90" aria-hidden="true" />
+            <div className="relative px-6 py-16 md:px-12 md:py-20">
+              <div className="max-w-2xl mx-auto text-center">
+                <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-white/20 backdrop-blur-sm mb-6" aria-hidden="true">
+                  <Mail className="w-8 h-8 text-white" />
+                </div>
+
+                <h2 id="newsletter-heading-footer" className="text-3xl md:text-4xl font-bold text-white mb-4">
+                  {title}
+                </h2>
+                <p className="text-white/80 text-lg mb-8">{description}</p>
+
+                {status === "success" ? (
+                  <div className="bg-white/20 backdrop-blur-sm rounded-xl p-6" role="alert">
+                    <div className="text-white text-lg font-semibold mb-2">🎉 Welcome to the VIP list!</div>
+                    <p className="text-white/80">Check your inbox for a confirmation email.</p>
+                  </div>
+                ) : (
+                  <form onSubmit={handleSubmit} className="max-w-lg mx-auto mb-8" aria-label="Newsletter signup">
+                    <div className="flex flex-col sm:flex-row gap-3 mb-4">
+                      <div className="flex-1">
+                        <label htmlFor="newsletter-footer-email" className="sr-only">Email address</label>
+                        <input
+                          id="newsletter-footer-email"
+                          type="email"
+                          placeholder="Enter your email address"
+                          value={email}
+                          onChange={(e) => {
+                            setEmail(e.target.value);
+                            if (status === "error") { setStatus("idle"); setMessage(""); }
+                          }}
+                          disabled={status === "loading"}
+                          aria-invalid={status === "error" ? "true" : "false"}
+                          className={`w-full px-5 py-4 rounded-xl bg-white/20 backdrop-blur-sm border ${
+                            status === "error" ? "border-red-400" : "border-white/30"
+                          } text-white placeholder:text-white/60 focus:outline-none focus:border-white/60 focus:ring-2 focus:ring-white/30 transition-colors disabled:opacity-50`}
+                          required
+                        />
+                      </div>
+                      <button
+                        type="submit"
+                        disabled={status === "loading"}
+                        className="px-8 py-4 bg-white text-purple-600 font-bold rounded-xl hover:bg-white/90 transition-colors whitespace-nowrap shadow-lg focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-purple-600 disabled:opacity-50 flex items-center justify-center gap-2"
+                      >
+                        {status === "loading" ? (
+                          <><Loader2 className="w-5 h-5 animate-spin" aria-hidden="true" /> Subscribing...</>
+                        ) : (
+                          buttonText
+                        )}
+                      </button>
+                    </div>
+
+                    {showPrivacyCheckbox && (
+                      <label className="flex items-start gap-3 text-left cursor-pointer group">
+                        <input
+                          type="checkbox"
+                          checked={privacyConsent}
+                          onChange={(e) => {
+                            setPrivacyConsent(e.target.checked);
+                            if (status === "error" && e.target.checked) { setStatus("idle"); setMessage(""); }
+                          }}
+                          disabled={status === "loading"}
+                          className="mt-1 w-4 h-4 rounded border-white/30 bg-white/20 text-purple-600 focus:ring-white/30 focus:ring-offset-0"
+                        />
+                        <span className="text-sm text-white/70 group-hover:text-white/90 transition-colors">
+                          I agree to receive newsletters and accept the{" "}
+                          <Link to="/privacy" className="underline hover:text-white">Privacy Policy</Link>.
+                          You can unsubscribe at any time.
+                        </span>
+                      </label>
+                    )}
+
+                    {message && (
+                      <p className="text-red-300 text-sm mt-3 text-center" role="alert">{message}</p>
+                    )}
+                  </form>
+                )}
+
+                {showBenefits && (
+                  <div className="flex flex-wrap items-center justify-center gap-6" role="list" aria-label="Benefits">
+                    <div className="flex items-center gap-2 text-white/80" role="listitem">
+                      <Shield className="w-5 h-5" aria-hidden="true" />
+                      <span className="text-sm font-medium">Spam-Free</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-white/80" role="listitem">
+                      <Zap className="w-5 h-5" aria-hidden="true" />
+                      <span className="text-sm font-medium">Weekly Updates</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-white/80" role="listitem">
+                      <Gift className="w-5 h-5" aria-hidden="true" />
+                      <span className="text-sm font-medium">Exclusive Drops</span>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  // Inline / modal variant
   const variantStyles = {
     inline: "max-w-2xl mx-auto",
     modal: "max-w-md",
@@ -70,7 +193,6 @@ export function NewsletterSignup({
   return (
     <div className={variantStyles[variant]}>
       <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md p-8">
-        {/* Header */}
         <div className="text-center mb-6">
           <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-primary/20 mb-4" aria-hidden="true">
             <Mail className="w-6 h-6 text-primary" />
@@ -79,7 +201,6 @@ export function NewsletterSignup({
           <p className="text-sm text-muted-foreground leading-relaxed">{description}</p>
         </div>
 
-        {/* Form */}
         <form onSubmit={handleSubmit} className="space-y-3" aria-label="Newsletter signup">
           <div>
             <label htmlFor={`newsletter-${variant}`} className="sr-only">Email address</label>
@@ -89,14 +210,10 @@ export function NewsletterSignup({
               value={email}
               onChange={(e) => {
                 setEmail(e.target.value);
-                if (status === "error") {
-                  setStatus("idle");
-                  setMessage("");
-                }
+                if (status === "error") { setStatus("idle"); setMessage(""); }
               }}
               placeholder="your@email.com"
               disabled={status === "loading" || status === "success"}
-              aria-describedby={message ? `newsletter-msg-${variant}` : undefined}
               aria-invalid={status === "error" ? "true" : "false"}
               className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/20 transition-all disabled:opacity-50"
               required
@@ -109,13 +226,11 @@ export function NewsletterSignup({
             className="glow-button w-full px-6 py-3 text-sm font-semibold flex items-center justify-center gap-2 rounded-xl disabled:opacity-50"
           >
             {status === "loading" && <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />}
-            {status === "loading" ? "Subscribing..." : "Subscribe for Free"}
+            {status === "loading" ? "Subscribing..." : buttonText}
           </button>
 
-          {/* Status Messages */}
           {message && (
             <div
-              id={`newsletter-msg-${variant}`}
               role="alert"
               className={`flex items-center gap-2 text-sm p-3 rounded-lg ${
                 status === "success"
@@ -133,7 +248,14 @@ export function NewsletterSignup({
           )}
         </form>
 
-        {/* Privacy Note */}
+        {showBenefits && (
+          <div className="flex justify-center gap-8 mt-6 text-sm text-muted-foreground">
+            <div className="flex items-center gap-2"><Shield className="w-5 h-5" /><span>Spam-Free</span></div>
+            <div className="flex items-center gap-2"><Zap className="w-5 h-5" /><span>Weekly Updates</span></div>
+            <div className="flex items-center gap-2"><Gift className="w-5 h-5" /><span>Exclusive Drops</span></div>
+          </div>
+        )}
+
         <p className="text-xs text-muted-foreground text-center mt-4">
           We respect your privacy. Unsubscribe at any time.
         </p>
