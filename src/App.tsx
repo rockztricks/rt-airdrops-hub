@@ -28,6 +28,7 @@ const App = () => (
           <Route path="/bookmarks" element={<Bookmarks />} />
           <Route path="/airdrops" element={<AllAirdrops />} />
           <Route path="/airdrop/:id" element={<AirdropDetail />} />
+          <Route path="/404" element={<NotFound />} />
           <Route path="/:slug" element={<ArticleDetail />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
