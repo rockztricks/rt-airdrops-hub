@@ -9,6 +9,7 @@ import BackToTop from "@/components/BackToTop";
 import ReadingProgressBar from "@/components/ReadingProgressBar";
 import ArticleTableOfContents from "@/components/ArticleTableOfContents";
 import ArticleEngagement from "@/components/ArticleEngagement";
+import NewsletterSignup from "@/components/NewsletterSignup";
 import {
   fetchWordPressPostBySlug,
   fetchWordPressPosts,
@@ -198,6 +199,18 @@ const ArticleDetail = () => {
                   ))}
                 </div>
               )}
+
+              {/* Newsletter Section */}
+              <div className="mb-12">
+                <NewsletterSignup
+                  variant="inline"
+                  title="Get Crypto Airdrop Alerts"
+                  description="Join crypto enthusiasts getting exclusive airdrop alerts every week. Never miss high-value opportunities."
+                  buttonText="Subscribe"
+                  showPrivacyCheckbox={false}
+                  showBenefits={false}
+                />
+              </div>
 
               {/* Engagement Section */}
               <ArticleEngagement
