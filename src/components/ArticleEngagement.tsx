@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ThumbsUp, ThumbsDown, Mail, User } from "lucide-react";
+import { ThumbsUp, ThumbsDown, User } from "lucide-react";
 import SocialShare from "./SocialShare";
 
 interface Props {
@@ -72,34 +72,6 @@ const ArticleEngagement = ({ url, title, description, authorName, authorAvatar, 
         </div>
       </div>
 
-      {/* Inline Newsletter */}
-      <div className="relative overflow-hidden rounded-2xl">
-        <div className="absolute inset-0 bg-gradient-to-r from-blue-600/20 via-purple-600/20 to-pink-600/20" />
-        <div className="relative p-8 text-center border border-white/10 rounded-2xl">
-          <Mail className="w-8 h-8 text-primary mx-auto mb-3" />
-          <h3 className="text-lg font-bold text-foreground mb-2">Get Crypto Airdrop Alerts</h3>
-          <p className="text-sm text-muted-foreground mb-5">Join 50,000+ readers getting exclusive airdrop alerts every week.</p>
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              // placeholder
-            }}
-            className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto"
-          >
-            <input
-              type="email"
-              placeholder="your@email.com"
-              className="flex-1 px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30"
-            />
-            <button
-              type="submit"
-              className="glow-button px-6 py-3 text-sm whitespace-nowrap"
-            >
-              Subscribe
-            </button>
-          </form>
-        </div>
-      </div>
     </div>
   );
 };
