@@ -18,20 +18,22 @@ export default async function handler(req, res) {
     console.log('CONVERTKIT_API_KEY length:', process.env.CONVERTKIT_API_KEY?.length);
     console.log('CONVERTKIT_FORM_ID:', process.env.CONVERTKIT_FORM_ID);
     console.log('Email received:', email);
-    console.log('Request URL:', `https://api.kit.com/v3/forms/${process.env.CONVERTKIT_FORM_ID}/subscribe`);
+    console.log('Request URL:', `https://api.kit.com/v4/forms/${process.env.CONVERTKIT_FORM_ID}/subscribe`);
 
     if (!CONVERTKIT_API_KEY || !CONVERTKIT_FORM_ID) {
       throw new Error("Newsletter service not configured");
     }
 
     const response = await fetch(
-      `https://api.kit.com/v3/forms/${CONVERTKIT_FORM_ID}/subscribe`,
+      `https://api.kit.com/v4/forms/${CONVERTKIT_FORM_ID}/subscribe`,
       {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${CONVERTKIT_API_KEY}`,
+        },
         body: JSON.stringify({
-          api_key: CONVERTKIT_API_KEY,
-          email: email,
+          email_address: email,
         }),
       }
     );
