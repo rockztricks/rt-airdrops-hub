@@ -57,15 +57,7 @@ export function NewsletterSignup({
       return;
     }
 
-    // Allow native form submission to Kit
-    setStatus("success");
-    setMessage("Success! Check your email to confirm subscription.");
-    setEmail("");
-    setPrivacyConsent(false);
-    setTimeout(() => {
-      setStatus("idle");
-      setMessage("");
-    }, 5000);
+    // Validation passed — let the form submit naturally to Kit
   };
 
   if (variant === "footer") {
