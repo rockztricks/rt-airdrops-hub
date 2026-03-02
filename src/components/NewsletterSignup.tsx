@@ -1,9 +1,12 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Mail, CheckCircle2, AlertCircle, Loader2, Shield, Zap, Gift } from "lucide-react";
 import { Link } from "react-router-dom";
 import { z } from "zod";
 
 const emailSchema = z.string().trim().email({ message: "Please enter a valid email address" }).max(255);
+
+const KIT_FORM_UID = "19610bf769";
+const KIT_FORM_ID = "5832803";
 
 interface NewsletterSignupProps {
   variant?: "inline" | "modal" | "footer";
@@ -27,53 +30,42 @@ export function NewsletterSignup({
   const [message, setMessage] = useState("");
   const [privacyConsent, setPrivacyConsent] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  useEffect(() => {
+    const script = document.createElement("script");
+    script.src = `https://f.kit.com/${KIT_FORM_UID}.js`;
+    script.async = true;
+    script.setAttribute("data-uid", KIT_FORM_UID);
+    document.body.appendChild(script);
+    return () => {
+      try { document.body.removeChild(script); } catch {}
+    };
+  }, []);
 
+  const handleSubmit = (e: React.FormEvent) => {
     const result = emailSchema.safeParse(email);
     if (!result.success) {
+      e.preventDefault();
       setStatus("error");
       setMessage(result.error.errors[0].message);
       return;
     }
 
     if (showPrivacyCheckbox && !privacyConsent) {
+      e.preventDefault();
       setStatus("error");
       setMessage("Please accept the privacy policy to subscribe.");
       return;
     }
 
-    setStatus("loading");
-
-    try {
-      const response = await fetch("/api/newsletter/subscribe", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: result.data }),
-      });
-
-      const data = await response.json();
-
-      if (response.ok) {
-        setStatus("success");
-        setMessage("Success! Check your email to confirm subscription.");
-        setEmail("");
-        setPrivacyConsent(false);
-        setTimeout(() => {
-          setStatus("idle");
-          setMessage("");
-        }, 5000);
-      } else {
-        throw new Error(data.error || "Subscription failed");
-      }
-    } catch (error) {
-      setStatus("error");
-      setMessage(error instanceof Error ? error.message : "Something went wrong. Please try again.");
-      setTimeout(() => {
-        setStatus("idle");
-        setMessage("");
-      }, 5000);
-    }
+    // Allow native form submission to Kit
+    setStatus("success");
+    setMessage("Success! Check your email to confirm subscription.");
+    setEmail("");
+    setPrivacyConsent(false);
+    setTimeout(() => {
+      setStatus("idle");
+      setMessage("");
+    }, 5000);
   };
 
   if (variant === "footer") {
@@ -99,13 +91,14 @@ export function NewsletterSignup({
                     <p className="text-muted-foreground">Check your inbox for a confirmation email.</p>
                   </div>
                 ) : (
-                  <form onSubmit={handleSubmit} className="max-w-lg mx-auto mb-8" aria-label="Newsletter signup">
+                  <form action={`https://app.kit.com/forms/${KIT_FORM_UID}/subscriptions`} method="post" data-sv-form={KIT_FORM_ID} data-uid={KIT_FORM_UID} onSubmit={handleSubmit} className="max-w-lg mx-auto mb-8" aria-label="Newsletter signup" target="_blank">
                     <div className="flex flex-col sm:flex-row gap-3 mb-4">
                       <div className="flex-1">
                         <label htmlFor="newsletter-footer-email" className="sr-only">Email address</label>
                         <input
                           id="newsletter-footer-email"
                           type="email"
+                          name="email_address"
                           placeholder="Enter your email address"
                           value={email}
                           onChange={(e) => {
@@ -201,12 +194,13 @@ export function NewsletterSignup({
           <p className="text-sm text-muted-foreground leading-relaxed">{description}</p>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-3" aria-label="Newsletter signup">
+        <form action={`https://app.kit.com/forms/${KIT_FORM_UID}/subscriptions`} method="post" data-sv-form={KIT_FORM_ID} data-uid={KIT_FORM_UID} onSubmit={handleSubmit} className="space-y-3" aria-label="Newsletter signup" target="_blank">
           <div>
             <label htmlFor={`newsletter-${variant}`} className="sr-only">Email address</label>
             <input
               id={`newsletter-${variant}`}
               type="email"
+              name="email_address"
               value={email}
               onChange={(e) => {
                 setEmail(e.target.value);
