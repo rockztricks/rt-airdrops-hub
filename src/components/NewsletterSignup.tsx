@@ -30,17 +30,6 @@ export function NewsletterSignup({
   const [message, setMessage] = useState("");
   const [privacyConsent, setPrivacyConsent] = useState(false);
 
-  useEffect(() => {
-    const script = document.createElement("script");
-    script.src = `https://rtairdrops.kit.com/${KIT_FORM_UID}/index.js`;
-    script.async = true;
-    script.setAttribute("data-uid", KIT_FORM_UID);
-    document.body.appendChild(script);
-    return () => {
-      try { document.body.removeChild(script); } catch {}
-    };
-  }, []);
-
   const handleSubmit = (e: React.FormEvent) => {
     const result = emailSchema.safeParse(email);
     if (!result.success) {
@@ -53,11 +42,17 @@ export function NewsletterSignup({
     if (showPrivacyCheckbox && !privacyConsent) {
       e.preventDefault();
       setStatus("error");
-      setMessage("Please accept the privacy policy to subscribe.");
+      setMessage("Please accept the privacy policy.");
       return;
     }
 
-    // Validation passed — let the form submit naturally to Kit
+    // Form will submit naturally to Kit via target="_blank"
+    setTimeout(() => {
+      setStatus("success");
+      setMessage("Opening subscription page...");
+      setEmail("");
+      setPrivacyConsent(false);
+    }, 100);
   };
 
   if (variant === "footer") {
