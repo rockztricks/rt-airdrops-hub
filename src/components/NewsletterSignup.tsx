@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Mail, CheckCircle2, AlertCircle, Loader2, Shield, Zap, Gift } from "lucide-react";
 import { Link } from "react-router-dom";
 import { z } from "zod";
