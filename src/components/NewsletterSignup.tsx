@@ -32,7 +32,7 @@ export function NewsletterSignup({
 
   useEffect(() => {
     const script = document.createElement("script");
-    script.src = `https://f.kit.com/${KIT_FORM_UID}.js`;
+    script.src = `https://rtairdrops.kit.com/${KIT_FORM_UID}.js`;
     script.async = true;
     script.setAttribute("data-uid", KIT_FORM_UID);
     document.body.appendChild(script);
