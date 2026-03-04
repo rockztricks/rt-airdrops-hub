@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Mail, CheckCircle2, AlertCircle, Loader2, Shield, Zap, Gift } from "lucide-react";
 import { Link } from "react-router-dom";
 import { z } from "zod";
@@ -30,17 +30,6 @@ export function NewsletterSignup({
   const [message, setMessage] = useState("");
   const [privacyConsent, setPrivacyConsent] = useState(false);
 
-  useEffect(() => {
-    const script = document.createElement("script");
-    script.src = `https://rtairdrops.kit.com/${KIT_FORM_UID}/index.js`;
-    script.async = true;
-    script.setAttribute("data-uid", KIT_FORM_UID);
-    document.body.appendChild(script);
-    return () => {
-      try { document.body.removeChild(script); } catch {}
-    };
-  }, []);
-
   const handleSubmit = (e: React.FormEvent) => {
     const result = emailSchema.safeParse(email);
     if (!result.success) {
@@ -53,11 +42,17 @@ export function NewsletterSignup({
     if (showPrivacyCheckbox && !privacyConsent) {
       e.preventDefault();
       setStatus("error");
-      setMessage("Please accept the privacy policy to subscribe.");
+      setMessage("Please accept the privacy policy.");
       return;
     }
 
-    // Validation passed — let the form submit naturally to Kit
+    // Form will submit naturally to Kit via target="_blank"
+    setTimeout(() => {
+      setStatus("success");
+      setMessage("Opening subscription page...");
+      setEmail("");
+      setPrivacyConsent(false);
+    }, 100);
   };
 
   if (variant === "footer") {
@@ -83,7 +78,7 @@ export function NewsletterSignup({
                     <p className="text-muted-foreground">Check your inbox for a confirmation email.</p>
                   </div>
                 ) : (
-                  <form action={`https://rtairdrops.kit.com/${KIT_FORM_UID}`} method="post" data-sv-form={KIT_FORM_ID} data-uid={KIT_FORM_UID} onSubmit={handleSubmit} className="max-w-lg mx-auto mb-8" aria-label="Newsletter signup">
+                  <form action={`https://rtairdrops.kit.com/${KIT_FORM_UID}`} method="post" data-sv-form={KIT_FORM_ID} data-uid={KIT_FORM_UID} onSubmit={handleSubmit} target="_blank" className="max-w-lg mx-auto mb-8" aria-label="Newsletter signup">
                     <div className="flex flex-col sm:flex-row gap-3 mb-4">
                       <div className="flex-1">
                         <label htmlFor="newsletter-footer-email" className="sr-only">Email address</label>
@@ -186,7 +181,7 @@ export function NewsletterSignup({
           <p className="text-sm text-muted-foreground leading-relaxed">{description}</p>
         </div>
 
-        <form action={`https://rtairdrops.kit.com/${KIT_FORM_UID}`} method="post" data-sv-form={KIT_FORM_ID} data-uid={KIT_FORM_UID} onSubmit={handleSubmit} className="space-y-3" aria-label="Newsletter signup">
+        <form action={`https://rtairdrops.kit.com/${KIT_FORM_UID}`} method="post" data-sv-form={KIT_FORM_ID} data-uid={KIT_FORM_UID} onSubmit={handleSubmit} target="_blank" className="space-y-3" aria-label="Newsletter signup">
           <div>
             <label htmlFor={`newsletter-${variant}`} className="sr-only">Email address</label>
             <input
