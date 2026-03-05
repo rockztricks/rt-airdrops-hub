@@ -1,7 +1,8 @@
 import { useState, useEffect, useCallback } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, Zap, Volume2, VolumeX, Bookmark, RefreshCw, Bell, Share2 } from "lucide-react";
+import { Menu, X, Zap, Volume2, VolumeX, Bookmark, RefreshCw, Share2 } from "lucide-react";
 import NotificationDropdown from "./NotificationDropdown";
+import GlobalSearch from "./GlobalSearch";
 import { useBookmarks } from "@/hooks/useBookmarks";
 import { useAirdrops } from "@/hooks/useAirdrops";
 import { toast } from "@/hooks/use-toast";
@@ -138,6 +139,8 @@ const Header = () => {
 
           {/* Action Buttons */}
           <div className="flex items-center gap-3">
+            {/* Global Search */}
+            <GlobalSearch />
 
             {/* Sound Toggle */}
             <button
