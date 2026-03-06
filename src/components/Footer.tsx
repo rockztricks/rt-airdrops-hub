@@ -19,10 +19,10 @@ const Footer = React.forwardRef<HTMLElement>((_, ref) => {
       { name: "FAQ", href: "/#faq" },
     ],
     company: [
-      { name: "About Us", href: "/#about" },
-      { name: "Contact", href: "/#contact" },
+      { name: "About Us", href: "/about" },
+      { name: "Contact", href: "/contact" },
+      { name: "Disclaimer", href: "/disclaimer" },
       { name: "Privacy Policy", href: "/privacy" },
-      { name: "Terms of Service", href: "/terms" },
     ],
   };
 
