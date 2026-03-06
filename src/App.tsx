@@ -12,6 +12,10 @@ import Bookmarks from "./pages/Bookmarks";
 import AllAirdrops from "./pages/AllAirdrops";
 import AirdropDetail from "./pages/AirdropDetail";
 import NotFound from "./pages/NotFound";
+import About from "./pages/About";
+import Contact from "./pages/Contact";
+import Disclaimer from "./pages/Disclaimer";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
 
 const queryClient = new QueryClient();
 
@@ -28,6 +32,10 @@ const App = () => (
           <Route path="/bookmarks" element={<Bookmarks />} />
           <Route path="/airdrops" element={<AllAirdrops />} />
           <Route path="/airdrop/:id" element={<AirdropDetail />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/disclaimer" element={<Disclaimer />} />
+          <Route path="/privacy" element={<PrivacyPolicy />} />
           <Route path="/404" element={<NotFound />} />
           <Route path="/:slug" element={<ArticleDetail />} />
           <Route path="*" element={<NotFound />} />
