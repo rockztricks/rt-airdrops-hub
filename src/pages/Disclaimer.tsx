@@ -11,7 +11,7 @@ export default function Disclaimer() {
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-12">
             <h1 className="text-4xl md:text-5xl font-bold mb-4 gradient-text">Disclaimer</h1>
-            <p className="text-muted-foreground">Last updated: March 2026</p>
+            <p className="text-muted-foreground">Last updated: March 7, 2026</p>
           </div>
 
           <div className="glass-card rounded-2xl p-8 md:p-12 border border-white/10 space-y-8">
