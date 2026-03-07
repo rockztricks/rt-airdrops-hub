@@ -10,7 +10,7 @@ export default function Contact() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const mailtoLink = `mailto:contact@rtairdrops.com?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`)}`;
+    const mailtoLink = `mailto:rtad@rockztricks.com?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`)}`;
     window.location.href = mailtoLink;
     setStatus("success");
     setFormData({ name: "", email: "", subject: "", message: "" });
@@ -36,7 +36,7 @@ export default function Contact() {
                 <Mail className="w-8 h-8 text-primary mb-3" />
                 <h3 className="text-lg font-semibold text-foreground mb-2">Email Us</h3>
                 <p className="text-muted-foreground text-sm mb-3">Send us an email and we'll respond within 24-48 hours</p>
-                <a href="mailto:contact@rtairdrops.com" className="text-primary hover:underline text-sm">contact@rtairdrops.com</a>
+                <a href="mailto:rtad@rockztricks.com" className="text-primary hover:underline text-sm">rtad@rockztricks.com</a>
               </div>
               <div className="glass-card rounded-2xl p-6 border border-white/10">
                 <MessageSquare className="w-8 h-8 text-primary mb-3" />

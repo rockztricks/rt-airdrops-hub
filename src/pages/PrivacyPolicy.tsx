@@ -11,7 +11,7 @@ export default function PrivacyPolicy() {
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-12">
             <h1 className="text-4xl md:text-5xl font-bold mb-4 gradient-text">Privacy Policy</h1>
-            <p className="text-muted-foreground">Last updated: March 2026</p>
+            <p className="text-muted-foreground">Last updated: March 7, 2026</p>
           </div>
 
           <div className="glass-card rounded-2xl p-8 md:p-12 border border-white/10 space-y-8">
@@ -109,7 +109,7 @@ export default function PrivacyPolicy() {
               <h2 className="text-2xl font-bold text-foreground mb-4">Contact Us</h2>
               <p className="text-muted-foreground leading-relaxed">
                 If you have any questions about this Privacy Policy, please contact us at:{" "}
-                <a href="mailto:privacy@rtairdrops.com" className="text-primary hover:underline">privacy@rtairdrops.com</a>
+                <a href="mailto:rtad@rockztricks.com" className="text-primary hover:underline">rtad@rockztricks.com</a>
               </p>
             </section>
           </div>
