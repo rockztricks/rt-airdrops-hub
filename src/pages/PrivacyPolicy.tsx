@@ -18,99 +18,104 @@ export default function PrivacyPolicy() {
             <section>
               <h2 className="text-2xl font-bold text-foreground mb-4">Introduction</h2>
               <p className="text-muted-foreground leading-relaxed">
-                RT Airdrops ("we", "us", or "our") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website.
+                RT Airdrops ("we", "us", or "our") takes your privacy seriously. This policy explains what information we collect, why we collect it, and how we use it when you visit our website.
               </p>
             </section>
 
             <section>
               <h2 className="text-2xl font-bold text-foreground mb-4">Information We Collect</h2>
-              <h3 className="text-xl font-semibold text-foreground mb-3 mt-6">Information You Provide</h3>
-              <p className="text-muted-foreground leading-relaxed mb-4">We may collect information that you voluntarily provide to us, including:</p>
+              <h3 className="text-xl font-semibold text-foreground mb-3 mt-6">You give us directly:</h3>
               <ul className="list-disc list-inside text-muted-foreground space-y-2 ml-4">
-                <li>Email address (when subscribing to our newsletter)</li>
-                <li>Name and contact information (when contacting us)</li>
-                <li>Feedback and correspondence</li>
+                <li>Your email address when subscribing to our newsletter</li>
+                <li>Your name and contact details when reaching out to us</li>
+                <li>Any feedback or messages you send</li>
               </ul>
-              <h3 className="text-xl font-semibold text-foreground mb-3 mt-6">Automatically Collected Information</h3>
-              <p className="text-muted-foreground leading-relaxed mb-4">We may automatically collect certain information when you visit our site:</p>
+              <h3 className="text-xl font-semibold text-foreground mb-3 mt-6">We collect automatically when you visit:</h3>
               <ul className="list-disc list-inside text-muted-foreground space-y-2 ml-4">
-                <li>IP address and location data</li>
+                <li>IP address and general location</li>
                 <li>Browser type and version</li>
-                <li>Pages visited and time spent on pages</li>
-                <li>Referring website addresses</li>
+                <li>Pages you visit and time spent on them</li>
+                <li>The site that referred you to us</li>
                 <li>Device information</li>
               </ul>
             </section>
 
             <section>
               <h2 className="text-2xl font-bold text-foreground mb-4">How We Use Your Information</h2>
+              <p className="text-muted-foreground leading-relaxed mb-4">We use your information to:</p>
               <ul className="list-disc list-inside text-muted-foreground space-y-2 ml-4">
-                <li>Provide, maintain, and improve our services</li>
-                <li>Send you newsletters and airdrop alerts (with your consent)</li>
-                <li>Respond to your inquiries and support requests</li>
-                <li>Analyze usage patterns and optimize user experience</li>
-                <li>Prevent fraud and enhance security</li>
-                <li>Comply with legal obligations</li>
+                <li>Run and improve our services</li>
+                <li>Send newsletters and airdrop alerts (only with your consent)</li>
+                <li>Respond to your questions and support requests</li>
+                <li>Understand how people use our site so we can make it better</li>
+                <li>Detect and prevent fraud</li>
+                <li>Meet our legal obligations</li>
               </ul>
             </section>
 
             <section>
-              <h2 className="text-2xl font-bold text-foreground mb-4">Cookies and Tracking</h2>
-              <p className="text-muted-foreground leading-relaxed">
-                We use cookies and similar tracking technologies to track activity on our site and store certain information. You can instruct your browser to refuse all cookies or to indicate when a cookie is being sent.
+              <h2 className="text-2xl font-bold text-foreground mb-4">Third-Party Services and Tracking</h2>
+              <p className="text-muted-foreground leading-relaxed mb-4">
+                We use cookies and similar tracking tools to understand how visitors use our site. You can set your browser to block cookies or alert you when they're being used — though some parts of the site may not work properly if you do.
               </p>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-bold text-foreground mb-4">Third-Party Services</h2>
-              <p className="text-muted-foreground leading-relaxed mb-4">We may use third-party services that collect, monitor, and analyze data:</p>
+              <p className="text-muted-foreground leading-relaxed mb-4">
+                We also work with third-party services that process data on our behalf:
+              </p>
               <ul className="list-disc list-inside text-muted-foreground space-y-2 ml-4">
-                <li>Analytics services (e.g., Google Analytics)</li>
-                <li>Email service providers (e.g., ConvertKit)</li>
-                <li>Content delivery networks</li>
-                <li>Hosting services (Vercel)</li>
+                <li>Analytics — Google Analytics</li>
+                <li>Email — ConvertKit</li>
+                <li>Hosting and delivery — Vercel and content delivery networks</li>
               </ul>
+              <p className="text-muted-foreground leading-relaxed mt-4">
+                Each of these services has its own privacy policy governing how they handle data.
+              </p>
             </section>
 
             <section>
               <h2 className="text-2xl font-bold text-foreground mb-4">Data Security</h2>
               <p className="text-muted-foreground leading-relaxed">
-                We use administrative, technical, and physical security measures to protect your personal information. However, no method of transmission over the Internet is 100% secure.
+                We take reasonable steps to protect your information through technical and administrative safeguards. That said, no data transmission over the internet is completely secure, and we cannot guarantee absolute security.
               </p>
             </section>
 
             <section>
               <h2 className="text-2xl font-bold text-foreground mb-4">Your Privacy Rights</h2>
+              <p className="text-muted-foreground leading-relaxed mb-4">You have the right to:</p>
               <ul className="list-disc list-inside text-muted-foreground space-y-2 ml-4">
-                <li>Access the personal information we hold about you</li>
-                <li>Request correction of inaccurate information</li>
-                <li>Request deletion of your information</li>
-                <li>Object to or restrict processing of your information</li>
+                <li>See what personal information we hold about you</li>
+                <li>Correct any inaccurate information</li>
+                <li>Request that we delete your information</li>
+                <li>Object to or limit how we process your data</li>
                 <li>Withdraw consent at any time</li>
-                <li>Unsubscribe from marketing communications</li>
+                <li>Unsubscribe from marketing emails</li>
               </ul>
+              <p className="text-muted-foreground leading-relaxed mt-4">
+                To exercise any of these rights, contact us at the address below.
+              </p>
             </section>
 
             <section>
               <h2 className="text-2xl font-bold text-foreground mb-4">Children's Privacy</h2>
               <p className="text-muted-foreground leading-relaxed">
-                Our service is not directed to children under 18. We do not knowingly collect personally identifiable information from children under 18.
+                Our site is not intended for anyone under 18. We do not knowingly collect personal information from children.
               </p>
             </section>
 
             <section>
-              <h2 className="text-2xl font-bold text-foreground mb-4">Changes to This Privacy Policy</h2>
+              <h2 className="text-2xl font-bold text-foreground mb-4">Changes to This Policy</h2>
               <p className="text-muted-foreground leading-relaxed">
-                We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the "Last updated" date.
+                We may update this policy occasionally. When we do, we'll post the revised version here and update the date at the top.
               </p>
             </section>
 
             <section>
-              <h2 className="text-2xl font-bold text-foreground mb-4">Contact Us</h2>
-              <p className="text-muted-foreground leading-relaxed">
-                If you have any questions about this Privacy Policy, please contact us at:{" "}
-                <a href="mailto:rtad@rockztricks.com" className="text-primary hover:underline">rtad@rockztricks.com</a>
+              <h2 className="text-2xl font-bold text-foreground mb-4">Contact</h2>
+              <p className="text-muted-foreground leading-relaxed mb-2">
+                Questions about this policy? Reach us at:
               </p>
+              <a href="mailto:rtad@rockztricks.com" className="text-primary hover:underline">
+                rtad@rockztricks.com
+              </a>
             </section>
           </div>
         </div>
