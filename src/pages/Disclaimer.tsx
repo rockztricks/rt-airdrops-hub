@@ -14,41 +14,62 @@ export default function Disclaimer() {
             <p className="text-muted-foreground">Last updated: March 7, 2026</p>
           </div>
 
-          <div className="glass-card rounded-2xl p-8 md:p-12 border border-white/10 space-y-8">
-            {[
-              { title: "General Information", content: "The information provided on RT Airdrops is for general informational purposes only. All information on the site is provided in good faith, however we make no representation or warranty of any kind, express or implied, regarding the accuracy, adequacy, validity, reliability, availability or completeness of any information on the site." },
-              { title: "Not Financial Advice", content: "RT Airdrops does NOT provide financial advice. The content on this website is for informational and educational purposes only. You should conduct your own research and consult with a qualified financial advisor before making any investment decisions." },
-            ].map((s, i) => (
-              <section key={i}>
-                <h2 className="text-2xl font-bold text-foreground mb-4">{s.title}</h2>
-                <p className="text-muted-foreground leading-relaxed">{s.content}</p>
-              </section>
-            ))}
-
-            <section>
-              <h2 className="text-2xl font-bold text-foreground mb-4">Cryptocurrency Risks</h2>
-              <p className="text-muted-foreground leading-relaxed mb-4">Participating in cryptocurrency airdrops involves risk. You may:</p>
-              <ul className="list-disc list-inside text-muted-foreground space-y-2 ml-4">
-                <li>Lose access to your funds</li>
-                <li>Encounter scams or fraudulent projects</li>
-                <li>Experience technical difficulties</li>
-                <li>Face regulatory issues in your jurisdiction</li>
-                <li>Receive tokens with little to no value</li>
-              </ul>
+          <div className="glass-card rounded-2xl p-8 md:p-12 border border-white/10">
+            <section className="mb-8">
+              <h2 className="text-2xl font-bold text-white mb-4">General Information</h2>
+              <p className="text-gray-300 leading-relaxed">
+                The content on RT Airdrops is for general informational purposes only. We do our best to keep it accurate, but we can't guarantee it's complete or error-free.
+              </p>
             </section>
 
-            {[
-              { title: "Third-Party Links", content: "RT Airdrops contains links to third-party websites and projects. We have no control over, and assume no responsibility for, the content, privacy policies, or practices of any third-party sites or services." },
-              { title: "No Guarantees", content: "We do not guarantee that airdrops featured on our site will distribute tokens, that projects will be successful, or that tokens will have any monetary value. Past performance does not guarantee future results." },
-              { title: "Do Your Own Research (DYOR)", content: "Always conduct your own research before participating in any airdrop or cryptocurrency project. Verify the legitimacy of projects, read their whitepapers, check team credentials, and understand the risks involved. Never invest more than you can afford to lose." },
-              { title: "Limitation of Liability", content: "RT Airdrops and its operators will not be liable for any losses, damages, or claims arising from your use of the site or participation in airdrops featured on the site. This includes, but is not limited to, direct, indirect, incidental, punitive, and consequential damages." },
-              { title: "Changes to This Disclaimer", content: "We reserve the right to update or change this disclaimer at any time. Continued use of the site after any modifications constitutes acceptance of those changes." },
-            ].map((s, i) => (
-              <section key={i}>
-                <h2 className="text-2xl font-bold text-foreground mb-4">{s.title}</h2>
-                <p className="text-muted-foreground leading-relaxed">{s.content}</p>
-              </section>
-            ))}
+            <section className="mb-8">
+              <h2 className="text-2xl font-bold text-white mb-4">Not Financial Advice</h2>
+              <p className="text-gray-300 leading-relaxed">
+                Nothing here is financial advice. If you're thinking about investing in cryptocurrency, talk to a qualified financial advisor first. Do your own research before putting any money in.
+              </p>
+            </section>
+
+            <section className="mb-8">
+              <h2 className="text-2xl font-bold text-white mb-4">Cryptocurrency Risks</h2>
+              <p className="text-gray-300 leading-relaxed">
+                Airdrops and crypto projects carry real risk. You could lose access to your funds, fall victim to a scam, run into technical failures, or end up with tokens that are worth nothing. Some projects may also be illegal in your country. Go in knowing that.
+              </p>
+            </section>
+
+            <section className="mb-8">
+              <h2 className="text-2xl font-bold text-white mb-4">Third-Party Links</h2>
+              <p className="text-gray-300 leading-relaxed">
+                We link to outside websites and projects we don't control. We're not responsible for what's on those sites, how they handle your data, or what happens if you use them.
+              </p>
+            </section>
+
+            <section className="mb-8">
+              <h2 className="text-2xl font-bold text-white mb-4">No Guarantees</h2>
+              <p className="text-gray-300 leading-relaxed">
+                We don't guarantee that any airdrop listed here will actually distribute tokens, that any project will succeed, or that any token will hold value. What happened before says nothing about what happens next.
+              </p>
+            </section>
+
+            <section className="mb-8">
+              <h2 className="text-2xl font-bold text-white mb-4">Do Your Own Research</h2>
+              <p className="text-gray-300 leading-relaxed">
+                Before joining any airdrop, check whether the project is legitimate. Read its whitepaper, look into the team behind it, and make sure you understand what you're signing up for. Only risk what you can afford to lose entirely.
+              </p>
+            </section>
+
+            <section className="mb-8">
+              <h2 className="text-2xl font-bold text-white mb-4">Limitation of Liability</h2>
+              <p className="text-gray-300 leading-relaxed">
+                RT Airdrops and its operators are not liable for any losses, damages, or claims that result from your use of this site or your participation in any listed airdrop. This applies to all types of damages, direct or indirect.
+              </p>
+            </section>
+
+            <section>
+              <h2 className="text-2xl font-bold text-white mb-4">Changes</h2>
+              <p className="text-gray-300 leading-relaxed">
+                This disclaimer can be updated at any time. Using the site after an update means you accept the new terms.
+              </p>
+            </section>
           </div>
         </div>
       </main>
