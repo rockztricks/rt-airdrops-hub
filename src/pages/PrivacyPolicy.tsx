@@ -14,24 +14,24 @@ export default function PrivacyPolicy() {
             <p className="text-muted-foreground">Last updated: March 7, 2026</p>
           </div>
 
-          <div className="glass-card rounded-2xl p-8 md:p-12 border border-white/10 space-y-8">
-            <section>
-              <h2 className="text-2xl font-bold text-foreground mb-4">Introduction</h2>
-              <p className="text-muted-foreground leading-relaxed">
+          <div className="glass-card rounded-2xl p-8 md:p-12 border border-white/10">
+            <section className="mb-8">
+              <h2 className="text-2xl font-bold text-white mb-4">Introduction</h2>
+              <p className="text-gray-300 leading-relaxed">
                 RT Airdrops ("we", "us", or "our") takes your privacy seriously. This policy explains what information we collect, why we collect it, and how we use it when you visit our website.
               </p>
             </section>
 
-            <section>
-              <h2 className="text-2xl font-bold text-foreground mb-4">Information We Collect</h2>
-              <h3 className="text-xl font-semibold text-foreground mb-3 mt-6">You give us directly:</h3>
-              <ul className="list-disc list-inside text-muted-foreground space-y-2 ml-4">
+            <section className="mb-8">
+              <h2 className="text-2xl font-bold text-white mb-4">Information We Collect</h2>
+              <h3 className="text-xl font-semibold text-white mb-3 mt-6">You give us directly:</h3>
+              <ul className="list-disc list-inside text-gray-300 space-y-2 ml-4">
                 <li>Your email address when subscribing to our newsletter</li>
                 <li>Your name and contact details when reaching out to us</li>
                 <li>Any feedback or messages you send</li>
               </ul>
-              <h3 className="text-xl font-semibold text-foreground mb-3 mt-6">We collect automatically when you visit:</h3>
-              <ul className="list-disc list-inside text-muted-foreground space-y-2 ml-4">
+              <h3 className="text-xl font-semibold text-white mb-3 mt-6">We collect automatically when you visit:</h3>
+              <ul className="list-disc list-inside text-gray-300 space-y-2 ml-4">
                 <li>IP address and general location</li>
                 <li>Browser type and version</li>
                 <li>Pages you visit and time spent on them</li>
@@ -40,10 +40,10 @@ export default function PrivacyPolicy() {
               </ul>
             </section>
 
-            <section>
-              <h2 className="text-2xl font-bold text-foreground mb-4">How We Use Your Information</h2>
-              <p className="text-muted-foreground leading-relaxed mb-4">We use your information to:</p>
-              <ul className="list-disc list-inside text-muted-foreground space-y-2 ml-4">
+            <section className="mb-8">
+              <h2 className="text-2xl font-bold text-white mb-4">How We Use Your Information</h2>
+              <p className="text-gray-300 leading-relaxed mb-4">We use your information to:</p>
+              <ul className="list-disc list-inside text-gray-300 space-y-2 ml-4">
                 <li>Run and improve our services</li>
                 <li>Send newsletters and airdrop alerts (only with your consent)</li>
                 <li>Respond to your questions and support requests</li>
@@ -53,35 +53,35 @@ export default function PrivacyPolicy() {
               </ul>
             </section>
 
-            <section>
-              <h2 className="text-2xl font-bold text-foreground mb-4">Third-Party Services and Tracking</h2>
-              <p className="text-muted-foreground leading-relaxed mb-4">
+            <section className="mb-8">
+              <h2 className="text-2xl font-bold text-white mb-4">Third-Party Services and Tracking</h2>
+              <p className="text-gray-300 leading-relaxed mb-4">
                 We use cookies and similar tracking tools to understand how visitors use our site. You can set your browser to block cookies or alert you when they're being used — though some parts of the site may not work properly if you do.
               </p>
-              <p className="text-muted-foreground leading-relaxed mb-4">
+              <p className="text-gray-300 leading-relaxed mb-4">
                 We also work with third-party services that process data on our behalf:
               </p>
-              <ul className="list-disc list-inside text-muted-foreground space-y-2 ml-4">
-                <li>Analytics — Google Analytics</li>
-                <li>Email — ConvertKit</li>
-                <li>Hosting and delivery — Vercel and content delivery networks</li>
+              <ul className="list-disc list-inside text-gray-300 space-y-2 ml-4">
+                <li><strong>Analytics:</strong> Google Analytics</li>
+                <li><strong>Email:</strong> ConvertKit</li>
+                <li><strong>Hosting and delivery:</strong> Vercel and content delivery networks</li>
               </ul>
-              <p className="text-muted-foreground leading-relaxed mt-4">
+              <p className="text-gray-300 leading-relaxed mt-4">
                 Each of these services has its own privacy policy governing how they handle data.
               </p>
             </section>
 
-            <section>
-              <h2 className="text-2xl font-bold text-foreground mb-4">Data Security</h2>
-              <p className="text-muted-foreground leading-relaxed">
+            <section className="mb-8">
+              <h2 className="text-2xl font-bold text-white mb-4">Data Security</h2>
+              <p className="text-gray-300 leading-relaxed">
                 We take reasonable steps to protect your information through technical and administrative safeguards. That said, no data transmission over the internet is completely secure, and we cannot guarantee absolute security.
               </p>
             </section>
 
-            <section>
-              <h2 className="text-2xl font-bold text-foreground mb-4">Your Privacy Rights</h2>
-              <p className="text-muted-foreground leading-relaxed mb-4">You have the right to:</p>
-              <ul className="list-disc list-inside text-muted-foreground space-y-2 ml-4">
+            <section className="mb-8">
+              <h2 className="text-2xl font-bold text-white mb-4">Your Privacy Rights</h2>
+              <p className="text-gray-300 leading-relaxed mb-4">You have the right to:</p>
+              <ul className="list-disc list-inside text-gray-300 space-y-2 ml-4">
                 <li>See what personal information we hold about you</li>
                 <li>Correct any inaccurate information</li>
                 <li>Request that we delete your information</li>
@@ -89,31 +89,31 @@ export default function PrivacyPolicy() {
                 <li>Withdraw consent at any time</li>
                 <li>Unsubscribe from marketing emails</li>
               </ul>
-              <p className="text-muted-foreground leading-relaxed mt-4">
+              <p className="text-gray-300 leading-relaxed mt-4">
                 To exercise any of these rights, contact us at the address below.
               </p>
             </section>
 
-            <section>
-              <h2 className="text-2xl font-bold text-foreground mb-4">Children's Privacy</h2>
-              <p className="text-muted-foreground leading-relaxed">
+            <section className="mb-8">
+              <h2 className="text-2xl font-bold text-white mb-4">Children's Privacy</h2>
+              <p className="text-gray-300 leading-relaxed">
                 Our site is not intended for anyone under 18. We do not knowingly collect personal information from children.
               </p>
             </section>
 
-            <section>
-              <h2 className="text-2xl font-bold text-foreground mb-4">Changes to This Policy</h2>
-              <p className="text-muted-foreground leading-relaxed">
+            <section className="mb-8">
+              <h2 className="text-2xl font-bold text-white mb-4">Changes to This Policy</h2>
+              <p className="text-gray-300 leading-relaxed">
                 We may update this policy occasionally. When we do, we'll post the revised version here and update the date at the top.
               </p>
             </section>
 
             <section>
-              <h2 className="text-2xl font-bold text-foreground mb-4">Contact</h2>
-              <p className="text-muted-foreground leading-relaxed mb-2">
+              <h2 className="text-2xl font-bold text-white mb-4">Contact</h2>
+              <p className="text-gray-300 leading-relaxed mb-2">
                 Questions about this policy? Reach us at:
               </p>
-              <a href="mailto:rtad@rockztricks.com" className="text-primary hover:underline">
+              <a href="mailto:rtad@rockztricks.com" className="text-blue-400 hover:text-blue-300">
                 rtad@rockztricks.com
               </a>
             </section>
