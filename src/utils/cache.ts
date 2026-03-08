@@ -40,11 +40,7 @@ export const getCachedData = <T>(
       isExpired,
     };
   } catch (error) {
-    (key);
-    } catch {
-      // Ignore removal errors
-    }
-    return null;
+    null;
   }
 };
 
@@ -66,10 +62,7 @@ export const setCachedData = <T>(
     return true;
   } catch (error) {
     console.warn(`[Cache] Error setting cache for key "${key}":`, error);    clearExpiredCaches();
-      localStorage.setItem(key, JSON.stringify({
-        data,
-        timestamp: Date.now(),
-        expiresAt: Date.now() + duration,
+      localStorage.setItem(key, JSON.string Date.now() + duration,
       }));
       return true;
     } catch {
@@ -92,9 +85,7 @@ export const clearCache = (key: string): boolean => {
 };
 
 /**
- * Clear all caches that match a prefix
- */
-export const clearCachesByPrefix = (prefix: string): number => {
+ * Clear all caches that match a pref{
   let cleared = 0;
   try {
     const keys = Object.keys(localStorage);
