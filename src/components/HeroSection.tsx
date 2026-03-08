@@ -37,37 +37,18 @@ const HeroSection = () => {
             {stats.map((stat, index) => (
               <div
                 key={index}
-                className="hero-stat-card group relative rounded-xl p-[1px] transition-all duration-300 hover:shadow-[0_0_24px_rgba(232,71,76,0.25),0_0_48px_rgba(155,39,175,0.15)]"
+                className="glass-card rounded-xl p-4 md:p-6 transition-all duration-300 hover:bg-card/80"
                 role="listitem"
               >
-                <div className="rounded-xl p-4 md:p-6 h-full" style={{ background: "#13162A" }}>
-                  <div className="w-10 h-10 md:w-12 md:h-12 rounded-xl flex items-center justify-center mb-3 md:mb-4 mx-auto bg-white/5" aria-hidden="true">
-                    <stat.icon className="w-5 h-5 md:w-6 md:h-6 text-white/70" />
-                  </div>
-                  <div className="text-xl md:text-3xl font-bold mb-1 hero-stat-value">
-                    {stat.value}
-                  </div>
-                  <div className="text-xs md:text-sm" style={{ color: "#94A3B8" }}>{stat.label}</div>
+                <div className={`w-10 h-10 md:w-12 md:h-12 rounded-xl flex items-center justify-center mb-3 md:mb-4 mx-auto ${stat.bg}`} aria-hidden="true">
+                  <stat.icon className={`w-5 h-5 md:w-6 md:h-6 ${stat.color}`} />
                 </div>
+                <div className="text-xl md:text-3xl font-bold mb-1 text-foreground">
+                  {stat.value}
+                </div>
+                <div className="text-xs md:text-sm text-muted-foreground">{stat.label}</div>
               </div>
             ))}
-          </div>
-
-          {/* CTA Buttons */}
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <Link
-              to="/airdrops"
-              className="inline-flex items-center justify-center px-7 py-3 rounded-full text-sm font-semibold text-white transition-all duration-300 hover:brightness-110 hover:scale-[1.03] active:scale-[0.97]"
-              style={{ background: "linear-gradient(90deg, #E8474C, #9B27AF)" }}
-            >
-              Explore Airdrops
-            </Link>
-            <Link
-              to="/blog"
-              className="hero-outline-btn inline-flex items-center justify-center px-7 py-3 rounded-full text-sm font-semibold text-white transition-all duration-300 hover:scale-[1.03] active:scale-[0.97]"
-            >
-              Read Our Blog
-            </Link>
           </div>
         </div>
       </div>
