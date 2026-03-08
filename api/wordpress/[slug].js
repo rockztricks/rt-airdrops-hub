@@ -12,10 +12,6 @@ export default async function handler(req, res) {
     }
 
     const posts = await response.json();
-    console.log('[WP Slug API] Posts returned:', posts.length);
-    if (posts[0]) {
-      console.log('[WP Slug API] First post title:', posts[0].title?.rendered);
-    }
 
     if (posts.length === 0) {
       return res.status(404).json({ error: 'Article not found', slug });
