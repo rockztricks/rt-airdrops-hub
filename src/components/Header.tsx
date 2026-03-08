@@ -101,7 +101,7 @@ const Header = () => {
 
   const isActive = (path: string) => {
     if (path.includes("#")) {
-      return location.pathname === "/";
+      return false;
     }
     return location.pathname === path;
   };
