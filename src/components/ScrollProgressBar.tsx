@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useLocation } from "react-router-dom";
 
 const ScrollProgressBar = () => {
   const [progress, setProgress] = useState(0);
