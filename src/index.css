@@ -111,7 +111,7 @@
   }
 
   .gradient-text {
-    background: linear-gradient(to right, hsl(var(--gradient-start)), hsl(var(--gradient-mid)), hsl(var(--gradient-end)));
+    background: linear-gradient(90deg, #E8474C, #9B27AF);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
