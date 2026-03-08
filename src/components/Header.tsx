@@ -118,12 +118,13 @@ const Header = () => {
 
   return (
     <header 
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 transition-all duration-300 ${
         scrolled
           ? "border-b border-transparent"
           : "border-b border-white/5"
       }`}
       style={{
+        zIndex: 9998,
         backgroundColor: scrolled ? "rgba(13, 15, 26, 0.85)" : "transparent",
         backdropFilter: scrolled ? "blur(12px)" : "none",
         WebkitBackdropFilter: scrolled ? "blur(12px)" : "none",
