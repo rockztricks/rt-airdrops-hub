@@ -90,7 +90,10 @@
   }
 
   .gradient-text {
-    color: hsl(var(--brand-coral));
+    background: linear-gradient(to right, hsl(var(--gradient-start)), hsl(var(--gradient-mid)), hsl(var(--gradient-end)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
 
   .gradient-border {

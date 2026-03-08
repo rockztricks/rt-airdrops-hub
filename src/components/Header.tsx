@@ -111,7 +111,7 @@ const Header = () => {
   return (
     <header 
       className="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl border-b border-white/5"
-      style={{ backgroundColor: 'hsl(0 79% 59% / 0.95)' }}
+      style={{ backgroundColor: 'hsl(230 25% 5% / 0.95)' }}
       role="banner"
     >
       <div className="container mx-auto px-4">

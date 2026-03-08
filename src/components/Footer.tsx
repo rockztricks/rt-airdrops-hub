@@ -35,7 +35,7 @@ const Footer = React.forwardRef<HTMLElement>((_, ref) => {
   ];
 
   return (
-    <footer ref={ref} className="border-t border-white/5" style={{ backgroundColor: 'hsl(0 79% 59%)' }} role="contentinfo">
+    <footer ref={ref} className="border-t border-white/5 bg-background" role="contentinfo">
       <div className="container mx-auto px-4 py-10 md:py-16">
         <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-5 gap-8 md:gap-10">
           {/* Brand */}
