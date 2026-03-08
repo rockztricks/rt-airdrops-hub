@@ -138,7 +138,7 @@ export const useAirdrops = (): UseAirdropsReturn => {
       setError(null);
       setCachedData(CACHE_KEYS.AIRDROPS, mapped, CACHE_DURATION);
     } catch (err) {
-      console.error('[Airtable] Fetch failed:', err);
+      
       const cached = getCachedData<AirtableAirdrop[]>(CACHE_KEYS.AIRDROPS, true);
       if (cached) {
         setAirdrops(cached.data);

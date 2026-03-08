@@ -19,11 +19,7 @@ try {
     bookmarks = JSON.parse(stored);
   }
 } catch (error) {
-  
-}
-
-const notifyListeners = () => {
-  listeners.forEach(listener => listener());
+  rEach(listener => listener());
 };
 
 const saveAndNotify = (newBookmarks: BookmarkItem[]) => {
@@ -31,12 +27,7 @@ const saveAndNotify = (newBookmarks: BookmarkItem[]) => {
   try {
     localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(bookmarks));
   } catch (error) {
-    console.error('Failed to save bookmarks:', error);
-  }
-  notifyListeners();
-};
-
-const subscribe = (listener: () => void) => {
+    console.error('Failed to save bookmarks:', error);istener: () => void) => {
   listeners.add(listener);
   return () => listeners.delete(listener);
 };

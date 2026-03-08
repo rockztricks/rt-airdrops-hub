@@ -74,7 +74,7 @@ const AirdropDetail = () => {
           setAirdrop(data);
         }
       } catch (err) {
-        console.error("Failed to fetch airdrop:", err);
+        // Error handled by setting error state
         if (!cancelled) setError(true);
       } finally {
         if (!cancelled) setLoading(false);

@@ -71,7 +71,7 @@ export function GlobalSearch() {
         const data = await response.json();
         setResults(data.results || []);
       } catch (error) {
-        console.error("Search error:", error);
+        
         setResults([]);
       } finally {
         setLoading(false);

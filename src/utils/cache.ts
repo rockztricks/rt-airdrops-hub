@@ -40,10 +40,7 @@ export const getCachedData = <T>(
       isExpired,
     };
   } catch (error) {
-    setCachedData = <T>(
-  key: string,
-  data: T,
-  duration: number = DEFAULT_CACHE_DURATION
+    EFAULT_CACHE_DURATION
 ): boolean => {
   try {
     const entry: CacheEntry<T> = {
@@ -62,10 +59,7 @@ export const getCachedData = <T>(
  */
 export const clearCache = (key: string): boolean => {
   try {
-    localStorage.removeItem(key);
-    return true;
-  } catch (error) {
-    console.warn(`[Cache] Error clearing cache for key "${key}":`, error);
+      console.warn(`[Cache] Error clearing cache for key "${key}":`, error);
     return false;
   }
 };
@@ -84,9 +78,7 @@ export const clearCache = (key: string): boolean => {
 };
 
 /**
- * Clear all expired caches (useful for storage management)
- */
-export const clearExpiredCaches = (orage);
+ * nst clearExpiredCaches = (orage);
     const now = Date.now();
     
     for (const key of keys) {
@@ -94,8 +86,7 @@ export const clearExpiredCaches = (orage);
         const cached = localStorage.getItem(key);
         if (cached) {
           const entry = JSON.parse(cached);
-          if (entry.expiresAt && now >= entry.expiresAt) {
-            localStorage.removeItem(key);
+         oveItem(key);
             cleared++;
           }
         }
@@ -115,8 +106,7 @@ export const clearExpiredCaches = (orage);
 export const getCacheAge = (timestamp: number): string => {
   const now = Date.now();
   const diffMs = now - timestamp;
-  const diffSeconds = Math.floor(diffMs / 1000);
-  const diffMinutes = Math.floor(diffSeconds / 60);
+  const diffSeconds = Mateconds / 60);
   const diffHours = Math.floor(diffMinutes / 60);
 
   if (diffSeconds < 10) {

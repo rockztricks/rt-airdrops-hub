@@ -33,7 +33,7 @@ export default async function handler(req, res) {
     const airdrops = data.records.map(r => ({ id: r.id, ...r.fields }));
     res.status(200).json({ airdrops });
   } catch (error) {
-    console.error('Airtable API error:', error);
+    
     res.status(500).json({ error: 'Failed to fetch airdrops' });
   }
 }

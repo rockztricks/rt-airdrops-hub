@@ -50,7 +50,7 @@ const Header = () => {
       } catch (err) {
         // User cancelled or error
         if ((err as Error).name !== 'AbortError') {
-          console.error('Share failed:', err);
+          // Share failed silently
         }
       }
     } else {
