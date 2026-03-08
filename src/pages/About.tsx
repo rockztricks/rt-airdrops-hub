@@ -19,63 +19,53 @@ export default function About() {
             </p>
           </div>
 
-          <div className="glass-card rounded-2xl p-8 md:p-12 border border-white/10 space-y-10">
-            <section>
-              <h2 className="text-2xl font-bold text-foreground mb-4">Who We Are</h2>
-              <p className="text-muted-foreground leading-relaxed">
-                RT Airdrops is a dedicated platform that helps crypto enthusiasts
-                discover and participate in legitimate cryptocurrency airdrops.
-                We curate high-quality opportunities from verified projects, saving
-                you time and helping you maximize your crypto earnings.
+          <div className="glass-card rounded-2xl p-8 md:p-12 border border-white/10">
+            <section className="mb-8">
+              <h2 className="text-2xl font-bold text-white mb-4">Who We Are</h2>
+              <p className="text-gray-300 leading-relaxed mb-4">
+                RT Airdrops is a crypto airdrop platform built for anyone who wants to
+                make the most of free token opportunities — whether you've been in crypto
+                for years or just getting started.
+              </p>
+              <p className="text-gray-300 leading-relaxed">
+                We do the legwork: researching projects, checking team credibility,
+                tracking funding, and cutting through the noise so you don't have to.
               </p>
             </section>
 
-            <section>
-              <h2 className="text-2xl font-bold text-foreground mb-4">Our Mission</h2>
-              <p className="text-muted-foreground leading-relaxed">
-                We believe everyone should have access to free cryptocurrency
-                opportunities. Our mission is to democratize access to airdrops
-                by providing clear, actionable information about the best
-                opportunities in the crypto space.
+            <section className="mb-8">
+              <h2 className="text-2xl font-bold text-white mb-4">What We Do</h2>
+              <p className="text-gray-300 leading-relaxed mb-4">
+                We research and verify airdrop opportunities before they ever appear on
+                the site. Each listing comes with step-by-step participation guides,
+                project background, and funding information so you can make an informed
+                decision fast.
+              </p>
+              <p className="text-gray-300 leading-relaxed">
+                We also keep an eye on upcoming rounds and alert our community when
+                something genuinely worth your time surfaces.
               </p>
             </section>
 
-            <section>
-              <h2 className="text-2xl font-bold text-foreground mb-4">What We Do</h2>
-              <ul className="space-y-3">
-                {[
-                  "Research and verify legitimate airdrop opportunities",
-                  "Provide step-by-step guides for participation",
-                  "Track funding rounds and project backers",
-                  "Alert our community about high-value opportunities",
-                  "Create educational content about crypto and airdrops",
-                ].map((item, i) => (
-                  <li key={i} className="flex items-start gap-3 text-muted-foreground">
-                    <span className="text-primary font-bold mt-0.5">✓</span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-bold text-foreground mb-4">Why Trust Us</h2>
-              <p className="text-muted-foreground leading-relaxed mb-4">
-                We've been covering crypto airdrops since 2021, helping thousands
-                of users earn free cryptocurrency. Our team carefully vets each
-                opportunity to ensure legitimacy and value.
+            <section className="mb-8">
+              <h2 className="text-2xl font-bold text-white mb-4">Why Take Our Word For It</h2>
+              <p className="text-gray-300 leading-relaxed mb-4">
+                We've been covering airdrops since 2021. In that time, we've turned down
+                far more projects than we've listed — low-quality teams, shaky tokenomics,
+                and outright scams don't make the cut here.
               </p>
-              <p className="text-muted-foreground leading-relaxed">
-                We never promote scams or low-quality projects. Every airdrop we
-                feature is researched for project viability, team credibility,
-                and funding backing.
+              <p className="text-gray-300 leading-relaxed">
+                Every project we feature gets checked for team credibility, funding backing,
+                and real utility. That's not a policy statement, it's just how we've
+                operated from day one.
               </p>
             </section>
 
-            <section>
-              <h2 className="text-2xl font-bold text-foreground mb-4">Get in Touch</h2>
-              <p className="text-muted-foreground leading-relaxed mb-4">
-                Have questions or want to suggest an airdrop? We'd love to hear from you.
+            <section className="pt-8 border-t border-white/10">
+              <h2 className="text-2xl font-bold text-white mb-4">Get in Touch</h2>
+              <p className="text-gray-300 mb-4">
+                Know of an airdrop we should look at, or have a question? Reach out —
+                we read everything.
               </p>
               <Link
                 to="/contact"
