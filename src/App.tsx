@@ -28,6 +28,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <ScrollProgressBar />
         <ScrollToTop />
         <Routes>
           <Route path="/" element={<Index />} />
