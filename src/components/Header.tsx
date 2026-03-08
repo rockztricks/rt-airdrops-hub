@@ -130,7 +130,7 @@ const Header = () => {
               <Link
                 key={link.name}
                 to={link.path}
-                className={`nav-link-underline font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded px-2 py-1 transition-colors duration-200 ${isActive(link.path) ? "text-purple-400 nav-link-active" : "text-white/80 hover:text-white"}`}
+                className={`nav-link-underline font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded px-2 py-1 transition-colors duration-200 ${isActive(link.path) ? "text-white nav-link-active" : "text-white/80 hover:text-white"}`}
                 aria-current={isActive(link.path) ? "page" : undefined}
               >
                 {link.name}
