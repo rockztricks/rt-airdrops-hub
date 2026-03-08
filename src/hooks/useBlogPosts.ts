@@ -113,9 +113,9 @@ export const useSinglePost = (slug: string): UseSinglePostResult => {
           .filter(p => p.categorySlug === transformed.categorySlug && p.id !== transformed.id)
           .slice(0, 4);
         setRelatedPosts(related);
-      } catch (err) {
-        console.error("WordPress fetch failed:", err);
-        // FallbPosts.find(p => p.slug === slug);
+      } catch {
+        // Fallback to mock data
+        const mockPost = mockPosts.find(p => p.slug === slug);
         if (mockPost) {
           setPost(mockPost);
           const related = mockPosts
