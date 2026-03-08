@@ -240,9 +240,15 @@ const Header = () => {
       {/* Mobile Menu - Slide-in Drawer */}
       <div 
         id="mobile-menu"
-        className={`fixed top-16 md:top-20 right-0 bottom-0 w-[85%] max-w-sm bg-background/98 backdrop-blur-xl border-l border-white/10 z-50 lg:hidden transform transition-transform duration-300 ease-out ${
+        className={`fixed top-16 md:top-20 right-0 bottom-0 w-[85%] max-w-sm border-l border-white/10 lg:hidden transform transition-transform duration-300 ease-out ${
           isMenuOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
+        style={{
+          zIndex: 9999,
+          backgroundColor: "rgba(13, 15, 26, 0.98)",
+          backdropFilter: "blur(12px)",
+          WebkitBackdropFilter: "blur(12px)",
+        }}
         role="dialog"
         aria-modal="true"
         aria-label="Mobile navigation menu"
