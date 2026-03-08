@@ -210,6 +210,31 @@ const Header = () => {
               <NotificationDropdown />
             </div>
 
+            {/* Telegram Button - Desktop */}
+            <a
+              href="https://t.me/rtairdrops"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden lg:flex items-center gap-1.5 h-8 px-3 rounded-full text-white text-[13px] font-medium transition-all duration-200 hover:brightness-110 hover:shadow-lg"
+              style={{ backgroundColor: '#229ED9' }}
+              aria-label="Join Telegram"
+            >
+              <Send className="w-3.5 h-3.5" />
+              Join Telegram
+            </a>
+
+            {/* Telegram Button - Mobile (icon only) */}
+            <a
+              href="https://t.me/rtairdrops"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="lg:hidden flex w-10 h-10 items-center justify-center rounded-full text-white"
+              style={{ backgroundColor: '#229ED9' }}
+              aria-label="Join Telegram"
+            >
+              <Send className="w-4 h-4" />
+            </a>
+
             {/* Mobile Menu Button */}
             <button
               className="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg"

@@ -59,7 +59,7 @@ const Footer = React.forwardRef<HTMLElement>((_, ref) => {
                   rel="noopener noreferrer"
                   target="_blank"
                 >
-                  <social.icon className="w-5 h-5 text-muted-foreground group-hover:text-foreground transition-colors" aria-hidden="true" />
+                  <social.icon className="w-5 h-5 transition-colors" style={social.color ? { color: social.color } : undefined} aria-hidden="true" />
                 </a>
               ))}
             </div>
