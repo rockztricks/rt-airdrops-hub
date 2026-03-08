@@ -27,11 +27,11 @@ const Footer = React.forwardRef<HTMLElement>((_, ref) => {
   };
 
   const socialLinks = [
-    { icon: Twitter, href: "#", label: "Twitter" },
-    { icon: Send, href: "#", label: "Telegram" },
-    { icon: MessageCircle, href: "#", label: "Discord" },
-    { icon: Youtube, href: "#", label: "YouTube" },
-    { icon: Github, href: "#", label: "GitHub" },
+    { icon: Twitter, href: "#", label: "Twitter", color: undefined },
+    { icon: Send, href: "https://t.me/rtairdrops", label: "Telegram", color: "#229ED9" },
+    { icon: MessageCircle, href: "#", label: "Discord", color: undefined },
+    { icon: Youtube, href: "#", label: "YouTube", color: undefined },
+    { icon: Github, href: "#", label: "GitHub", color: undefined },
   ];
 
   return (
