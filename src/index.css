@@ -98,12 +98,13 @@
   }
 
   .glow-button {
-    @apply relative overflow-hidden bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 text-white font-semibold rounded-lg px-6 py-3 transition-all duration-300;
-    box-shadow: 0 0 20px hsl(250 80% 60% / 0.3);
+    @apply relative overflow-hidden text-white font-semibold rounded-lg px-6 py-3 transition-all duration-300;
+    background: linear-gradient(to right, hsl(var(--brand-coral)), hsl(var(--brand-purple)));
+    box-shadow: 0 0 20px hsl(var(--brand-coral) / 0.3);
   }
 
   .glow-button:hover {
-    box-shadow: 0 0 40px hsl(250 80% 60% / 0.5), 0 0 60px hsl(280 80% 60% / 0.3);
+    box-shadow: 0 0 40px hsl(var(--brand-coral) / 0.5), 0 0 60px hsl(var(--brand-purple) / 0.3);
     transform: translateY(-2px) scale(1.02);
     filter: brightness(1.1);
   }

@@ -71,7 +71,7 @@ const ArticleCard = ({ post, onClick }: ArticleCardProps) => {
         </div>
 
         {/* Read More */}
-        <button className="w-full mt-1 py-2 rounded-lg text-sm font-medium bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 text-white opacity-90 transition-opacity duration-200 group-hover:opacity-100">
+        <button className="w-full mt-1 py-2 rounded-lg text-sm font-medium text-white opacity-90 transition-opacity duration-200 group-hover:opacity-100" style={{ background: 'linear-gradient(to right, hsl(0 79% 59%), hsl(291 63% 42%))' }}>
           Read More
         </button>
       </div>
