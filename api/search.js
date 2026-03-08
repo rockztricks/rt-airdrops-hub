@@ -75,7 +75,7 @@ export default async function handler(req, res) {
     res.status(200).json({ results, count: results.length });
 
   } catch (error) {
-    console.error('Search error:', error);
+    
     res.status(500).json({ error: 'Search failed' });
   }
 }

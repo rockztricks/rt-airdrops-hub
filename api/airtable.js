@@ -75,7 +75,7 @@ export default async function handler(req, res) {
 
     return res.status(200).json({ records });
   } catch (error) {
-    console.error('Airtable API error:', error);
+    
     return res.status(500).json({ error: 'Failed to fetch data from Airtable' });
   }
 }

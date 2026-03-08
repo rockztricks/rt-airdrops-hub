@@ -39,8 +39,7 @@ export const getCachedData = <T>(
       timestamp: entry.timestamp,
       isExpired,
     };
-  } catch (error) {
-    console.warn(`[Cache] Error reading cache for key "${key}":`, error);
+  } catch {
     // Clear corrupted cache
     try {
       localStorage.removeItem(key);
@@ -67,8 +66,7 @@ export const setCachedData = <T>(
     };
     localStorage.setItem(key, JSON.stringify(entry));
     return true;
-  } catch (error) {
-    console.warn(`[Cache] Error setting cache for key "${key}":`, error);
+  } catch {
     // Might be quota exceeded, try to clear old caches
     try {
       clearExpiredCaches();
@@ -91,8 +89,7 @@ export const clearCache = (key: string): boolean => {
   try {
     localStorage.removeItem(key);
     return true;
-  } catch (error) {
-    console.warn(`[Cache] Error clearing cache for key "${key}":`, error);
+  } catch {
     return false;
   }
 };
@@ -110,8 +107,8 @@ export const clearCachesByPrefix = (prefix: string): number => {
         cleared++;
       }
     }
-  } catch (error) {
-    console.warn(`[Cache] Error clearing caches with prefix "${prefix}":`, error);
+  } catch {
+    // Ignore errors
   }
   return cleared;
 };
@@ -139,8 +136,8 @@ export const clearExpiredCaches = (): number => {
         // Not a cache entry, skip
       }
     }
-  } catch (error) {
-    console.warn('[Cache] Error clearing expired caches:', error);
+  } catch {
+    // Ignore errors
   }
   return cleared;
 };

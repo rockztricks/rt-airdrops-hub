@@ -19,8 +19,8 @@ export const useRecentlyViewed = () => {
       if (stored) {
         setRecentItems(JSON.parse(stored));
       }
-    } catch (error) {
-      console.error('Failed to load recently viewed:', error);
+    } catch {
+      // Ignore load errors
     }
   }, []);
 
@@ -29,8 +29,8 @@ export const useRecentlyViewed = () => {
     try {
       localStorage.setItem(RECENT_KEY, JSON.stringify(items));
       setRecentItems(items);
-    } catch (error) {
-      console.error('Failed to save recently viewed:', error);
+    } catch {
+      // Ignore save errors
     }
   }, []);
 

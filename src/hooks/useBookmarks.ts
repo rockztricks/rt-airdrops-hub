@@ -18,8 +18,8 @@ try {
   if (stored) {
     bookmarks = JSON.parse(stored);
   }
-} catch (error) {
-  console.error('Failed to load bookmarks:', error);
+} catch {
+  // Ignore load errors
 }
 
 const notifyListeners = () => {
@@ -30,8 +30,8 @@ const saveAndNotify = (newBookmarks: BookmarkItem[]) => {
   bookmarks = newBookmarks;
   try {
     localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(bookmarks));
-  } catch (error) {
-    console.error('Failed to save bookmarks:', error);
+  } catch {
+    // Ignore save errors
   }
   notifyListeners();
 };

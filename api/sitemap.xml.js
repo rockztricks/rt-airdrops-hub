@@ -50,7 +50,7 @@ ${postUrls}
     res.setHeader('Cache-Control', 's-maxage=86400, stale-while-revalidate');
     res.status(200).send(sitemap);
   } catch (error) {
-    console.error('Sitemap generation error:', error);
+    
     res.status(500).send('Error generating sitemap');
   }
 }

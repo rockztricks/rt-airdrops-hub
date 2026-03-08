@@ -72,8 +72,7 @@ export const useBlogPosts = (): UseBlogPostsResult => {
           setPosts(mockPosts);
           setIsUsingWordPress(false);
         }
-      } catch (err) {
-        console.error("WordPress fetch failed, using mock data:", err);
+      } catch {
         setError("Failed to fetch from WordPress, showing cached content");
         setPosts(mockPosts);
         setIsUsingWordPress(false);
@@ -114,8 +113,7 @@ export const useSinglePost = (slug: string): UseSinglePostResult => {
           .filter(p => p.categorySlug === transformed.categorySlug && p.id !== transformed.id)
           .slice(0, 4);
         setRelatedPosts(related);
-      } catch (err) {
-        console.error("WordPress fetch failed:", err);
+      } catch {
         // Fallback to mock data
         const mockPost = mockPosts.find(p => p.slug === slug);
         if (mockPost) {

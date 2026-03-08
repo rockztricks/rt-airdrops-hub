@@ -24,7 +24,7 @@ export default async function handler(req, res) {
     const record = await response.json();
     res.status(200).json({ id: record.id, ...record.fields });
   } catch (error) {
-    console.error('Airtable API error:', error);
+    
     res.status(500).json({ error: 'Failed to fetch airdrop' });
   }
 }

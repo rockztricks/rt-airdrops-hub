@@ -55,8 +55,7 @@ export const useNotifications = () => {
         setNotifications(defaultNotifications);
         localStorage.setItem(NOTIFICATIONS_KEY, JSON.stringify(defaultNotifications));
       }
-    } catch (error) {
-      console.error('Failed to load notifications:', error);
+    } catch {
       setNotifications(defaultNotifications);
     }
   }, []);
@@ -65,8 +64,8 @@ export const useNotifications = () => {
     try {
       localStorage.setItem(NOTIFICATIONS_KEY, JSON.stringify(items));
       setNotifications(items);
-    } catch (error) {
-      console.error('Failed to save notifications:', error);
+    } catch {
+      // Ignore save errors
     }
   }, []);
 
