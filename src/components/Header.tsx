@@ -10,11 +10,18 @@ import { toast } from "@/hooks/use-toast";
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(true);
+  const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
   const { bookmarkCount } = useBookmarks();
   const { refetch, isBackgroundRefreshing, lastUpdatedText, isUsingCache } = useAirdrops();
   const [isManualRefreshing, setIsManualRefreshing] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 50);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   // Close mobile menu on route change
   useEffect(() => {
@@ -111,8 +118,17 @@ const Header = () => {
 
   return (
     <header 
-      className="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl border-b border-white/5"
-      style={{ backgroundColor: 'hsl(230 25% 5% / 0.95)' }}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? "border-b border-transparent"
+          : "border-b border-white/5"
+      }`}
+      style={{
+        backgroundColor: scrolled ? "rgba(13, 15, 26, 0.85)" : "transparent",
+        backdropFilter: scrolled ? "blur(12px)" : "none",
+        WebkitBackdropFilter: scrolled ? "blur(12px)" : "none",
+        borderImage: scrolled ? "linear-gradient(90deg, hsl(var(--brand-coral)), hsl(var(--brand-purple))) 1" : "none",
+      }}
       role="banner"
     >
       <div className="container mx-auto px-4">

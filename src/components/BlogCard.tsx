@@ -25,7 +25,7 @@ const BlogCard = ({ post, index = 0 }: BlogCardProps) => {
   return (
     <Link to={`/${post.slug}`} className="group block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg">
       <article 
-        className="glass-card-hover card-premium overflow-hidden h-full flex flex-col transition-all duration-500 hover:scale-[1.02] hover:border-purple-500/30 animate-fade-in-up opacity-0"
+        className="glass-card-hover card-premium overflow-hidden h-full flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_30px_-5px_rgba(232,71,76,0.15),0_8px_30px_-5px_rgba(155,39,175,0.15)] hover:border-white/20 animate-fade-in-up opacity-0"
         style={{ animationDelay: `${index * 100}ms`, animationFillMode: 'forwards' }}
         aria-label={`${post.title} - ${post.category}`}
       >

@@ -18,6 +18,7 @@ import Disclaimer from "./pages/Disclaimer";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import CalendarPage from "./pages/Calendar";
 import CookieConsent from "./components/CookieConsent";
+import ScrollProgressBar from "./components/ScrollProgressBar";
 
 const queryClient = new QueryClient();
 
@@ -27,6 +28,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <ScrollProgressBar />
         <ScrollToTop />
         <Routes>
           <Route path="/" element={<Index />} />
