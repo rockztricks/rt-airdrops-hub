@@ -55,6 +55,7 @@ export default async function handler(req, res) {
 
   try {
     const url = `https://api.kit.com/v4/forms/${formId}/subscribers`;
+    console.log('[newsletter] TEMP DEBUG - API key preview:', process.env.KIT_API_KEY?.substring(0, 6) ?? 'NOT FOUND');
     console.log("[newsletter] TEMP DEBUG - Calling Kit API:", { url, formId });
 
     const response = await fetch(url, {
