@@ -23,12 +23,6 @@ export default async function handler(req, res) {
     const totalPages = response.headers.get('X-WP-TotalPages');
     const total = response.headers.get('X-WP-Total');
 
-    console.log('[WP Debug] Posts count:', posts.length);
-    if (posts[0]) {
-      console.log('[WP Debug] First post title:', posts[0].title?.rendered);
-      console.log('[WP Debug] First post excerpt length:', posts[0].excerpt?.rendered?.length);
-      console.log('[WP Debug] First post content length:', posts[0].content?.rendered?.length);
-    }
 
     res.status(200).json({
       posts,
