@@ -40,10 +40,7 @@ export const getCachedData = <T>(
       isExpired,
     };
   } catch (error) {
-    
-    // Clear corrupted cache
-    try {
-      localStorage.removeItem(key);
+    (key);
     } catch {
       // Ignore removal errors
     }
@@ -68,10 +65,7 @@ export const setCachedData = <T>(
     localStorage.setItem(key, JSON.stringify(entry));
     return true;
   } catch (error) {
-    console.warn(`[Cache] Error setting cache for key "${key}":`, error);
-    // Might be quota exceeded, try to clear old caches
-    try {
-      clearExpiredCaches();
+    console.warn(`[Cache] Error setting cache for key "${key}":`, error);    clearExpiredCaches();
       localStorage.setItem(key, JSON.stringify({
         data,
         timestamp: Date.now(),
