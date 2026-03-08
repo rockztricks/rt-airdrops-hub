@@ -39,8 +39,24 @@ export const getCachedData = <T>(
       timestamp: entry.timestamp,
       isExpired,
     };
-  } catch (error) {
-    EFAULT_CACHE_DURATION
+  } catch {
+    // Clear corrupted cache
+    try {
+      localStorage.removeItem(key);
+    } catch {
+      // Ignore removal errors
+    }
+    return null;
+  }
+};
+
+/**
+ * Set data in localStorage cache
+ */
+export const setCachedData = <T>(
+  key: string,
+  data: T,
+  duration: number = DEFAULT_CACHE_DURATION
 ): boolean => {
   try {
     const entry: CacheEntry<T> = {
@@ -50,35 +66,60 @@ export const getCachedData = <T>(
     };
     localStorage.setItem(key, JSON.stringify(entry));
     return true;
-  } catch (error) {
-    console.warn(`[Cache] Error setting cache for key "${key}":`, error);    clearExpiredCaches();
-      localStorage.setItem(key, JSON.string Date.now() + duration,
+  } catch {
+    // Might be quota exceeded, try to clear old caches
+    try {
+      clearExpiredCaches();
+      localStorage.setItem(key, JSON.stringify({
+        data,
+        timestamp: Date.now(),
+        expiresAt: Date.now() + duration,
       }));
       return true;
     } catch {
+      return false;
+    }
+  }
+};
+
+/**
+ * Clear specific cache by key
  */
 export const clearCache = (key: string): boolean => {
   try {
-      console.warn(`[Cache] Error clearing cache for key "${key}":`, error);
+    localStorage.removeItem(key);
+    return true;
+  } catch {
     return false;
   }
 };
 
 /**
- * Clear all caches that match a pref{
+ * Clear all caches that match a prefix
+ */
+export const clearCachesByPrefix = (prefix: string): number => {
   let cleared = 0;
   try {
     const keys = Object.keys(localStorage);
     for (const key of keys) {
-      if (key.startsWith(prefix)) {}
-  } catch (error) {
-    console.warn(`[Cache] Error clearing caches with prefix "${prefix}":`, error);
+      if (key.startsWith(prefix)) {
+        localStorage.removeItem(key);
+        cleared++;
+      }
+    }
+  } catch {
+    // Ignore errors
   }
   return cleared;
 };
 
 /**
- * nst clearExpiredCaches = (orage);
+ * Clear all expired caches (useful for storage management)
+ */
+export const clearExpiredCaches = (): number => {
+  let cleared = 0;
+  try {
+    const keys = Object.keys(localStorage);
     const now = Date.now();
     
     for (const key of keys) {
@@ -86,7 +127,8 @@ export const clearCache = (key: string): boolean => {
         const cached = localStorage.getItem(key);
         if (cached) {
           const entry = JSON.parse(cached);
-         oveItem(key);
+          if (entry.expiresAt && now >= entry.expiresAt) {
+            localStorage.removeItem(key);
             cleared++;
           }
         }
@@ -94,8 +136,8 @@ export const clearCache = (key: string): boolean => {
         // Not a cache entry, skip
       }
     }
-  } catch (error) {
-    console.warn('[Cache] Error clearing expired caches:', error);
+  } catch {
+    // Ignore errors
   }
   return cleared;
 };
@@ -106,7 +148,8 @@ export const clearCache = (key: string): boolean => {
 export const getCacheAge = (timestamp: number): string => {
   const now = Date.now();
   const diffMs = now - timestamp;
-  const diffSeconds = Mateconds / 60);
+  const diffSeconds = Math.floor(diffMs / 1000);
+  const diffMinutes = Math.floor(diffSeconds / 60);
   const diffHours = Math.floor(diffMinutes / 60);
 
   if (diffSeconds < 10) {

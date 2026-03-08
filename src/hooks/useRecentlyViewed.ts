@@ -19,14 +19,22 @@ export const useRecentlyViewed = () => {
       if (stored) {
         setRecentItems(JSON.parse(stored));
       }
-    } catch (error) {
-      ms change
+    } catch {
+      // Ignore load errors
+    }
+  }, []);
+
+  // Save to localStorage whenever items change
   const saveItems = useCallback((items: RecentItem[]) => {
     try {
       localStorage.setItem(RECENT_KEY, JSON.stringify(items));
       setRecentItems(items);
-    } catch (error) {
-      console.error('Failed to save recently viewed:', error);d: string, type: 'airdrop' | 'post') => {
+    } catch {
+      // Ignore save errors
+    }
+  }, []);
+
+  const addRecentItem = useCallback((id: string, type: 'airdrop' | 'post') => {
     const newItem: RecentItem = { id, type, timestamp: Date.now() };
     // Remove existing entry for this item, add to front, limit to MAX_ITEMS
     const filtered = recentItems.filter(item => !(item.id === id && item.type === type));

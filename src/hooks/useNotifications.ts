@@ -55,15 +55,21 @@ export const useNotifications = () => {
         setNotifications(defaultNotifications);
         localStorage.setItem(NOTIFICATIONS_KEY, JSON.stringify(defaultNotifications));
       }
-    } catch (error) {
-       }, []);
+    } catch {
+      setNotifications(defaultNotifications);
+    }
+  }, []);
 
   const saveNotifications = useCallback((items: Notification[]) => {
     try {
       localStorage.setItem(NOTIFICATIONS_KEY, JSON.stringify(items));
       setNotifications(items);
-    } catch (error) {
-      console.error('Failed to save notifications:', error);: string) => {
+    } catch {
+      // Ignore save errors
+    }
+  }, []);
+
+  const markAsRead = useCallback((id: string) => {
     const updated = notifications.map(n => 
       n.id === id ? { ...n, read: true } : n
     );

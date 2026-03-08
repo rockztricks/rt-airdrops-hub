@@ -1,13 +1,9 @@
-import { useLocation, Link } from "react-router-dom";
-import { useEffect } from "react";
+import { Link } from "react-router-dom";
 import { Ghost, Home, Rocket } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SEO from "@/components/SEO";
 
 const NotFound = () => {
-  const location = useLocation();
-
-
   return (
     <div className="min-h-screen flex items-center justify-center px-4 py-20 relative overflow-hidden">
       <SEO title="Page Not Found" description="The page you're looking for doesn't exist or has been moved." />
