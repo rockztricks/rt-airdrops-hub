@@ -242,7 +242,20 @@ const Header = () => {
                     ? "text-white font-semibold" 
                     : "text-muted-foreground active:bg-white/10"
                 }`}
-                onClick={() => setIsMenuOpen(false)}
+                onClick={(e) => {
+                  setIsMenuOpen(false);
+                  if (link.path.includes("#")) {
+                    const hash = link.path.split("#")[1];
+                    if (location.pathname === "/") {
+                      e.preventDefault();
+                      setTimeout(() => document.getElementById(hash)?.scrollIntoView({ behavior: "smooth" }), 100);
+                    } else {
+                      e.preventDefault();
+                      navigate("/" + "#" + hash);
+                      setTimeout(() => document.getElementById(hash)?.scrollIntoView({ behavior: "smooth" }), 400);
+                    }
+                  }
+                }}
                 aria-current={isActive(link.path) ? "page" : undefined}
                 style={isActive(link.path) ? { backgroundColor: 'hsl(291 63% 42% / 0.3)', animationDelay: `${index * 50}ms` } : { animationDelay: `${index * 50}ms` }}
               >
