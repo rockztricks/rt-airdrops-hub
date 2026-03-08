@@ -56,7 +56,7 @@ export const useNotifications = () => {
         localStorage.setItem(NOTIFICATIONS_KEY, JSON.stringify(defaultNotifications));
       }
     } catch (error) {
-      console.error('Failed to load notifications:', error);
+      
       setNotifications(defaultNotifications);
     }
   }, []);
