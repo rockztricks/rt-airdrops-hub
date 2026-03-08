@@ -1,9 +1,7 @@
 export default async function handler(req, res) {
   const { slug } = req.query;
 
-  console.log('[WP Slug API] Received slug:', slug);
   const wpUrl = `https://airdrops.rockztricks.com/wp-json/wp/v2/posts?slug=${encodeURIComponent(slug)}&_embed=true`;
-  console.log('[WP Slug API] Fetching:', wpUrl);
 
   try {
     const response = await fetch(wpUrl);
