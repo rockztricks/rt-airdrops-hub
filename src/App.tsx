@@ -33,6 +33,7 @@ const App = () => (
           <Route path="/blog" element={<Blog />} />
           <Route path="/bookmarks" element={<Bookmarks />} />
           <Route path="/airdrops" element={<AllAirdrops />} />
+          <Route path="/calendar" element={<CalendarPage />} />
           <Route path="/airdrop/:id" element={<AirdropDetail />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
