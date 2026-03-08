@@ -118,12 +118,13 @@ const Header = () => {
 
   return (
     <header 
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 transition-all duration-300 ${
         scrolled
           ? "border-b border-transparent"
           : "border-b border-white/5"
       }`}
       style={{
+        zIndex: 9998,
         backgroundColor: scrolled ? "rgba(13, 15, 26, 0.85)" : "transparent",
         backdropFilter: scrolled ? "blur(12px)" : "none",
         WebkitBackdropFilter: scrolled ? "blur(12px)" : "none",
@@ -229,7 +230,8 @@ const Header = () => {
       {/* Mobile Menu Backdrop */}
       {isMenuOpen && (
         <div 
-          className="fixed inset-0 top-16 md:top-20 bg-black/60 backdrop-blur-sm z-40 lg:hidden animate-fade-in"
+          className="fixed inset-0 top-16 md:top-20 bg-black/60 backdrop-blur-sm lg:hidden animate-fade-in"
+          style={{ zIndex: 9999 }}
           onClick={() => setIsMenuOpen(false)}
           aria-hidden="true"
         />
@@ -238,9 +240,15 @@ const Header = () => {
       {/* Mobile Menu - Slide-in Drawer */}
       <div 
         id="mobile-menu"
-        className={`fixed top-16 md:top-20 right-0 bottom-0 w-[85%] max-w-sm bg-background/98 backdrop-blur-xl border-l border-white/10 z-50 lg:hidden transform transition-transform duration-300 ease-out ${
+        className={`fixed top-16 md:top-20 right-0 bottom-0 w-[85%] max-w-sm border-l border-white/10 lg:hidden transform transition-transform duration-300 ease-out ${
           isMenuOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
+        style={{
+          zIndex: 9999,
+          backgroundColor: "rgba(13, 15, 26, 0.98)",
+          backdropFilter: "blur(12px)",
+          WebkitBackdropFilter: "blur(12px)",
+        }}
         role="dialog"
         aria-modal="true"
         aria-label="Mobile navigation menu"
