@@ -1,5 +1,5 @@
 import { TrendingUp, Users, Gift, Target } from "lucide-react";
-import { Link } from "react-router-dom";
+
 
 const HeroSection = () => {
   const stats = [
