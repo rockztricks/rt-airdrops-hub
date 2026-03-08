@@ -2,7 +2,10 @@ import { useState, useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
 const ScrollProgressBar = () => {
+  const { pathname } = useLocation();
   const [progress, setProgress] = useState(0);
+
+  if (pathname === "/") return null;
 
   useEffect(() => {
     const update = () => {
