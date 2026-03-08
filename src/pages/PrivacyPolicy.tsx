@@ -72,6 +72,21 @@ export default function PrivacyPolicy() {
             </section>
 
             <section className="mb-8">
+              <h2 className="text-2xl font-bold text-white mb-4">Cookie Policy</h2>
+              <p className="text-gray-300 leading-relaxed mb-4">
+                We use cookies to improve your experience on our site. Here's what we use:
+              </p>
+              <ul className="list-disc list-inside text-gray-300 space-y-2 ml-4">
+                <li><strong>Essential cookies:</strong> Required for the site to function properly</li>
+                <li><strong>Analytics cookies:</strong> Help us understand how visitors use the site (Google Analytics)</li>
+                <li><strong>Preference cookies:</strong> Remember your settings and choices</li>
+              </ul>
+              <p className="text-gray-300 leading-relaxed mt-4">
+                You can control cookies through your browser settings. Blocking certain cookies may affect site functionality.
+              </p>
+            </section>
+
+            <section className="mb-8">
               <h2 className="text-2xl font-bold text-white mb-4">Data Security</h2>
               <p className="text-gray-300 leading-relaxed">
                 We take reasonable steps to protect your information through technical and administrative safeguards. That said, no data transmission over the internet is completely secure, and we cannot guarantee absolute security.
