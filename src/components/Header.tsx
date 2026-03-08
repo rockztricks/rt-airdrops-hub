@@ -230,7 +230,8 @@ const Header = () => {
       {/* Mobile Menu Backdrop */}
       {isMenuOpen && (
         <div 
-          className="fixed inset-0 top-16 md:top-20 bg-black/60 backdrop-blur-sm z-40 lg:hidden animate-fade-in"
+          className="fixed inset-0 top-16 md:top-20 bg-black/60 backdrop-blur-sm lg:hidden animate-fade-in"
+          style={{ zIndex: 9999 }}
           onClick={() => setIsMenuOpen(false)}
           aria-hidden="true"
         />
