@@ -73,7 +73,7 @@ export const useBlogPosts = (): UseBlogPostsResult => {
           setIsUsingWordPress(false);
         }
       } catch (err) {
-        console.error("WordPress fetch failed, using mock data:", err);
+        
         setError("Failed to fetch from WordPress, showing cached content");
         setPosts(mockPosts);
         setIsUsingWordPress(false);
