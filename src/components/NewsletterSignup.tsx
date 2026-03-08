@@ -5,8 +5,6 @@ import { z } from "zod";
 
 const emailSchema = z.string().trim().email({ message: "Please enter a valid email address" }).max(255);
 
-const KIT_FORM_ACTION = "https://rtairdrops.kit.com/19610bf769";
-
 interface NewsletterSignupProps {
   variant?: "inline" | "modal" | "footer";
   title?: string;
@@ -48,19 +46,23 @@ export function NewsletterSignup({
     setStatus("loading");
 
     try {
-      const formData = new FormData();
-      formData.append("email_address", email);
-
-      await fetch(KIT_FORM_ACTION, {
+      const res = await fetch("/api/newsletter", {
         method: "POST",
-        body: formData,
-        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email.trim() }),
       });
 
-      setStatus("success");
-      setMessage("Success! Check your email to confirm subscription.");
-      setEmail("");
-      setPrivacyConsent(false);
+      const data = await res.json();
+
+      if (res.ok) {
+        setStatus("success");
+        setMessage(data.message || "You're subscribed! Check your inbox to confirm.");
+        setEmail("");
+        setPrivacyConsent(false);
+      } else {
+        setStatus("error");
+        setMessage(data.message || "Something went wrong. Please try again.");
+      }
 
       setTimeout(() => {
         setStatus("idle");
@@ -97,7 +99,7 @@ export function NewsletterSignup({
                 {status === "success" ? (
                   <div className="bg-emerald-500/10 border border-emerald-500/20 backdrop-blur-sm rounded-xl p-6" role="alert">
                     <div className="text-foreground text-lg font-semibold mb-2">🎉 Welcome to the VIP list!</div>
-                    <p className="text-muted-foreground">Check your inbox for a confirmation email.</p>
+                    <p className="text-muted-foreground">{message}</p>
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="max-w-lg mx-auto mb-8" aria-label="Newsletter signup">
