@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
+import { createPortal } from "react-dom";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Menu, X, Zap, Volume2, VolumeX, Bookmark, RefreshCw, Share2 } from "lucide-react";
 import NotificationDropdown from "./NotificationDropdown";
