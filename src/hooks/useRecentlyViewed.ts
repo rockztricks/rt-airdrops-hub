@@ -20,7 +20,7 @@ export const useRecentlyViewed = () => {
         setRecentItems(JSON.parse(stored));
       }
     } catch (error) {
-      console.error('Failed to load recently viewed:', error);
+      
     }
   }, []);
 
