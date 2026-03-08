@@ -16,6 +16,7 @@ import About from "./pages/About";
 import Contact from "./pages/Contact";
 import Disclaimer from "./pages/Disclaimer";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
+import CalendarPage from "./pages/Calendar";
 import CookieConsent from "./components/CookieConsent";
 
 const queryClient = new QueryClient();
@@ -32,6 +33,7 @@ const App = () => (
           <Route path="/blog" element={<Blog />} />
           <Route path="/bookmarks" element={<Bookmarks />} />
           <Route path="/airdrops" element={<AllAirdrops />} />
+          <Route path="/calendar" element={<CalendarPage />} />
           <Route path="/airdrop/:id" element={<AirdropDetail />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
