@@ -41,8 +41,8 @@ const App = () => (
           <Route path="/:slug" element={<ArticleDetail />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
+        <CookieConsent />
       </BrowserRouter>
-      <CookieConsent />
     </TooltipProvider>
   </QueryClientProvider>
 );
