@@ -11,6 +11,7 @@ const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(true);
   const location = useLocation();
+  const navigate = useNavigate();
   const { bookmarkCount } = useBookmarks();
   const { refetch, isBackgroundRefreshing, lastUpdatedText, isUsingCache } = useAirdrops();
   const [isManualRefreshing, setIsManualRefreshing] = useState(false);
