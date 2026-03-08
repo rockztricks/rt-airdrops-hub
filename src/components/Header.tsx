@@ -110,7 +110,8 @@ const Header = () => {
 
   return (
     <header 
-      className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-xl border-b border-white/5"
+      className="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl border-b border-white/5"
+      style={{ backgroundColor: 'hsl(0 79% 59% / 0.95)' }}
       role="banner"
     >
       <div className="container mx-auto px-4">
@@ -129,7 +130,8 @@ const Header = () => {
               <Link
                 key={link.name}
                 to={link.path}
-                className={`nav-link font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded px-2 py-1 ${isActive(link.path) ? "text-foreground" : ""}`}
+                className={`font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded px-2 py-1 transition-colors duration-200 ${isActive(link.path) ? "text-white rounded-lg px-3 py-1" : "text-white/80 hover:text-white"}`}
+                style={isActive(link.path) ? { backgroundColor: 'hsl(291 63% 42%)' } : undefined}
                 aria-current={isActive(link.path) ? "page" : undefined}
               >
                 {link.name}
@@ -218,12 +220,12 @@ const Header = () => {
                 to={link.path}
                 className={`min-h-[48px] py-3 px-4 rounded-xl text-lg transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.98] ${
                   isActive(link.path) 
-                    ? "bg-primary/15 text-foreground gradient-text font-semibold" 
+                    ? "text-white font-semibold" 
                     : "text-muted-foreground active:bg-white/10"
                 }`}
                 onClick={() => setIsMenuOpen(false)}
                 aria-current={isActive(link.path) ? "page" : undefined}
-                style={{ animationDelay: `${index * 50}ms` }}
+                style={isActive(link.path) ? { backgroundColor: 'hsl(291 63% 42% / 0.3)', animationDelay: `${index * 50}ms` } : { animationDelay: `${index * 50}ms` }}
               >
                 {link.name}
               </Link>

@@ -40,7 +40,14 @@ const ArticleCard = ({ post, onClick }: ArticleCardProps) => {
 
         {/* Category Badge */}
         {categories[0] && (
-          <span className="absolute top-3 left-3 rounded-full bg-primary/80 backdrop-blur-sm px-3 py-1 text-xs font-semibold text-primary-foreground">
+          <span
+            className="absolute top-3 left-3 rounded-full backdrop-blur-sm px-3 py-1 text-xs font-semibold text-white"
+            style={{
+              backgroundColor: categories[0].toLowerCase().includes('free airdrop')
+                ? 'hsl(0 79% 59% / 0.9)'
+                : 'hsl(291 63% 42% / 0.9)',
+            }}
+          >
             {categories[0]}
           </span>
         )}
@@ -64,7 +71,7 @@ const ArticleCard = ({ post, onClick }: ArticleCardProps) => {
         </div>
 
         {/* Read More */}
-        <button className="w-full mt-1 py-2 rounded-lg text-sm font-medium bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 text-white opacity-90 transition-opacity duration-200 group-hover:opacity-100">
+        <button className="w-full mt-1 py-2 rounded-lg text-sm font-medium text-white opacity-90 transition-opacity duration-200 group-hover:opacity-100" style={{ background: 'linear-gradient(to right, hsl(0 79% 59%), hsl(291 63% 42%))' }}>
           Read More
         </button>
       </div>

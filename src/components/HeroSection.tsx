@@ -21,7 +21,7 @@ const HeroSection = () => {
           {/* Headline */}
           <h1 id="hero-heading" className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-extrabold mb-4 md:mb-6 leading-tight">
             Discover{" "}
-            <span className="bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent animate-gradient bg-[length:200%_auto]">
+            <span style={{ color: 'hsl(0 79% 59%)' }}>
               Premium Airdrops
             </span>
           </h1>
