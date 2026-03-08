@@ -220,12 +220,12 @@ const Header = () => {
                 to={link.path}
                 className={`min-h-[48px] py-3 px-4 rounded-xl text-lg transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.98] ${
                   isActive(link.path) 
-                    ? "bg-primary/15 text-foreground gradient-text font-semibold" 
+                    ? "text-white font-semibold" 
                     : "text-muted-foreground active:bg-white/10"
                 }`}
                 onClick={() => setIsMenuOpen(false)}
                 aria-current={isActive(link.path) ? "page" : undefined}
-                style={{ animationDelay: `${index * 50}ms` }}
+                style={isActive(link.path) ? { backgroundColor: 'hsl(291 63% 42% / 0.3)', animationDelay: `${index * 50}ms` } : { animationDelay: `${index * 50}ms` }}
               >
                 {link.name}
               </Link>
