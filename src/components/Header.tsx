@@ -95,8 +95,8 @@ const Header = () => {
     { name: "Home", path: "/" },
     { name: "Live Airdrops", path: "/#airdrops" },
     { name: "Blog", path: "/blog" },
-    { name: "Calendar", path: "/#calendar" },
-    { name: "About", path: "/#about" },
+    { name: "Calendar", path: "/calendar" },
+    { name: "About", path: "/about" },
   ];
 
   const isActive = (path: string) => {

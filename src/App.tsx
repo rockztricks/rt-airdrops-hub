@@ -16,6 +16,7 @@ import About from "./pages/About";
 import Contact from "./pages/Contact";
 import Disclaimer from "./pages/Disclaimer";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
+import CalendarPage from "./pages/Calendar";
 import CookieConsent from "./components/CookieConsent";
 
 const queryClient = new QueryClient();
