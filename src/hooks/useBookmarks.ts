@@ -19,7 +19,7 @@ try {
     bookmarks = JSON.parse(stored);
   }
 } catch (error) {
-  console.error('Failed to load bookmarks:', error);
+  
 }
 
 const notifyListeners = () => {
