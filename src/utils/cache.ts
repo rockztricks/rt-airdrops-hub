@@ -40,7 +40,7 @@ export const getCachedData = <T>(
       isExpired,
     };
   } catch (error) {
-    console.warn(`[Cache] Error reading cache for key "${key}":`, error);
+    
     // Clear corrupted cache
     try {
       localStorage.removeItem(key);
