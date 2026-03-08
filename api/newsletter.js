@@ -54,17 +54,19 @@ export default async function handler(req, res) {
   }
 
   try {
-    const url = `https://api.kit.com/v4/forms/${formId}/subscribers`;
-    console.log('[newsletter] TEMP DEBUG - API key preview:', process.env.KIT_API_KEY?.substring(0, 6) ?? 'NOT FOUND');
-    console.log("[newsletter] TEMP DEBUG - Calling Kit API:", { url, formId });
+    const url = `https://api.convertkit.com/v3/forms/${formId}/subscribe`;
+    console.log('[newsletter] TEMP DEBUG - API key preview:', apiKey?.substring(0, 6) ?? 'NOT FOUND');
+    console.log("[newsletter] TEMP DEBUG - Calling Kit V3 API:", { url, formId });
 
     const response = await fetch(url, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "Authorization": `Bearer ${apiKey}`,
       },
-      body: JSON.stringify({ email_address: trimmed }),
+      body: JSON.stringify({ 
+        api_key: apiKey,
+        email: trimmed 
+      }),
     });
 
     const responseBody = await response.text();
@@ -78,7 +80,8 @@ export default async function handler(req, res) {
       return res.status(200).json({ message: "You're subscribed! Check your inbox to confirm." });
     }
 
-    if (response.status === 409) {
+    // V3 returns 400 for already subscribed
+    if (response.status === 400 && responseBody.includes("already")) {
       return res.status(200).json({ message: "You're already on the list." });
     }
 
