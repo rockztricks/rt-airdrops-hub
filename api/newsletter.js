@@ -49,21 +49,29 @@ export default async function handler(req, res) {
   const apiKey = process.env.KIT_API_KEY;
 
   if (!formId || !apiKey) {
+    console.error("[newsletter] TEMP DEBUG - Missing env vars:", { hasFormId: !!formId, hasApiKey: !!apiKey });
     return res.status(500).json({ message: "Something went wrong. Please try again." });
   }
 
   try {
-    const response = await fetch(
-      `https://api.kit.com/v4/forms/${formId}/subscribers`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "X-Kit-Api-Key": apiKey,
-        },
-        body: JSON.stringify({ email_address: trimmed }),
-      }
-    );
+    const url = `https://api.kit.com/v4/forms/${formId}/subscribers`;
+    console.log("[newsletter] TEMP DEBUG - Calling Kit API:", { url, formId });
+
+    const response = await fetch(url, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Kit-Api-Key": apiKey,
+      },
+      body: JSON.stringify({ email_address: trimmed }),
+    });
+
+    const responseBody = await response.text();
+    console.log("[newsletter] TEMP DEBUG - Kit response:", {
+      status: response.status,
+      statusText: response.statusText,
+      body: responseBody,
+    });
 
     if (response.ok) {
       return res.status(200).json({ message: "You're subscribed! Check your inbox to confirm." });
@@ -74,7 +82,11 @@ export default async function handler(req, res) {
     }
 
     return res.status(500).json({ message: "Something went wrong. Please try again." });
-  } catch {
+  } catch (error) {
+    console.error("[newsletter] TEMP DEBUG - Fetch error:", {
+      message: error.message,
+      stack: error.stack,
+    });
     return res.status(500).json({ message: "Something went wrong. Please try again." });
   }
 }
