@@ -67,21 +67,18 @@
 .nav-link-underline::after {
   content: '';
   position: absolute;
-  bottom: -2px;
+  bottom: 0;
   left: 0;
-  width: 100%;
+  width: 0%;
   height: 2px;
   background: linear-gradient(90deg, #E8474C, #9B27AF);
-  transform: scaleX(0);
-  transform-origin: bottom right;
-  transition: transform 0.3s ease;
+  transition: width 0.3s ease;
 }
 .nav-link-underline:hover::after {
-  transform: scaleX(1);
-  transform-origin: bottom left;
+  width: 100%;
 }
 .nav-link-underline.nav-link-active::after {
-  transform: scaleX(1);
+  width: 100%;
 }
 
 @layer base {
