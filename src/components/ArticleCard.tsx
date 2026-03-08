@@ -40,7 +40,14 @@ const ArticleCard = ({ post, onClick }: ArticleCardProps) => {
 
         {/* Category Badge */}
         {categories[0] && (
-          <span className="absolute top-3 left-3 rounded-full bg-primary/80 backdrop-blur-sm px-3 py-1 text-xs font-semibold text-primary-foreground">
+          <span
+            className="absolute top-3 left-3 rounded-full backdrop-blur-sm px-3 py-1 text-xs font-semibold text-white"
+            style={{
+              backgroundColor: categories[0].toLowerCase().includes('free airdrop')
+                ? 'hsl(0 79% 59% / 0.9)'
+                : 'hsl(291 63% 42% / 0.9)',
+            }}
+          >
             {categories[0]}
           </span>
         )}
