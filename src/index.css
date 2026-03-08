@@ -36,6 +36,10 @@
 
     --radius: 0.75rem;
 
+    /* Brand colors */
+    --brand-coral: 0 79% 59%;
+    --brand-purple: 291 63% 42%;
+
     /* Custom gradient colors */
     --gradient-start: 220 90% 56%;
     --gradient-mid: 280 80% 60%;
