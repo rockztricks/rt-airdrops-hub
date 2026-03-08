@@ -127,16 +127,35 @@ const Header = () => {
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-8" role="navigation" aria-label="Main navigation">
-            {navLinks.map((link) => (
-              <Link
-                key={link.name}
-                to={link.path}
-                className={`nav-link-underline font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded px-2 py-1 transition-colors duration-200 ${isActive(link.path) ? "text-white nav-link-active" : "text-white/80 hover:text-white"}`}
-                aria-current={isActive(link.path) ? "page" : undefined}
-              >
-                {link.name}
-              </Link>
-            ))}
+            {navLinks.map((link) => {
+              const handleClick = (e: React.MouseEvent) => {
+                if (link.path.includes("#")) {
+                  const hash = link.path.split("#")[1];
+                  if (location.pathname === "/") {
+                    e.preventDefault();
+                    document.getElementById(hash)?.scrollIntoView({ behavior: "smooth" });
+                  } else {
+                    // Navigate to homepage; ScrollToTop + hash will handle it
+                    e.preventDefault();
+                    navigate("/" + "#" + hash);
+                    setTimeout(() => {
+                      document.getElementById(hash)?.scrollIntoView({ behavior: "smooth" });
+                    }, 300);
+                  }
+                }
+              };
+              return (
+                <Link
+                  key={link.name}
+                  to={link.path}
+                  onClick={handleClick}
+                  className={`nav-link-underline font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded px-2 py-1 transition-colors duration-200 ${isActive(link.path) ? "text-white nav-link-active" : "text-white/80 hover:text-white"}`}
+                  aria-current={isActive(link.path) ? "page" : undefined}
+                >
+                  {link.name}
+                </Link>
+              );
+            })}
           </nav>
 
           {/* Action Buttons */}
