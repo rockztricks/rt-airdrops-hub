@@ -32,6 +32,18 @@ const HeroSection = () => {
             Your #1 source for verified crypto airdrops. We hunt, test, and deliver the best free token opportunities — so you never miss a reward.
           </p>
 
+          {/* Telegram CTA */}
+          <div className="mb-6">
+            <a
+              href="https://t.me/rtairdrops"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block text-sm text-muted-foreground hover:underline transition-all duration-200"
+            >
+              📢 Join our Telegram for instant airdrop alerts →
+            </a>
+          </div>
+
           {/* Stats Grid */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 mb-8 md:mb-10" role="list" aria-label="Platform statistics">
             {stats.map((stat, index) => (

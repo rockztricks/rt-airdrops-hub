@@ -27,11 +27,11 @@ const Footer = React.forwardRef<HTMLElement>((_, ref) => {
   };
 
   const socialLinks = [
-    { icon: Twitter, href: "#", label: "Twitter" },
-    { icon: Send, href: "#", label: "Telegram" },
-    { icon: MessageCircle, href: "#", label: "Discord" },
-    { icon: Youtube, href: "#", label: "YouTube" },
-    { icon: Github, href: "#", label: "GitHub" },
+    { icon: Twitter, href: "#", label: "Twitter", color: undefined },
+    { icon: Send, href: "https://t.me/rtairdrops", label: "Telegram", color: "#229ED9" },
+    { icon: MessageCircle, href: "#", label: "Discord", color: undefined },
+    { icon: Youtube, href: "#", label: "YouTube", color: undefined },
+    { icon: Github, href: "#", label: "GitHub", color: undefined },
   ];
 
   return (
@@ -59,7 +59,7 @@ const Footer = React.forwardRef<HTMLElement>((_, ref) => {
                   rel="noopener noreferrer"
                   target="_blank"
                 >
-                  <social.icon className="w-5 h-5 text-muted-foreground group-hover:text-foreground transition-colors" aria-hidden="true" />
+                  <social.icon className={`w-5 h-5 transition-colors ${social.color ? '' : 'text-muted-foreground group-hover:text-foreground'}`} style={social.color ? { color: social.color } : undefined} aria-hidden="true" />
                 </a>
               ))}
             </div>
