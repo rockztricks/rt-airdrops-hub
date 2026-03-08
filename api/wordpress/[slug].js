@@ -5,7 +5,7 @@ export default async function handler(req, res) {
 
   try {
     const response = await fetch(wpUrl);
-    console.log('[WP Slug API] WP response status:', response.status);
+    
 
     if (!response.ok) {
       throw new Error(`WordPress API error: ${response.status}`);
