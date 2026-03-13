@@ -49,7 +49,7 @@ const AllAirdrops = () => {
       />
       <Header />
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 pt-24 pb-10">
         <div className="mb-8 text-center">
           <h1 className="text-3xl sm:text-4xl font-bold gradient-text mb-2">
             All Airdrops

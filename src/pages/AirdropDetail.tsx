@@ -134,7 +134,7 @@ const AirdropDetail = () => {
       />
       <Header />
 
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 py-10">
+      <main className="max-w-4xl mx-auto px-4 sm:px-6 pt-24 pb-10">
         <Link
           to="/airdrops"
           className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6"
