@@ -121,7 +121,7 @@ const Footer = React.forwardRef<HTMLElement>((_, ref) => {
             © {currentYear} RT Airdrops. All rights reserved.
           </p>
           <nav className="flex items-center gap-4 md:gap-6 text-xs md:text-sm text-muted-foreground" aria-label="Legal">
-            <Link to="/privacy" className="hover:text-foreground transition-colors focus:outline-none focus-visible:underline">Privacy</Link>
+            <Link to="/privacy-policy" className="hover:text-foreground transition-colors focus:outline-none focus-visible:underline">Privacy</Link>
             <Link to="/disclaimer" className="hover:text-foreground transition-colors focus:outline-none focus-visible:underline">Disclaimer</Link>
             <a href="/api/sitemap.xml" className="hover:text-foreground transition-colors focus:outline-none focus-visible:underline" target="_blank" rel="noopener noreferrer">Sitemap</a>
           </nav>
