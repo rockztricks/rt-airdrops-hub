@@ -239,7 +239,7 @@ const ArticleDetail = () => {
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
               {related.map((r) => (
-                <ArticleCard key={r.id} post={r} onClick={() => navigate(`/${r.slug}`)} />
+                <ArticleCard key={r.id} post={r} onClick={() => navigate(`/blog/${r.slug}`)} />
               ))}
             </div>
           </section>
