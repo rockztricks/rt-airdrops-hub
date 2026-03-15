@@ -220,7 +220,7 @@ const Blog = () => {
                   </span>
                   <button
                     onClick={() => fetchArticles(page + 1)}
-                    disabled={page >= totalPages || loadingMore}
+                    disabled={page >= totalPages || loading}
                     className="inline-flex items-center gap-2 px-6 py-3 min-h-[44px] rounded-xl font-medium bg-gradient-to-r from-primary to-accent text-white hover:opacity-90 transition-opacity disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     Next
