@@ -207,7 +207,7 @@ const Blog = () => {
                   <ArticleCard
                     key={post.id}
                     post={post}
-                    onClick={() => navigate(`/${post.slug}`)}
+                    onClick={() => navigate(`/blog/${post.slug}`)}
                   />
                 ))}
               </div>
