@@ -27,9 +27,9 @@ const Blog = () => {
   const [categories, setCategories] = useState<{ id: number; name: string; slug: string }[]>([]);
   const [selectedCategory, setSelectedCategory] = useState("");
 
-  const fetchArticles = useCallback(async (pageNum: number, append = false) => {
+  const fetchArticles = useCallback(async (pageNum: number) => {
     try {
-      if (append) setLoadingMore(true); else setLoading(true);
+      setLoading(true);
       setError(false);
 
       const filters: { search?: string; categories?: string } = {};
@@ -37,14 +37,13 @@ const Blog = () => {
       if (selectedCategory) filters.categories = selectedCategory;
 
       const data = await fetchWordPressPosts(pageNum, ITEMS_PER_PAGE, filters);
-      setArticles(prev => append ? [...prev, ...data.posts] : data.posts);
+      setArticles(data.posts);
       setTotalPages(data.pagination.totalPages);
       setPage(pageNum);
     } catch {
       setError(true);
     } finally {
       setLoading(false);
-      setLoadingMore(false);
     }
   }, [searchQuery, selectedCategory]);
 
