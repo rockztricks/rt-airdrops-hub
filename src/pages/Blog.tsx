@@ -210,7 +210,7 @@ const Blog = () => {
                 <div className="flex items-center justify-center gap-4">
                   <button
                     onClick={() => fetchArticles(page - 1)}
-                    disabled={page <= 1 || loadingMore}
+                    disabled={page <= 1 || loading}
                     className="inline-flex items-center gap-2 px-6 py-3 min-h-[44px] rounded-xl font-medium bg-white/5 border border-white/10 text-foreground hover:bg-white/10 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     Previous
