@@ -18,7 +18,6 @@ const Blog = () => {
   const navigate = useNavigate();
   const [articles, setArticles] = useState<WordPressPost[]>([]);
   const [loading, setLoading] = useState(true);
-  const [loadingMore, setLoadingMore] = useState(false);
   const [error, setError] = useState(false);
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
