@@ -19,6 +19,7 @@ import {
   formatPostDate,
   getPlainExcerpt,
   decodeHtml,
+  sanitizeHtml,
 } from "@/lib/wordpress";
 import { Calendar, Clock, User, Tag, ChevronRight, Home } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
