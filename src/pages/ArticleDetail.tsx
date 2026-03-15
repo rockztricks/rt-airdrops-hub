@@ -107,7 +107,7 @@ const ArticleDetail = () => {
         title={title}
         description={getPlainExcerpt(post.excerpt.rendered).substring(0, 160)}
         image={image !== "/placeholder.svg" ? image : undefined}
-        url={`/blog/${post.slug}`}
+        url={`/${post.slug}`}
         type="article"
         publishedDate={post.date}
         author={authorName}
