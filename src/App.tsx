@@ -42,8 +42,8 @@ const App = () => (
           <Route path="/disclaimer" element={<Disclaimer />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/privacy" element={<Navigate to="/privacy-policy" replace />} />
+          <Route path="/blog/:slug" element={<ArticleDetail />} />
           <Route path="/404" element={<NotFound />} />
-          <Route path="/:slug" element={<ArticleDetail />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
         <CookieConsent />

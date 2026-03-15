@@ -1,7 +1,14 @@
 import { decode } from 'html-entities';
+import DOMPurify from 'dompurify';
+
+const WP_API_URL = import.meta.env.VITE_WP_API_URL || 'https://wwp.rockztricks.com/wp-json/wp/v2';
 
 export function decodeHtml(text: string): string {
   return decode(text);
+}
+
+export function sanitizeHtml(html: string): string {
+  return DOMPurify.sanitize(html);
 }
 
 export interface WordPressPost {
@@ -44,6 +51,12 @@ export interface WordPressResponse {
   };
 }
 
+function fetchWithTimeout(url: string, timeoutMs = 10000): Promise<Response> {
+  const controller = new AbortController();
+  const id = setTimeout(() => controller.abort(), timeoutMs);
+  return fetch(url, { signal: controller.signal }).finally(() => clearTimeout(id));
+}
+
 export async function fetchWordPressPosts(
   page = 1,
   perPage = 10,
@@ -52,30 +65,43 @@ export async function fetchWordPressPosts(
   const params = new URLSearchParams({
     page: String(page),
     per_page: String(perPage),
+    _embed: 'true',
     ...(filters?.categories && { categories: filters.categories }),
     ...(filters?.search && { search: filters.search }),
   });
 
-  const response = await fetch(`/api/wordpress?${params}`);
+  const response = await fetchWithTimeout(`${WP_API_URL}/posts?${params}`);
 
   if (!response.ok) {
     throw new Error('Failed to fetch WordPress posts');
   }
 
-  return await response.json();
+  const posts: WordPressPost[] = await response.json();
+  const totalPages = Number(response.headers.get('X-WP-TotalPages') || '1');
+  const total = Number(response.headers.get('X-WP-Total') || '0');
+
+  return {
+    posts,
+    pagination: { page, per_page: perPage, total, totalPages },
+  };
 }
 
 export async function fetchWordPressPostBySlug(
   slug: string
 ): Promise<WordPressPost> {
-  const response = await fetch(`/api/wordpress/${slug}`);
+  const response = await fetchWithTimeout(
+    `${WP_API_URL}/posts?slug=${encodeURIComponent(slug)}&_embed=true`
+  );
 
   if (!response.ok) {
     throw new Error('Failed to fetch WordPress post');
   }
 
-  const data = await response.json();
-  return data.post;
+  const posts: WordPressPost[] = await response.json();
+  if (posts.length === 0) {
+    throw new Error('Post not found');
+  }
+  return posts[0];
 }
 
 // Helper function to extract featured image
@@ -107,7 +133,7 @@ export function getPlainExcerpt(excerpt: string): string {
 
 // Legacy exports for backward compatibility
 export const isWordPressEnabled = (): boolean => true;
-export const WP_API_URL = '';
+export const WP_API_URL_LEGACY = '';
 export const fetchWordPressPost = async (slug: string) => {
   try {
     const post = await fetchWordPressPostBySlug(slug);

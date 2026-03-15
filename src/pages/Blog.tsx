@@ -212,22 +212,25 @@ const Blog = () => {
                 ))}
               </div>
 
-              {/* Load More */}
-              {page < totalPages && (
-                <div className="text-center">
+              {/* Pagination */}
+              {totalPages > 1 && (
+                <div className="flex items-center justify-center gap-4">
                   <button
-                    onClick={handleLoadMore}
-                    disabled={loadingMore}
-                    className="inline-flex items-center gap-2 px-8 py-3 min-h-[44px] rounded-xl font-medium bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 text-white hover:opacity-90 transition-opacity disabled:opacity-50"
+                    onClick={() => fetchArticles(page - 1)}
+                    disabled={page <= 1 || loadingMore}
+                    className="inline-flex items-center gap-2 px-6 py-3 min-h-[44px] rounded-xl font-medium bg-white/5 border border-white/10 text-foreground hover:bg-white/10 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                   >
-                    {loadingMore ? (
-                      <>
-                        <Loader2 className="w-4 h-4 animate-spin" />
-                        Loading...
-                      </>
-                    ) : (
-                      "Load More Articles"
-                    )}
+                    Previous
+                  </button>
+                  <span className="text-sm text-muted-foreground">
+                    Page {page} of {totalPages}
+                  </span>
+                  <button
+                    onClick={() => fetchArticles(page + 1)}
+                    disabled={page >= totalPages || loadingMore}
+                    className="inline-flex items-center gap-2 px-6 py-3 min-h-[44px] rounded-xl font-medium bg-gradient-to-r from-primary to-accent text-white hover:opacity-90 transition-opacity disabled:opacity-40 disabled:cursor-not-allowed"
+                  >
+                    Next
                   </button>
                 </div>
               )}
