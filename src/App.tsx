@@ -6,7 +6,7 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import ScrollToTop from "@/components/ScrollToTop";
 import Index from "./pages/Index";
 import Blog from "./pages/Blog";
-import BlogPost from "./pages/BlogPost";
+
 import ArticleDetail from "./pages/ArticleDetail";
 import Bookmarks from "./pages/Bookmarks";
 import AllAirdrops from "./pages/AllAirdrops";

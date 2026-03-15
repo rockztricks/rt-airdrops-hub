@@ -83,11 +83,6 @@ const Blog = () => {
     setSearchQuery(searchInput);
   };
 
-  const handleLoadMore = () => {
-    if (page < totalPages) fetchArticles(page + 1, true);
-  };
-
-
   return (
     <div className="min-h-screen bg-background relative">
       <SEO
