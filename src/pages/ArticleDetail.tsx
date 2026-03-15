@@ -186,7 +186,7 @@ const ArticleDetail = () => {
               {/* Article Content */}
               <div
                 className="article-content article-drop-cap mb-12"
-                dangerouslySetInnerHTML={{ __html: contentHtml }}
+                dangerouslySetInnerHTML={{ __html: sanitizeHtml(contentHtml) }}
               />
 
               {/* Tags */}
