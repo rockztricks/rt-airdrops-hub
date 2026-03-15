@@ -6,6 +6,7 @@ import {
   getFeaturedImage,
   getPlainExcerpt,
   formatPostDate,
+  decodeHtml,
 } from "@/lib/wordpress";
 
 interface UseBlogPostsResult {
