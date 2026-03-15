@@ -151,7 +151,7 @@ export function NewsletterSignup({
                         />
                         <span className="text-sm text-muted-foreground group-hover:text-foreground transition-colors">
                           I agree to receive newsletters and accept the{" "}
-                          <Link to="/privacy" className="underline hover:text-foreground">Privacy Policy</Link>.
+                          <Link to="/privacy-policy" className="underline hover:text-foreground">Privacy Policy</Link>.
                           You can unsubscribe at any time.
                         </span>
                       </label>

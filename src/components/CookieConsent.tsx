@@ -56,7 +56,7 @@ export default function CookieConsent() {
                 Decline
               </button>
               <Link
-                to="/privacy"
+                to="/privacy-policy"
                 className="text-muted-foreground hover:text-foreground transition-all"
                 style={{ fontSize: '13px', padding: '0 8px' }}
               >
@@ -101,7 +101,7 @@ export default function CookieConsent() {
                 Decline
               </button>
               <Link
-                to="/privacy"
+                to="/privacy-policy"
                 className="text-muted-foreground hover:text-foreground transition-all text-center"
                 style={{ fontSize: '13px', padding: '0 8px' }}
               >
