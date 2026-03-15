@@ -19,6 +19,7 @@ import {
   formatPostDate,
   getPlainExcerpt,
   decodeHtml,
+  sanitizeHtml,
 } from "@/lib/wordpress";
 import { Calendar, Clock, User, Tag, ChevronRight, Home } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -106,7 +107,7 @@ const ArticleDetail = () => {
         title={title}
         description={getPlainExcerpt(post.excerpt.rendered).substring(0, 160)}
         image={image !== "/placeholder.svg" ? image : undefined}
-        url={`/${post.slug}`}
+        url={`/blog/${post.slug}`}
         type="article"
         publishedDate={post.date}
         author={authorName}
@@ -185,7 +186,7 @@ const ArticleDetail = () => {
               {/* Article Content */}
               <div
                 className="article-content article-drop-cap mb-12"
-                dangerouslySetInnerHTML={{ __html: contentHtml }}
+                dangerouslySetInnerHTML={{ __html: sanitizeHtml(contentHtml) }}
               />
 
               {/* Tags */}
@@ -238,7 +239,7 @@ const ArticleDetail = () => {
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
               {related.map((r) => (
-                <ArticleCard key={r.id} post={r} onClick={() => navigate(`/${r.slug}`)} />
+                <ArticleCard key={r.id} post={r} onClick={() => navigate(`/blog/${r.slug}`)} />
               ))}
             </div>
           </section>

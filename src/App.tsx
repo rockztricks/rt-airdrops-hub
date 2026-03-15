@@ -6,7 +6,7 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import ScrollToTop from "@/components/ScrollToTop";
 import Index from "./pages/Index";
 import Blog from "./pages/Blog";
-import BlogPost from "./pages/BlogPost";
+
 import ArticleDetail from "./pages/ArticleDetail";
 import Bookmarks from "./pages/Bookmarks";
 import AllAirdrops from "./pages/AllAirdrops";
@@ -42,8 +42,8 @@ const App = () => (
           <Route path="/disclaimer" element={<Disclaimer />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/privacy" element={<Navigate to="/privacy-policy" replace />} />
+          <Route path="/blog/:slug" element={<ArticleDetail />} />
           <Route path="/404" element={<NotFound />} />
-          <Route path="/:slug" element={<ArticleDetail />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
         <CookieConsent />

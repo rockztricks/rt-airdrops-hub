@@ -18,7 +18,6 @@ const Blog = () => {
   const navigate = useNavigate();
   const [articles, setArticles] = useState<WordPressPost[]>([]);
   const [loading, setLoading] = useState(true);
-  const [loadingMore, setLoadingMore] = useState(false);
   const [error, setError] = useState(false);
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
@@ -27,9 +26,9 @@ const Blog = () => {
   const [categories, setCategories] = useState<{ id: number; name: string; slug: string }[]>([]);
   const [selectedCategory, setSelectedCategory] = useState("");
 
-  const fetchArticles = useCallback(async (pageNum: number, append = false) => {
+  const fetchArticles = useCallback(async (pageNum: number) => {
     try {
-      if (append) setLoadingMore(true); else setLoading(true);
+      setLoading(true);
       setError(false);
 
       const filters: { search?: string; categories?: string } = {};
@@ -37,14 +36,13 @@ const Blog = () => {
       if (selectedCategory) filters.categories = selectedCategory;
 
       const data = await fetchWordPressPosts(pageNum, ITEMS_PER_PAGE, filters);
-      setArticles(prev => append ? [...prev, ...data.posts] : data.posts);
+      setArticles(data.posts);
       setTotalPages(data.pagination.totalPages);
       setPage(pageNum);
     } catch {
       setError(true);
     } finally {
       setLoading(false);
-      setLoadingMore(false);
     }
   }, [searchQuery, selectedCategory]);
 
@@ -84,11 +82,6 @@ const Blog = () => {
     e.preventDefault();
     setSearchQuery(searchInput);
   };
-
-  const handleLoadMore = () => {
-    if (page < totalPages) fetchArticles(page + 1, true);
-  };
-
 
   return (
     <div className="min-h-screen bg-background relative">
@@ -207,27 +200,30 @@ const Blog = () => {
                   <ArticleCard
                     key={post.id}
                     post={post}
-                    onClick={() => navigate(`/${post.slug}`)}
+                    onClick={() => navigate(`/blog/${post.slug}`)}
                   />
                 ))}
               </div>
 
-              {/* Load More */}
-              {page < totalPages && (
-                <div className="text-center">
+              {/* Pagination */}
+              {totalPages > 1 && (
+                <div className="flex items-center justify-center gap-4">
                   <button
-                    onClick={handleLoadMore}
-                    disabled={loadingMore}
-                    className="inline-flex items-center gap-2 px-8 py-3 min-h-[44px] rounded-xl font-medium bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 text-white hover:opacity-90 transition-opacity disabled:opacity-50"
+                    onClick={() => fetchArticles(page - 1)}
+                    disabled={page <= 1 || loading}
+                    className="inline-flex items-center gap-2 px-6 py-3 min-h-[44px] rounded-xl font-medium bg-white/5 border border-white/10 text-foreground hover:bg-white/10 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                   >
-                    {loadingMore ? (
-                      <>
-                        <Loader2 className="w-4 h-4 animate-spin" />
-                        Loading...
-                      </>
-                    ) : (
-                      "Load More Articles"
-                    )}
+                    Previous
+                  </button>
+                  <span className="text-sm text-muted-foreground">
+                    Page {page} of {totalPages}
+                  </span>
+                  <button
+                    onClick={() => fetchArticles(page + 1)}
+                    disabled={page >= totalPages || loading}
+                    className="inline-flex items-center gap-2 px-6 py-3 min-h-[44px] rounded-xl font-medium bg-gradient-to-r from-primary to-accent text-white hover:opacity-90 transition-opacity disabled:opacity-40 disabled:cursor-not-allowed"
+                  >
+                    Next
                   </button>
                 </div>
               )}
