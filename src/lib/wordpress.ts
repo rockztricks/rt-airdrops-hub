@@ -126,9 +126,9 @@ export function formatPostDate(dateString: string): string {
   });
 }
 
-// Helper function to strip HTML from excerpt
+// Helper function to strip HTML from excerpt and decode entities
 export function getPlainExcerpt(excerpt: string): string {
-  return excerpt.replace(/<[^>]*>/g, '').trim();
+  return decode(excerpt.replace(/<[^>]*>/g, '').trim());
 }
 
 // Legacy exports for backward compatibility

@@ -37,8 +37,8 @@ const transformPost = (wp: any): BlogPost => {
   return {
     id: wp.id.toString(),
     slug: wp.slug,
-    title: (wp.title?.rendered || "").replace(/&#8217;/g, "'").replace(/&#8220;/g, '"').replace(/&#8221;/g, '"').replace(/&amp;/g, "&"),
-    excerpt: getPlainExcerpt(wp.excerpt?.rendered || "").substring(0, 200),
+    title: decodeHtml(wp.title?.rendered || ""),
+    excerpt: decodeHtml(getPlainExcerpt(wp.excerpt?.rendered || "").substring(0, 200)),
     author: authorName,
     authorAvatar: avatars[hash % avatars.length],
     date: formatPostDate(wp.date),
