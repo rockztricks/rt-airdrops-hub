@@ -1,8 +1,7 @@
 User-agent: *
 Allow: /
 
-# Disallow API routes from crawling
-Disallow: /api/
+Sitemap: https://airdrops.rockztricks.com/sitemap.xml
 
-# Sitemap location
-Sitemap: https://rt-airdrops-hub.vercel.app/api/sitemap.xml
+Disallow: /admin
+Disallow: /api
