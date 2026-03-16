@@ -25,14 +25,15 @@ function sitemapPlugin(): Plugin {
         const res = await fetch("https://wwp.rockztricks.com/wp-json/wp/v2/posts?per_page=100&_fields=slug,modified");
         if (res.ok) {
           const posts = (await res.json()) as Array<{ slug: string; modified: string }>;
-          postUrls = posts.map(
-            (p) => `  <url>
+          postUrls = posts.map((p) => {
+            const lastmod = new Date(p.modified).toISOString().split("T")[0];
+            return `  <url>
     <loc>${DOMAIN}/${p.slug}</loc>
-    <lastmod>${p.modified}</lastmod>
+    <lastmod>${lastmod}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
-  </url>`
-          );
+  </url>`;
+          });
         }
       } catch {
         console.warn("Failed to fetch WP posts for sitemap");
