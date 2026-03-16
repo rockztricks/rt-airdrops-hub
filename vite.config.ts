@@ -1,8 +1,64 @@
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import { componentTagger } from "lovable-tagger";
-import Sitemap from "vite-plugin-sitemap";
+
+function sitemapPlugin(): Plugin {
+  return {
+    name: "generate-sitemap",
+    async closeBundle() {
+      const fs = await import("fs");
+      const DOMAIN = "https://airdrops.rockztricks.com";
+
+      const staticPages = [
+        { path: "/", changefreq: "daily", priority: "1.0" },
+        { path: "/airdrops", changefreq: "daily", priority: "0.9" },
+        { path: "/blog", changefreq: "daily", priority: "0.9" },
+        { path: "/calendar", changefreq: "weekly", priority: "0.7" },
+        { path: "/about", changefreq: "monthly", priority: "0.6" },
+        { path: "/privacy-policy", changefreq: "monthly", priority: "0.3" },
+        { path: "/disclaimer", changefreq: "monthly", priority: "0.3" },
+      ];
+
+      let postUrls: string[] = [];
+      try {
+        const res = await fetch("https://wwp.rockztricks.com/wp-json/wp/v2/posts?per_page=100&_fields=slug,modified");
+        if (res.ok) {
+          const posts: Array<{ slug: string; modified: string }> = await res.json();
+          postUrls = posts.map(
+            (p) => `  <url>
+    <loc>${DOMAIN}/${p.slug}</loc>
+    <lastmod>${p.modified}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>`
+          );
+        }
+      } catch {
+        console.warn("Failed to fetch WP posts for sitemap");
+      }
+
+      const staticXml = staticPages
+        .map(
+          (p) => `  <url>
+    <loc>${DOMAIN}${p.path}</loc>
+    <changefreq>${p.changefreq}</changefreq>
+    <priority>${p.priority}</priority>
+  </url>`
+        )
+        .join("\n");
+
+      const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${staticXml}
+${postUrls.join("\n")}
+</urlset>`;
+
+      fs.writeFileSync(path.resolve(__dirname, "dist", "sitemap.xml"), sitemap);
+      console.log("✅ sitemap.xml generated");
+    },
+  };
+}
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
@@ -13,18 +69,7 @@ export default defineConfig(({ mode }) => ({
   plugins: [
     react(),
     mode === "development" && componentTagger(),
-    Sitemap({
-      hostname: "https://airdrops.rockztricks.com",
-      dynamicRoutes: [
-        "/",
-        "/airdrops",
-        "/blog",
-        "/calendar",
-        "/about",
-        "/privacy-policy",
-        "/disclaimer",
-      ],
-    }),
+    sitemapPlugin(),
   ].filter(Boolean),
   resolve: {
     alias: {
