@@ -24,7 +24,7 @@ function sitemapPlugin(): Plugin {
       try {
         const res = await fetch("https://wwp.rockztricks.com/wp-json/wp/v2/posts?per_page=100&_fields=slug,modified");
         if (res.ok) {
-          const posts: Array<{ slug: string; modified: string }> = await res.json();
+          const posts = (await res.json()) as Array<{ slug: string; modified: string }>;
           postUrls = posts.map(
             (p) => `  <url>
     <loc>${DOMAIN}/${p.slug}</loc>
