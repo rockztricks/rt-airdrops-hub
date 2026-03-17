@@ -139,9 +139,7 @@ const Header = () => {
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2 group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg" aria-label="RT Airdrops Home">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-lg shadow-purple-500/25">
-              <Zap className="w-5 h-5 text-white" aria-hidden="true" />
-            </div>
+            <img src={rtLogo} alt="RT Airdrops" className="h-9 md:h-10 w-auto group-hover:scale-110 transition-transform duration-300" />
             <span className="text-xl font-bold gradient-text">RT Airdrops</span>
           </Link>
 
