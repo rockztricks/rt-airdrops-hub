@@ -281,8 +281,8 @@ const Header = () => {
           {/* Header with close button */}
           <div className="flex items-center justify-between h-16 md:h-20 px-4 border-b border-white/10">
             <Link to="/" onClick={() => setIsMenuOpen(false)} className="flex items-center gap-2" aria-label="RT Airdrops Home">
-              <img src={rtLogo} alt="RT Airdrops" className="h-9 w-auto" />
-              <span className="text-xl font-bold text-white">Airdrops</span>
+              <img src={rtLogo} alt="RT Airdrops" className="h-[38px] md:h-[44px] w-auto object-contain" />
+              <span className="text-[18px] md:text-[20px] font-bold text-white">Airdrops</span>
             </Link>
             <button
               className="min-w-[44px] min-h-[44px] flex items-center justify-center text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg"
