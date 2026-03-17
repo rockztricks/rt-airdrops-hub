@@ -140,7 +140,7 @@ const Header = () => {
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2 group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg" aria-label="RT Airdrops Home">
             <img src={rtLogo} alt="RT Airdrops" className="h-9 md:h-10 w-auto group-hover:scale-110 transition-transform duration-300" />
-            <span className="text-xl font-bold gradient-text">RT Airdrops</span>
+            <span className="text-xl font-bold text-white">Airdrops</span>
           </Link>
 
           {/* Desktop Navigation */}
