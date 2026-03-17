@@ -40,8 +40,8 @@ const Footer = React.forwardRef<HTMLElement>((_, ref) => {
           {/* Brand */}
           <div className="col-span-2 lg:col-span-2">
             <Link to="/" className="flex items-center gap-2 mb-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg" aria-label="RT Airdrops Home">
-              <img src={rtLogo} alt="RT Airdrops" className="h-9 md:h-10 w-auto" />
-              <span className="text-xl font-bold text-white">Airdrops</span>
+              <img src={rtLogo} alt="RT Airdrops" className="h-[38px] md:h-[44px] w-auto object-contain" />
+              <span className="text-[18px] md:text-[20px] font-bold text-white">Airdrops</span>
             </Link>
             <p className="text-muted-foreground text-sm mb-6 max-w-sm">
               Your trusted source for verified cryptocurrency airdrops. We research, verify, and deliver the best opportunities directly to you.
