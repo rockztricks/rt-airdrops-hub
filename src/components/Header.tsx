@@ -140,7 +140,7 @@ const Header = () => {
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2 group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg" aria-label="RT Airdrops Home">
             <img src={rtLogo} alt="RT Airdrops" className="h-9 md:h-10 w-auto group-hover:scale-110 transition-transform duration-300" />
-            <span className="text-xl font-bold gradient-text">RT Airdrops</span>
+            <span className="text-xl font-bold text-white">Airdrops</span>
           </Link>
 
           {/* Desktop Navigation */}
@@ -282,7 +282,7 @@ const Header = () => {
           <div className="flex items-center justify-between h-16 md:h-20 px-4 border-b border-white/10">
             <Link to="/" onClick={() => setIsMenuOpen(false)} className="flex items-center gap-2" aria-label="RT Airdrops Home">
               <img src={rtLogo} alt="RT Airdrops" className="h-9 w-auto" />
-              <span className="text-xl font-bold gradient-text">RT Airdrops</span>
+              <span className="text-xl font-bold text-white">Airdrops</span>
             </Link>
             <button
               className="min-w-[44px] min-h-[44px] flex items-center justify-center text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg"
