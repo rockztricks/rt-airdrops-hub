@@ -12,7 +12,7 @@ interface SEOProps {
 
 const SITE_NAME = "RT Airdrops";
 const BASE_URL = "https://rt-airdrops-hub.vercel.app";
-const DEFAULT_IMAGE = `${BASE_URL}/og-image.png`;
+const DEFAULT_IMAGE = `${BASE_URL}/og-logo.png`;
 
 const SEO = ({
   title,
