@@ -1,7 +1,8 @@
 import { useState, useEffect, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Menu, X, Zap, Volume2, VolumeX, Bookmark, RefreshCw, Share2, Send } from "lucide-react";
+import { Menu, X, Volume2, VolumeX, Bookmark, RefreshCw, Share2, Send } from "lucide-react";
+import rtLogo from "@/assets/rt-logo.png";
 import NotificationDropdown from "./NotificationDropdown";
 import GlobalSearch from "./GlobalSearch";
 import { useBookmarks } from "@/hooks/useBookmarks";
