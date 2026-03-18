@@ -2,11 +2,13 @@ import { useState, useRef, useEffect } from "react";
 import { Bell, Check, Trash2, ExternalLink } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useNotifications } from "@/hooks/useNotifications";
+import { useOneSignal } from "@/hooks/useOneSignal";
 
 const NotificationDropdown = () => {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const { notifications, unreadCount, markAsRead, markAllAsRead, deleteNotification } = useNotifications();
+  const { isSubscribed, subscribe, unsubscribe } = useOneSignal();
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -33,6 +35,14 @@ const NotificationDropdown = () => {
     return () => document.removeEventListener("keydown", handleEscape);
   }, [isOpen]);
 
+  const handleBellClick = async () => {
+    if (!isSubscribed) {
+      await subscribe();
+    } else {
+      setIsOpen(!isOpen);
+    }
+  };
+
   const formatTime = (timestamp: number) => {
     const diff = Date.now() - timestamp;
     const minutes = Math.floor(diff / 60000);
@@ -58,20 +68,20 @@ const NotificationDropdown = () => {
     }
   };
 
-  // In mobile menu context - render as a button that looks like other mobile buttons
-  const isMobileMenuContext = typeof window !== 'undefined' && window.innerWidth < 1024;
-
   return (
     <div className="relative" ref={dropdownRef}>
       {/* Bell Button - Desktop */}
       <button
-        onClick={() => setIsOpen(!isOpen)}
+        onClick={handleBellClick}
         className="hidden sm:flex relative w-10 h-10 glass-card items-center justify-center hover:bg-white/10 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         aria-label={`Notifications${unreadCount > 0 ? ` (${unreadCount} unread)` : ""}`}
         aria-expanded={isOpen}
         aria-haspopup="true"
       >
         <Bell className="w-5 h-5 text-muted-foreground hover:text-foreground" aria-hidden="true" />
+        {isSubscribed && (
+          <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-green-500 rounded-full border-2 border-background" />
+        )}
         {unreadCount > 0 && (
           <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] bg-red-500 rounded-full text-[10px] font-bold text-white flex items-center justify-center animate-pulse">
             {unreadCount > 9 ? "9+" : unreadCount}
@@ -81,7 +91,7 @@ const NotificationDropdown = () => {
 
       {/* Mobile Menu Style Button */}
       <button
-        onClick={() => setIsOpen(!isOpen)}
+        onClick={handleBellClick}
         className="sm:hidden min-h-[56px] w-full py-4 glass-card flex flex-col items-center justify-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-95 transition-transform relative"
         aria-label={`Notifications${unreadCount > 0 ? ` (${unreadCount} unread)` : ""}`}
         aria-expanded={isOpen}
@@ -89,6 +99,9 @@ const NotificationDropdown = () => {
       >
         <Bell className="w-5 h-5" aria-hidden="true" />
         <span className="text-xs">Alerts</span>
+        {isSubscribed && (
+          <span className="absolute top-2 right-6 w-2.5 h-2.5 bg-green-500 rounded-full border-2 border-background" />
+        )}
         {unreadCount > 0 && (
           <span className="absolute top-2 right-4 min-w-[18px] h-[18px] bg-red-500 rounded-full text-[10px] font-bold text-white flex items-center justify-center">
             {unreadCount > 9 ? "9+" : unreadCount}
@@ -96,7 +109,7 @@ const NotificationDropdown = () => {
         )}
       </button>
 
-      {/* Dropdown - Positioned for mobile and desktop */}
+      {/* Dropdown */}
       {isOpen && (
         <>
           {/* Mobile backdrop */}
@@ -134,6 +147,21 @@ const NotificationDropdown = () => {
               </div>
             </div>
 
+            {/* OneSignal subscription status */}
+            {isSubscribed && (
+              <div className="px-4 py-3 border-b border-white/10 flex items-center justify-between bg-green-500/5">
+                <span className="text-sm text-muted-foreground">🔔 You're subscribed to airdrop alerts</span>
+                <button
+                  onClick={async () => {
+                    await unsubscribe();
+                  }}
+                  className="text-xs text-red-400 hover:text-red-300 hover:underline min-h-[32px] px-2"
+                >
+                  Unsubscribe
+                </button>
+              </div>
+            )}
+
             {/* Notifications List */}
             <div className="max-h-80 sm:max-h-80 overflow-y-auto overscroll-contain">
               {notifications.length === 0 ? (
@@ -150,7 +178,6 @@ const NotificationDropdown = () => {
                     }`}
                     role="menuitem"
                   >
-                    {/* Unread indicator */}
                     {!notification.read && (
                       <span className="absolute left-2 top-1/2 -translate-y-1/2 w-2 h-2 bg-primary rounded-full" aria-hidden="true" />
                     )}
