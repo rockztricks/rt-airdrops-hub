@@ -17,7 +17,7 @@ export const initOneSignal = async () => {
       safari_web_id: safariWebId,
       notifyButton: {
         enable: false,
-      },
+      } as any,
       allowLocalhostAsSecureOrigin: true,
     });
     isInitialized = true;
@@ -31,11 +31,14 @@ export const useOneSignal = () => {
   const [isReady, setIsReady] = useState(false);
 
   const checkSubscription = useCallback(async () => {
-    if (!import.meta.env.PROD) return;
+    if (!import.meta.env.PROD) {
+      setIsReady(true);
+      return;
+    }
     try {
       const OneSignal = (await import("react-onesignal")).default;
-      const enabled = await OneSignal.isPushNotificationsEnabled();
-      setIsSubscribed(enabled);
+      const optedIn = OneSignal.User?.PushSubscription?.optedIn;
+      setIsSubscribed(!!optedIn);
       setIsReady(true);
     } catch {
       setIsReady(true);
@@ -50,8 +53,7 @@ export const useOneSignal = () => {
     if (!import.meta.env.PROD) return;
     try {
       const OneSignal = (await import("react-onesignal")).default;
-      await OneSignal.showSlidedownPrompt();
-      // Re-check after prompt
+      await OneSignal.Slidedown.promptPush();
       setTimeout(() => checkSubscription(), 2000);
     } catch {
       // silent fail
@@ -62,7 +64,7 @@ export const useOneSignal = () => {
     if (!import.meta.env.PROD) return;
     try {
       const OneSignal = (await import("react-onesignal")).default;
-      await OneSignal.setSubscription(false);
+      await OneSignal.User.PushSubscription.optOut();
       setIsSubscribed(false);
     } catch {
       // silent fail
