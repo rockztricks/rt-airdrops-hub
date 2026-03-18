@@ -39,7 +39,7 @@ const Footer = React.forwardRef<HTMLElement>((_, ref) => {
         <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-5 gap-8 md:gap-10">
           {/* Brand */}
           <div className="col-span-2 lg:col-span-2">
-            <Link to="/" className="flex items-center gap-2 mb-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg" aria-label="RT Airdrops Home">
+            <Link to="/" className="flex items-center gap-1 mb-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg" aria-label="RT Airdrops Home">
               <img src={rtLogo} alt="RT Airdrops" className="h-[38px] md:h-[44px] w-auto object-contain" />
               <span className="text-[18px] md:text-[20px] font-bold text-white">Airdrops</span>
             </Link>
