@@ -138,7 +138,7 @@ const Header = () => {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2 group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg" aria-label="RT Airdrops Home">
+          <Link to="/" className="flex items-center gap-1 group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg" aria-label="RT Airdrops Home">
             <img src={rtLogo} alt="RT Airdrops" className="h-[38px] md:h-[44px] w-auto object-contain group-hover:scale-110 transition-transform duration-300" />
             <span className="text-[18px] md:text-[20px] font-bold text-white">Airdrops</span>
           </Link>
