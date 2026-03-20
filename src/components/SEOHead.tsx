@@ -35,6 +35,16 @@ const SEOHead = ({
       meta.setAttribute("content", content);
     };
 
+    // Canonical URL
+    const canonicalUrl = `https://airdrops.rockztricks.com${url || (typeof window !== "undefined" ? window.location.pathname : "")}`;
+    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.setAttribute("rel", "canonical");
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute("href", canonicalUrl);
+
     // Standard meta tags
     updateMeta("description", description, true);
 
@@ -42,7 +52,7 @@ const SEOHead = ({
     updateMeta("og:title", title);
     updateMeta("og:description", description);
     updateMeta("og:image", image);
-    updateMeta("og:url", url);
+    updateMeta("og:url", canonicalUrl);
     updateMeta("og:type", type);
 
     // Twitter Card tags
