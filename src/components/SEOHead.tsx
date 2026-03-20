@@ -14,7 +14,7 @@ const SEOHead = ({
   title = "RT Airdrops - Discover Free Crypto Token Airdrops",
   description = "Stay ahead with curated cryptocurrency airdrops. We verify opportunities so you can claim free tokens safely. Never miss another life-changing airdrop.",
   image = "https://lovable.dev/opengraph-image-p98pqg.png",
-  url = typeof window !== "undefined" ? window.location.href : "",
+  url,
   type = "website",
   publishedTime,
   author,
