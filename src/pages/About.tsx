@@ -6,7 +6,7 @@ import SEOHead from "@/components/SEOHead";
 export default function About() {
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <SEOHead title="About Us - RT Airdrops" description="Learn about RT Airdrops, your trusted source for verified cryptocurrency airdrop opportunities." />
+      <SEOHead title="About Us - RT Airdrops" description="Learn about RT Airdrops, your trusted source for verified cryptocurrency airdrop opportunities." url="/about" />
       <Header />
       <main className="pt-20 pb-16 px-4">
         <div className="max-w-4xl mx-auto">

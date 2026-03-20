@@ -21,7 +21,7 @@ export default function Contact() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <SEOHead title="Contact Us - RT Airdrops" description="Get in touch with the RT Airdrops team. We'd love to hear from you." />
+      <SEOHead title="Contact Us - RT Airdrops" description="Get in touch with the RT Airdrops team. We'd love to hear from you." url="/contact" />
       <Header />
       <main className="pt-20 pb-16 px-4">
         <div className="max-w-5xl mx-auto">

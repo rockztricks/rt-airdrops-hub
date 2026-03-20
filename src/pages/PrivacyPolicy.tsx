@@ -5,7 +5,7 @@ import SEOHead from "@/components/SEOHead";
 export default function PrivacyPolicy() {
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <SEOHead title="Privacy Policy - RT Airdrops" description="Read how RT Airdrops collects, uses, and protects your personal information." />
+      <SEOHead title="Privacy Policy - RT Airdrops" description="Read how RT Airdrops collects, uses, and protects your personal information." url="/privacy-policy" />
       <Header />
       <main className="pt-20 pb-16 px-4">
         <div className="max-w-4xl mx-auto">
