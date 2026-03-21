@@ -65,7 +65,7 @@ const Index = () => {
       </Suspense>
       <Header />
       <main className="relative z-10" role="main">
-        <HeroSection />
+        <HeroSection activeAirdropsCount={airdrops.filter(a => a.status === "Active").length} />
 
         {/* Latest Airdrops Section */}
         <section id="airdrops" className="py-8 md:py-12">
