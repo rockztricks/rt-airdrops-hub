@@ -19,6 +19,14 @@ import PrivacyPolicy from "./pages/PrivacyPolicy";
 import CalendarPage from "./pages/Calendar";
 import CookieConsent from "./components/CookieConsent";
 import ScrollProgressBar from "./components/ScrollProgressBar";
+import { initGA, usePageTracking } from "./hooks/useGoogleAnalytics";
+
+initGA();
+
+const PageTracker = () => {
+  usePageTracking();
+  return null;
+};
 
 const queryClient = new QueryClient();
 
@@ -33,6 +41,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <PageTracker />
         <ScrollProgressBar />
         <ScrollToTop />
         <Routes>
