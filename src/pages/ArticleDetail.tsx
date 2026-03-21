@@ -22,6 +22,7 @@ import {
   sanitizeHtml,
 } from "@/lib/wordpress";
 import { Calendar, Clock, User, Tag, ChevronRight, Home } from "lucide-react";
+import AdUnit from "@/components/AdUnit";
 import { Skeleton } from "@/components/ui/skeleton";
 
 
