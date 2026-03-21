@@ -197,12 +197,18 @@ const Blog = () => {
 
               {/* Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 mb-8 md:mb-12">
-                {articles.map((post) => (
-                  <ArticleCard
-                    key={post.id}
-                    post={post}
-                    onClick={() => navigate(`/${post.slug}`)}
-                  />
+                {articles.map((post, index) => (
+                  <React.Fragment key={post.id}>
+                    <ArticleCard
+                      post={post}
+                      onClick={() => navigate(`/${post.slug}`)}
+                    />
+                    {(index + 1) % 3 === 0 && index < articles.length - 1 && (
+                      <div className="col-span-1 md:col-span-2 lg:col-span-3">
+                        <AdUnit adSlot="1234567893" />
+                      </div>
+                    )}
+                  </React.Fragment>
                 ))}
               </div>
 
