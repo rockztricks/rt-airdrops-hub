@@ -194,7 +194,7 @@ const ArticleDetail = () => {
               />
 
               {/* Ad after content */}
-              <AdUnit adSlot="1234567892" className="mb-12" />
+              <AdUnit adSlot="7035608485" adFormat="auto" className="mb-12" />
 
               {/* Tags */}
               {tags.length > 0 && (
