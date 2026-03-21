@@ -176,7 +176,7 @@ const ArticleDetail = () => {
           </div>
 
           {/* Ad below title */}
-          <AdUnit adSlot="1234567891" className="mb-8" />
+          <AdUnit adSlot="1788686089" adFormat="fluid" adLayout="in-article" className="mb-8" />
 
           {/* Mobile TOC */}
           <div className="lg:hidden">
