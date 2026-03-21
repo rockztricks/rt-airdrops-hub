@@ -1,6 +1,7 @@
 import { useState, useMemo, useCallback } from "react";
 import SEO from "@/components/SEO";
 import { SearchX, Filter } from "lucide-react";
+import AdUnit from "@/components/AdUnit";
 import AirdropCardSkeleton from "@/components/skeletons/AirdropCardSkeleton";
 import {
   Select,

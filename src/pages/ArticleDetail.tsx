@@ -175,6 +175,9 @@ const ArticleDetail = () => {
             </span>
           </div>
 
+          {/* Ad below title */}
+          <AdUnit adSlot="1234567891" className="mb-8" />
+
           {/* Mobile TOC */}
           <div className="lg:hidden">
             <ArticleTableOfContents contentHtml={contentHtml} />
@@ -189,6 +192,9 @@ const ArticleDetail = () => {
                 className="article-content article-drop-cap mb-12"
                 dangerouslySetInnerHTML={{ __html: sanitizeHtml(contentHtml) }}
               />
+
+              {/* Ad after content */}
+              <AdUnit adSlot="1234567892" className="mb-12" />
 
               {/* Tags */}
               {tags.length > 0 && (
