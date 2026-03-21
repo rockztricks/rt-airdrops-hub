@@ -205,7 +205,7 @@ const Blog = () => {
                     />
                     {(index + 1) % 3 === 0 && index < articles.length - 1 && (
                       <div className="col-span-1 md:col-span-2 lg:col-span-3">
-                        <AdUnit adSlot="1234567893" />
+                        <AdUnit adSlot="9723016420" adFormat="fluid" adLayout="in-article" />
                       </div>
                     )}
                   </React.Fragment>

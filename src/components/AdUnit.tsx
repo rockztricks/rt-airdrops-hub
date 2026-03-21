@@ -2,6 +2,8 @@ import { useEffect, useRef } from "react";
 
 interface AdUnitProps {
   adSlot: string;
+  adFormat?: string;
+  adLayout?: string;
   className?: string;
 }
 
@@ -11,7 +13,7 @@ declare global {
   }
 }
 
-const AdUnit = ({ adSlot, className = "" }: AdUnitProps) => {
+const AdUnit = ({ adSlot, adFormat = "auto", adLayout, className = "" }: AdUnitProps) => {
   const adRef = useRef<HTMLModElement>(null);
   const pushed = useRef(false);
 
@@ -38,7 +40,8 @@ const AdUnit = ({ adSlot, className = "" }: AdUnitProps) => {
         style={{ display: "block" }}
         data-ad-client={clientId}
         data-ad-slot={adSlot}
-        data-ad-format="auto"
+        data-ad-format={adFormat}
+        {...(adLayout ? { "data-ad-layout": adLayout } : {})}
         data-full-width-responsive="true"
       />
     </div>

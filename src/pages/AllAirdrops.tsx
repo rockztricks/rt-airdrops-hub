@@ -1,4 +1,4 @@
-import { useState, useMemo, useCallback } from "react";
+import React, { useState, useMemo, useCallback } from "react";
 import SEO from "@/components/SEO";
 import { SearchX, Filter } from "lucide-react";
 import AdUnit from "@/components/AdUnit";
@@ -60,7 +60,7 @@ const AllAirdrops = () => {
           </p>
         </div>
 
-        <AdUnit adSlot="1234567890" className="mb-8" />
+        <AdUnit adSlot="8162522744" adFormat="auto" className="mb-8" />
 
         {/* Filters */}
         <div className="flex flex-col sm:flex-row items-center gap-3 mb-8 justify-center">
@@ -127,7 +127,14 @@ const AllAirdrops = () => {
         {!isLoading && !error && cardAirdrops.length > 0 && (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {cardAirdrops.map((a, i) => (
-              <AirdropCard key={a.id} airdrop={a} index={i} onDetails={handleDetails} />
+              <React.Fragment key={a.id}>
+                <AirdropCard airdrop={a} index={i} onDetails={handleDetails} />
+                {(i + 1) % 6 === 0 && i < cardAirdrops.length - 1 && (
+                  <div className="col-span-1 md:col-span-2 lg:col-span-3">
+                    <AdUnit adSlot="3427535960" adFormat="autorelaxed" />
+                  </div>
+                )}
+              </React.Fragment>
             ))}
           </div>
         )}
