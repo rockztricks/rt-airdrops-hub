@@ -1,6 +1,7 @@
 import { useState, useMemo, useCallback } from "react";
 import SEO from "@/components/SEO";
 import { SearchX, Filter } from "lucide-react";
+import AdUnit from "@/components/AdUnit";
 import AirdropCardSkeleton from "@/components/skeletons/AirdropCardSkeleton";
 import {
   Select,
@@ -58,6 +59,8 @@ const AllAirdrops = () => {
             Browse, filter, and discover the latest crypto airdrops.
           </p>
         </div>
+
+        <AdUnit adSlot="1234567890" className="mb-8" />
 
         {/* Filters */}
         <div className="flex flex-col sm:flex-row items-center gap-3 mb-8 justify-center">
