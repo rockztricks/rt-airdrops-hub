@@ -41,6 +41,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <PageTracker />
         <ScrollProgressBar />
         <ScrollToTop />
         <Routes>
