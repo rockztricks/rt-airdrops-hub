@@ -60,7 +60,7 @@ const AllAirdrops = () => {
           </p>
         </div>
 
-        <AdUnit adSlot="1234567890" className="mb-8" />
+        <AdUnit adSlot="8162522744" adFormat="auto" className="mb-8" />
 
         {/* Filters */}
         <div className="flex flex-col sm:flex-row items-center gap-3 mb-8 justify-center">
