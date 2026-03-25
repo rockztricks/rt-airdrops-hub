@@ -4,6 +4,7 @@ interface AdUnitProps {
   adSlot: string;
   adFormat?: string;
   adLayout?: string;
+  adLayoutKey?: string;
   className?: string;
 }
 
@@ -13,7 +14,7 @@ declare global {
   }
 }
 
-const AdUnit = ({ adSlot, adFormat = "auto", adLayout, className = "" }: AdUnitProps) => {
+const AdUnit = ({ adSlot, adFormat = "auto", adLayout, adLayoutKey, className = "" }: AdUnitProps) => {
   const adRef = useRef<HTMLModElement>(null);
   const pushed = useRef(false);
 
@@ -42,6 +43,7 @@ const AdUnit = ({ adSlot, adFormat = "auto", adLayout, className = "" }: AdUnitP
         data-ad-slot={adSlot}
         data-ad-format={adFormat}
         {...(adLayout ? { "data-ad-layout": adLayout } : {})}
+        {...(adLayoutKey ? { "data-ad-layout-key": adLayoutKey } : {})}
         data-full-width-responsive="true"
       />
     </div>
