@@ -1,0 +1,61 @@
+function stripHtml(html) {
+  return (html || '').replace(/<[^>]*>/g, '').trim();
+}
+
+module.exports = async function handler(req, res) {
+  if (req.method !== 'POST') {
+    return res.status(405).json({ status: 'error', message: 'Method not allowed' });
+  }
+
+  const webhookSecret = process.env.WEBHOOK_SECRET;
+  if (!webhookSecret || req.headers['x-webhook-secret'] !== webhookSecret) {
+    return res.status(401).json({ status: 'error', message: 'Unauthorized' });
+  }
+
+  const onesignalAppId = process.env.VITE_ONESIGNAL_APP_ID;
+  const onesignalApiKey = process.env.ONESIGNAL_REST_API_KEY;
+
+  if (!onesignalAppId || !onesignalApiKey) {
+    return res.status(500).json({ status: 'error', message: 'Missing OneSignal configuration' });
+  }
+
+  try {
+    const { title, slug, excerpt } = req.body || {};
+
+    if (!slug) {
+      return res.status(400).json({ status: 'error', message: 'Missing slug in request body' });
+    }
+
+    const cleanTitle = stripHtml(title) || 'New Post';
+    const rawExcerpt = stripHtml(excerpt);
+    const cleanExcerpt = rawExcerpt.length > 100 ? rawExcerpt.substring(0, 97) + '...' : rawExcerpt;
+
+    const notifResponse = await fetch('https://onesignal.com/api/v1/notifications', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Basic ${onesignalApiKey}`,
+      },
+      body: JSON.stringify({
+        app_id: onesignalAppId,
+        included_segments: ['All'],
+        headings: { en: cleanTitle },
+        contents: { en: cleanExcerpt || 'Check out our latest article!' },
+        url: `https://airdrops.rockztricks.com/${slug}`,
+        web_icon: 'https://airdrops.rockztricks.com/favicon.png',
+      }),
+    });
+
+    const notifResult = await notifResponse.json();
+
+    if (!notifResponse.ok) {
+      console.error('OneSignal API error:', JSON.stringify(notifResult));
+      return res.status(502).json({ status: 'error', message: 'Failed to send notification' });
+    }
+
+    return res.status(200).json({ status: 'ok', message: 'Notification sent', post: slug });
+  } catch (error) {
+    console.error(`notify-new-post error: ${error.message}`);
+    return res.status(500).json({ status: 'error', message: error.message });
+  }
+};
