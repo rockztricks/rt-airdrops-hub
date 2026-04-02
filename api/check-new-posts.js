@@ -1,12 +1,10 @@
-import type { VercelRequest, VercelResponse } from '@vercel/node';
+let lastKnownPostId = null;
 
-let lastKnownPostId: number | null = null;
-
-function stripHtml(html: string): string {
+function stripHtml(html) {
   return (html || '').replace(/<[^>]*>/g, '').trim();
 }
 
-export default async function handler(req: VercelRequest, res: VercelResponse) {
+module.exports = async function handler(req, res) {
   if (req.method !== 'GET') {
     return res.status(405).json({ status: 'error', message: 'Method not allowed' });
   }
@@ -85,9 +83,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     }
 
     return res.status(200).json({ status: 'ok', message: 'Notification sent', post: latestPost.slug });
-  } catch (error: any) {
+  } catch (error) {
     const message = error.name === 'AbortError' ? 'Request timed out' : error.message;
     console.error(`check-new-posts error: ${message}`);
     return res.status(500).json({ status: 'error', message });
   }
-}
+};
