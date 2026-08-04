@@ -1,7 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { Twitter, Send, Github, Youtube, MessageCircle } from "lucide-react";
-import rtLogo from "@/assets/rt-logo.png";
 
 const Footer = React.forwardRef<HTMLElement>((_, ref) => {
   const currentYear = new Date().getFullYear();
