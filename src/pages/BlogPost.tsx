@@ -580,6 +580,7 @@ const BlogPost = () => {
                   </a>
                   <button
                     onClick={handleCopyLink}
+                    aria-label="Copy link"
                     className="w-10 h-10 min-w-[44px] min-h-[44px] glass-card flex items-center justify-center hover:bg-white/10 hover:border-white/20 transition-all duration-200 group rounded-lg"
                   >
                     {copied ? (

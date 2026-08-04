@@ -63,7 +63,7 @@ const AirdropCard = ({ airdrop, index = 0, onDetails }: AirdropCardPropsWithInde
       aria-label={`${airdrop.name} airdrop - ${status.label}`}
     >
       {/* Featured Image */}
-      <div className="relative h-44 overflow-hidden" aria-hidden="true">
+      <div className="relative h-44 overflow-hidden">
         {/* Gradient background - always visible as base */}
         <div className="absolute inset-0 bg-gradient-to-br from-blue-600/30 via-purple-600/30 to-pink-600/30" />
         
