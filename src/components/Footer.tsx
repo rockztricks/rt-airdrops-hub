@@ -46,20 +46,22 @@ const Footer = React.forwardRef<HTMLElement>((_, ref) => {
             <p className="text-muted-foreground text-sm mb-6 max-w-sm">
               Your trusted source for verified cryptocurrency airdrops. We research, verify, and deliver the best opportunities directly to you.
             </p>
-            <div className="flex items-center gap-2 sm:gap-3" role="list" aria-label="Social media links">
+            <ul className="flex items-center gap-2 sm:gap-3 list-none" role="list" aria-label="Social media links">
               {socialLinks.map((social, index) => (
-                <a
-                  key={index}
-                  href={social.href}
-                  aria-label={`Follow us on ${social.label}`}
-                  className="w-10 h-10 min-w-[44px] min-h-[44px] glass-card flex items-center justify-center hover:bg-white/10 hover:border-purple-500/30 transition-all duration-200 group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  <social.icon className={`w-5 h-5 transition-colors ${social.color ? '' : 'text-muted-foreground group-hover:text-foreground'}`} style={social.color ? { color: social.color } : undefined} aria-hidden="true" />
-                </a>
+                <li key={index} role="listitem">
+                  <a
+                    href={social.href}
+                    aria-label={`Follow us on ${social.label}`}
+                    className="w-10 h-10 min-w-[44px] min-h-[44px] glass-card flex items-center justify-center hover:bg-white/10 hover:border-purple-500/30 transition-all duration-200 group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    <social.icon className={`w-5 h-5 transition-colors ${social.color ? '' : 'text-muted-foreground group-hover:text-foreground'}`} style={social.color ? { color: social.color } : undefined} aria-hidden="true" />
+                  </a>
+                </li>
               ))}
-            </div>
+            </ul>
+
           </div>
 
           {/* Explore Links */}
