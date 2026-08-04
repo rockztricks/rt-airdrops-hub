@@ -185,7 +185,7 @@ const AirdropTable = ({ airdrops, searchQuery, sortBy, onSort }: AirdropTablePro
                       >
                         <Bookmark className={`w-4 h-4 ${bookmarked ? 'fill-current' : ''}`} />
                       </button>
-                      <button className="p-2 text-primary hover:bg-primary/10 rounded-lg transition-colors">
+                      <button aria-label="View airdrop details" className="p-2 text-primary hover:bg-primary/10 rounded-lg transition-colors">
                         <ExternalLink className="w-4 h-4" />
                       </button>
                     </div>
