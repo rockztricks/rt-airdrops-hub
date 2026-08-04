@@ -4,7 +4,11 @@ import { Link } from "react-router-dom";
 import { useNotifications } from "@/hooks/useNotifications";
 import { useOneSignal } from "@/hooks/useOneSignal";
 
-const NotificationDropdown = () => {
+interface NotificationDropdownProps {
+  tabIndex?: number;
+}
+
+const NotificationDropdown = ({ tabIndex }: NotificationDropdownProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const { notifications, unreadCount, markAsRead, markAllAsRead, deleteNotification } = useNotifications();
@@ -77,6 +81,7 @@ const NotificationDropdown = () => {
         aria-label={`Notifications${unreadCount > 0 ? ` (${unreadCount} unread)` : ""}`}
         aria-expanded={isOpen}
         aria-haspopup="true"
+        tabIndex={tabIndex}
       >
         <Bell className="w-5 h-5 text-muted-foreground hover:text-foreground" aria-hidden="true" />
         {isSubscribed && (
@@ -96,6 +101,7 @@ const NotificationDropdown = () => {
         aria-label={`Notifications${unreadCount > 0 ? ` (${unreadCount} unread)` : ""}`}
         aria-expanded={isOpen}
         aria-haspopup="true"
+        tabIndex={tabIndex}
       >
         <Bell className="w-5 h-5" aria-hidden="true" />
         <span className="text-xs">Alerts</span>
