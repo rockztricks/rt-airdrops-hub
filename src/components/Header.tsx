@@ -277,6 +277,7 @@ const Header = () => {
           aria-modal="true"
           aria-label="Mobile navigation menu"
           aria-hidden={!isMenuOpen}
+          inert={!isMenuOpen}
         >
           {/* Header with close button */}
           <div className="flex items-center justify-between h-16 md:h-20 px-4 border-b border-white/10">
