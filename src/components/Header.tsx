@@ -280,7 +280,7 @@ const Header = () => {
         >
           {/* Header with close button */}
           <div className="flex items-center justify-between h-16 md:h-20 px-4 border-b border-white/10">
-            <Link to="/" onClick={() => setIsMenuOpen(false)} className="flex items-center gap-1" aria-label="RT Airdrops Home">
+            <Link to="/" onClick={() => setIsMenuOpen(false)} className="flex items-center gap-1" aria-label="RT Airdrops Home" tabIndex={isMenuOpen ? 0 : -1}>
               <img src={rtLogo} alt="RT Airdrops" className="h-[38px] md:h-[44px] w-auto object-contain" />
               <span className="text-[18px] md:text-[20px] font-bold text-white">Airdrops</span>
             </Link>
@@ -288,6 +288,7 @@ const Header = () => {
               className="min-w-[44px] min-h-[44px] flex items-center justify-center text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg"
               onClick={() => setIsMenuOpen(false)}
               aria-label="Close menu"
+              tabIndex={isMenuOpen ? 0 : -1}
             >
               <X className="w-6 h-6" aria-hidden="true" />
             </button>
@@ -295,35 +296,36 @@ const Header = () => {
 
           <nav className="px-4 py-6 flex flex-col" role="navigation" aria-label="Mobile navigation">
             <div className="flex flex-col gap-1">
-              {navLinks.map((link, index) => (
-                <Link
-                  key={link.name}
-                  to={link.path}
-                  className={`min-h-[48px] py-3 px-4 rounded-xl text-lg transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.98] ${
-                    isActive(link.path) 
-                      ? "text-white font-semibold" 
-                      : "text-muted-foreground active:bg-white/10"
-                  }`}
-                  onClick={(e) => {
-                    setIsMenuOpen(false);
-                    if (link.path.includes("#")) {
-                      const hash = link.path.split("#")[1];
-                      if (location.pathname === "/") {
-                        e.preventDefault();
-                        setTimeout(() => document.getElementById(hash)?.scrollIntoView({ behavior: "smooth" }), 100);
-                      } else {
-                        e.preventDefault();
-                        navigate("/" + "#" + hash);
-                        setTimeout(() => document.getElementById(hash)?.scrollIntoView({ behavior: "smooth" }), 400);
+                {navLinks.map((link, index) => (
+                  <Link
+                    key={link.name}
+                    to={link.path}
+                    className={`min-h-[48px] py-3 px-4 rounded-xl text-lg transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.98] ${
+                      isActive(link.path) 
+                        ? "text-white font-semibold" 
+                        : "text-muted-foreground active:bg-white/10"
+                    }`}
+                    onClick={(e) => {
+                      setIsMenuOpen(false);
+                      if (link.path.includes("#")) {
+                        const hash = link.path.split("#")[1];
+                        if (location.pathname === "/") {
+                          e.preventDefault();
+                          setTimeout(() => document.getElementById(hash)?.scrollIntoView({ behavior: "smooth" }), 100);
+                        } else {
+                          e.preventDefault();
+                          navigate("/" + "#" + hash);
+                          setTimeout(() => document.getElementById(hash)?.scrollIntoView({ behavior: "smooth" }), 400);
+                        }
                       }
-                    }
-                  }}
-                  aria-current={isActive(link.path) ? "page" : undefined}
-                  style={isActive(link.path) ? { backgroundColor: 'hsl(291 63% 42% / 0.3)', animationDelay: `${index * 50}ms` } : { animationDelay: `${index * 50}ms` }}
-                >
-                  {link.name}
-                </Link>
-              ))}
+                    }}
+                    aria-current={isActive(link.path) ? "page" : undefined}
+                    style={isActive(link.path) ? { backgroundColor: 'hsl(291 63% 42% / 0.3)', animationDelay: `${index * 50}ms` } : { animationDelay: `${index * 50}ms` }}
+                    tabIndex={isMenuOpen ? 0 : -1}
+                  >
+                    {link.name}
+                  </Link>
+                ))}
             </div>
               
             <div className="flex items-center justify-between py-4 px-4 mt-4 text-sm text-muted-foreground border-t border-white/10">
@@ -337,6 +339,7 @@ const Header = () => {
                 onClick={handleRefresh}
                 disabled={isRefreshing}
                 className="flex items-center gap-2 text-primary min-h-[44px] px-3 active:scale-95 transition-transform"
+                tabIndex={isMenuOpen ? 0 : -1}
               >
                 <RefreshCw className={`w-4 h-4 ${isRefreshing ? 'animate-spin' : ''}`} />
                 Refresh
@@ -349,6 +352,7 @@ const Header = () => {
                 className="min-h-[56px] py-4 glass-card flex flex-col items-center justify-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-95 transition-transform"
                 aria-label={soundEnabled ? "Mute sound" : "Enable sound"}
                 aria-pressed={soundEnabled}
+                tabIndex={isMenuOpen ? 0 : -1}
               >
                 {soundEnabled ? <Volume2 className="w-5 h-5" aria-hidden="true" /> : <VolumeX className="w-5 h-5" aria-hidden="true" />}
                 <span className="text-xs">Sound</span>
@@ -358,6 +362,7 @@ const Header = () => {
                 onClick={() => setIsMenuOpen(false)}
                 className="min-h-[56px] py-4 glass-card flex flex-col items-center justify-center gap-1.5 relative focus:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-95 transition-transform"
                 aria-label={`Bookmarks${bookmarkCount > 0 ? ` (${bookmarkCount})` : ""}`}
+                tabIndex={isMenuOpen ? 0 : -1}
               >
                 <Bookmark className="w-5 h-5" aria-hidden="true" />
                 <span className="text-xs">Saved</span>
@@ -367,11 +372,12 @@ const Header = () => {
                   </span>
                 )}
               </Link>
-              <NotificationDropdown />
+              <NotificationDropdown tabIndex={isMenuOpen ? 0 : -1} />
               <button
                 onClick={handleNativeShare}
                 className="min-h-[56px] py-4 glass-card flex flex-col items-center justify-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-95 transition-transform"
                 aria-label="Share this page"
+                tabIndex={isMenuOpen ? 0 : -1}
               >
                 <Share2 className="w-5 h-5" aria-hidden="true" />
                 <span className="text-xs">Share</span>
