@@ -2,7 +2,6 @@ import { useState, useEffect, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Menu, X, Volume2, VolumeX, Bookmark, RefreshCw, Share2, Send } from "lucide-react";
-import rtLogo from "@/assets/rt-logo.png";
 import NotificationDropdown from "./NotificationDropdown";
 import GlobalSearch from "./GlobalSearch";
 import { useBookmarks } from "@/hooks/useBookmarks";
@@ -139,7 +138,10 @@ const Header = () => {
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-1 group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg" aria-label="RT Airdrops Home">
-            <img src={rtLogo} alt="RT Airdrops" className="h-[38px] md:h-[44px] w-auto object-contain group-hover:scale-110 transition-transform duration-300" />
+            <picture>
+              <source srcSet="/rt-logo.webp" type="image/webp" />
+              <img src="/rt-logo.png" alt="RT Airdrops" width="44" height="40" className="h-[38px] md:h-[44px] w-auto object-contain group-hover:scale-110 transition-transform duration-300" />
+            </picture>
             <span className="text-[18px] md:text-[20px] font-bold text-white">Airdrops</span>
           </Link>
 
@@ -281,7 +283,10 @@ const Header = () => {
           {/* Header with close button */}
           <div className="flex items-center justify-between h-16 md:h-20 px-4 border-b border-white/10">
             <Link to="/" onClick={() => setIsMenuOpen(false)} className="flex items-center gap-1" aria-label="RT Airdrops Home" tabIndex={isMenuOpen ? 0 : -1}>
-              <img src={rtLogo} alt="RT Airdrops" className="h-[38px] md:h-[44px] w-auto object-contain" />
+              <picture>
+                <source srcSet="/rt-logo.webp" type="image/webp" />
+                <img src="/rt-logo.png" alt="RT Airdrops" width="44" height="40" className="h-[38px] md:h-[44px] w-auto object-contain" />
+              </picture>
               <span className="text-[18px] md:text-[20px] font-bold text-white">Airdrops</span>
             </Link>
             <button

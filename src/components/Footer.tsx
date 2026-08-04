@@ -1,7 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { Twitter, Send, Github, Youtube, MessageCircle } from "lucide-react";
-import rtLogo from "@/assets/rt-logo.png";
 
 const Footer = React.forwardRef<HTMLElement>((_, ref) => {
   const currentYear = new Date().getFullYear();
@@ -40,7 +39,10 @@ const Footer = React.forwardRef<HTMLElement>((_, ref) => {
           {/* Brand */}
           <div className="col-span-2 lg:col-span-2">
             <Link to="/" className="flex items-center gap-1 mb-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg" aria-label="RT Airdrops Home">
-              <img src={rtLogo} alt="RT Airdrops" className="h-[38px] md:h-[44px] w-auto object-contain" />
+              <picture>
+                <source srcSet="/rt-logo.webp" type="image/webp" />
+                <img src="/rt-logo.png" alt="RT Airdrops" width="44" height="40" className="h-[38px] md:h-[44px] w-auto object-contain" />
+              </picture>
               <span className="text-[18px] md:text-[20px] font-bold text-white">Airdrops</span>
             </Link>
             <p className="text-muted-foreground text-sm mb-6 max-w-sm">
