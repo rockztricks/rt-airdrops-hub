@@ -66,6 +66,7 @@ export default function CookieConsent() {
             <button
               onClick={() => setShow(false)}
               className="p-1 hover:bg-white/10 rounded text-muted-foreground hover:text-foreground shrink-0"
+              aria-label="Dismiss cookie notice"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -81,6 +82,7 @@ export default function CookieConsent() {
               <button
                 onClick={() => setShow(false)}
                 className="p-1 hover:bg-white/10 rounded text-muted-foreground hover:text-foreground"
+                aria-label="Dismiss cookie notice"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
