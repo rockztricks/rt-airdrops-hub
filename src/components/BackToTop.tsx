@@ -22,9 +22,8 @@ const BackToTop = () => {
       }`}
       style={{ background: "linear-gradient(135deg, hsl(var(--brand-coral)), hsl(var(--brand-purple)))" }}
       aria-label="Back to top"
-      aria-hidden={!isVisible}
     >
-      <ArrowUp className="w-5 h-5" aria-hidden="true" />
+      <ArrowUp className="w-5 h-5" />
     </button>
   );
 };
