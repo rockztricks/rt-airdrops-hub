@@ -1,5 +1,10 @@
 import { useEffect, useState } from "react";
 
+type IdleWindow = Window & {
+  requestIdleCallback?: (cb: () => void) => number;
+  cancelIdleCallback?: (id: number) => void;
+};
+
 /**
  * Returns true only after the page has fully loaded and the browser is idle.
  * Used to keep heavy animation work off the critical rendering path.
@@ -11,13 +16,12 @@ export function useDeferredIdle(): boolean {
     let cancelled = false;
     let idleId: number | undefined;
     let timeoutId: number | undefined;
+    const w = window as IdleWindow;
 
     const schedule = () => {
       if (cancelled) return;
-      if ("requestIdleCallback" in window) {
-        idleId = (window as Window & {
-          requestIdleCallback: (cb: IdleRequestCallback) => number;
-        }).requestIdleCallback(() => {
+      if (typeof w.requestIdleCallback === "function") {
+        idleId = w.requestIdleCallback(() => {
           if (!cancelled) setReady(true);
         });
       } else {
@@ -36,10 +40,8 @@ export function useDeferredIdle(): boolean {
     return () => {
       cancelled = true;
       window.removeEventListener("load", schedule);
-      if (idleId !== undefined && "cancelIdleCallback" in window) {
-        (window as Window & {
-          cancelIdleCallback: (id: number) => void;
-        }).cancelIdleCallback(idleId);
+      if (idleId !== undefined && typeof w.cancelIdleCallback === "function") {
+        w.cancelIdleCallback(idleId);
       }
       if (timeoutId !== undefined) window.clearTimeout(timeoutId);
     };
