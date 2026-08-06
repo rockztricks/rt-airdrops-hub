@@ -4,6 +4,7 @@ import {
   fetchWordPressPosts, 
   fetchWordPressPostBySlug,
   getFeaturedImage,
+  getFeaturedImageSrcSet,
   getPlainExcerpt,
   formatPostDate,
   decodeHtml,
