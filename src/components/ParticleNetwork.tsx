@@ -25,7 +25,7 @@ const ParticleNetwork: React.FC = () => {
   ];
 
   const initParticles = useCallback((width: number, height: number) => {
-    const particleCount = isMobile ? 30 : 80;
+    const particleCount = isMobile ? 24 : 80;
     const particles: Particle[] = [];
     
     for (let i = 0; i < particleCount; i++) {

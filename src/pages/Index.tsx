@@ -19,7 +19,7 @@ import { fetchWordPressPosts, type WordPressPost } from "@/lib/wordpress";
 import ArticleCardSkeleton from "@/components/skeletons/ArticleCardSkeleton";
 
 const Newsletter = lazy(() => import("@/components/Newsletter"));
-const ParticleNetwork = lazy(() => import("@/components/ParticleNetwork"));
+const ParticleNetwork = lazy(() => import("@/components/DeferredParticleNetwork"));
 
 const Index = () => {
   const { airdrops, refetch, lastUpdatedText } = useAirdrops();

@@ -30,7 +30,7 @@ import { toast } from "sonner";
 import { Skeleton } from "@/components/ui/skeleton";
 
 // Lazy load non-critical component
-const FloatingParticles = lazy(() => import("@/components/FloatingParticles"));
+const FloatingParticles = lazy(() => import("@/components/DeferredFloatingParticles"));
 
 const BlogPost = () => {
   const { slug } = useParams<{ slug: string }>();
