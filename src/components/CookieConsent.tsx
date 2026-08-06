@@ -60,7 +60,7 @@ export default function CookieConsent() {
                 className="text-muted-foreground hover:text-foreground transition-all"
                 style={{ fontSize: '13px', padding: '0 8px' }}
               >
-                Learn more
+                Privacy Policy
               </Link>
             </div>
             <button
@@ -107,7 +107,7 @@ export default function CookieConsent() {
                 className="text-muted-foreground hover:text-foreground transition-all text-center"
                 style={{ fontSize: '13px', padding: '0 8px' }}
               >
-                Learn more
+                Privacy Policy
               </Link>
             </div>
           </div>
