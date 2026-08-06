@@ -34,10 +34,15 @@ const BlogCard = ({ post, index = 0 }: BlogCardProps) => {
           {post.featuredImage.startsWith("http") ? (
             <img 
               src={post.featuredImage} 
+              srcSet={post.featuredImageSrcSet}
+              sizes="(max-width: 767px) 300px, (max-width: 1023px) 768px, 743px"
               alt=""
-              loading="lazy"
+              width={743}
+              height={372}
+              loading={index < 3 ? "eager" : "lazy"}
               className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
             />
+
           ) : (
             <div className="absolute inset-0 bg-gradient-to-br from-blue-600/30 via-purple-600/30 to-pink-600/30 flex items-center justify-center text-6xl transition-transform duration-500 group-hover:scale-110" aria-hidden="true">
               {post.featuredImage}
