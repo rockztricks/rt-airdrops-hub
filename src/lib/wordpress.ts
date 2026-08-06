@@ -27,6 +27,11 @@ export interface WordPressPost {
     'wp:featuredmedia'?: Array<{
       source_url: string;
       alt_text: string;
+      media_details?: {
+        sizes?: {
+          [key: string]: { source_url: string; width?: number; height?: number } | undefined;
+        };
+      };
     }>;
     'wp:term'?: Array<Array<{
       id: number;
