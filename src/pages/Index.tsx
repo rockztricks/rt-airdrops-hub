@@ -125,11 +125,12 @@ const Index = () => {
               <p className="text-center text-muted-foreground text-sm">Failed to load articles.</p>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {articles.slice(0, 6).map(post => (
+                {articles.slice(0, 6).map((post, index) => (
                   <Link key={post.id} to={`/${post.slug}`}>
-                    <ArticleCard post={post} />
+                    <ArticleCard post={post} index={index} />
                   </Link>
                 ))}
+
               </div>
             )}
 

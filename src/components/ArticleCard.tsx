@@ -1,6 +1,7 @@
 import { 
   type WordPressPost, 
   getFeaturedImage, 
+  getFeaturedImageSrcSet,
   getCategories, 
   formatPostDate, 
   getPlainExcerpt,
@@ -10,10 +11,12 @@ import {
 interface ArticleCardProps {
   post: WordPressPost;
   onClick?: () => void;
+  index?: number;
 }
 
-const ArticleCard = ({ post, onClick }: ArticleCardProps) => {
+const ArticleCard = ({ post, onClick, index = 0 }: ArticleCardProps) => {
   const image = getFeaturedImage(post);
+  const srcSet = getFeaturedImageSrcSet(post);
   const categories = getCategories(post);
   const date = formatPostDate(post.date);
   const excerpt = getPlainExcerpt(post.excerpt.rendered);
@@ -32,10 +35,15 @@ const ArticleCard = ({ post, onClick }: ArticleCardProps) => {
       <div className="relative aspect-video overflow-hidden">
         <img
           src={image}
+          srcSet={srcSet}
+          sizes="(max-width: 767px) 300px, (max-width: 1023px) 768px, 743px"
           alt={title}
-          loading="lazy"
+          width={743}
+          height={372}
+          loading={index < 3 ? "eager" : "lazy"}
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
+
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
 
         {/* Category Badge */}

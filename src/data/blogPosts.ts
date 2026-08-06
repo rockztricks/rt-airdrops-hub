@@ -10,6 +10,7 @@ export interface BlogPost {
   categorySlug: string;
   tags: string[];
   featuredImage: string;
+  featuredImageSrcSet?: string;
   views: string;
   readTime: string;
   content: string;
