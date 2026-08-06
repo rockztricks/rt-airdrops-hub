@@ -10,7 +10,7 @@ import { Search, ArrowLeft, Loader2 } from "lucide-react";
 import ArticleCardSkeleton from "@/components/skeletons/ArticleCardSkeleton";
 import AdUnit from "@/components/AdUnit";
 
-const FloatingParticles = lazy(() => import("@/components/FloatingParticles"));
+const FloatingParticles = lazy(() => import("@/components/DeferredFloatingParticles"));
 
 const ITEMS_PER_PAGE = 12;
 

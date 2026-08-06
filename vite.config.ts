@@ -82,7 +82,9 @@ export default defineConfig(({ mode }) => ({
     rollupOptions: {
       output: {
         manualChunks: {
-          vendor: ["react", "react-dom"],
+          "react-vendor": ["react", "react-dom"],
+          router: ["react-router-dom"],
+          "ui-vendor": ["lucide-react"],
         },
       },
     },

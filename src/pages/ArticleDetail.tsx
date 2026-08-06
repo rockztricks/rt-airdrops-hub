@@ -26,7 +26,7 @@ import AdUnit from "@/components/AdUnit";
 import { Skeleton } from "@/components/ui/skeleton";
 
 
-const FloatingParticles = lazy(() => import("@/components/FloatingParticles"));
+const FloatingParticles = lazy(() => import("@/components/DeferredFloatingParticles"));
 
 const ArticleDetail = () => {
   const { slug } = useParams<{ slug: string }>();
