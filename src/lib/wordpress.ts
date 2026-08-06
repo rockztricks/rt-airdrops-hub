@@ -197,6 +197,7 @@ function transformWPPostToLegacy(post: WordPressPost) {
     categorySlug: categories[0]?.slug || 'uncategorized',
     tags: tags.map((t: { name: string }) => t.name),
     featuredImage: getFeaturedImage(post),
+    featuredImageSrcSet: getFeaturedImageSrcSet(post),
     views: `${Math.floor(Math.random() * 20) + 1}K`,
     readTime: `${minutes} min`,
     content: content,
