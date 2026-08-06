@@ -109,12 +109,36 @@ export async function fetchWordPressPostBySlug(
   return posts[0];
 }
 
-// Helper function to extract featured image
-export function getFeaturedImage(post: WordPressPost): string {
-  return (
-    post._embedded?.['wp:featuredmedia']?.[0]?.source_url ||
-    '/placeholder.svg'
-  );
+// Helper function to extract featured image (prefers medium_large to avoid
+// downloading full-resolution images for small card/hero renders)
+export function getFeaturedImage(
+  post: WordPressPost,
+  size: 'medium' | 'medium_large' | 'full' = 'medium_large'
+): string {
+  const media = post._embedded?.['wp:featuredmedia']?.[0];
+  const sizes = media?.media_details?.sizes;
+  if (size !== 'full') {
+    const preferred = sizes?.[size]?.source_url;
+    if (preferred) return preferred;
+  }
+  return media?.source_url || '/placeholder.svg';
+}
+
+// Build a responsive srcset from the WordPress generated image sizes
+export function getFeaturedImageSrcSet(post: WordPressPost): string | undefined {
+  const media = post._embedded?.['wp:featuredmedia']?.[0];
+  const sizes = media?.media_details?.sizes;
+  const entries: string[] = [];
+
+  const medium = sizes?.medium?.source_url;
+  const mediumLarge = sizes?.medium_large?.source_url;
+  const full = media?.source_url;
+
+  if (medium) entries.push(`${medium} 300w`);
+  if (mediumLarge) entries.push(`${mediumLarge} 768w`);
+  if (full) entries.push(`${full} ${sizes?.full?.width || 1200}w`);
+
+  return entries.length > 1 ? entries.join(', ') : undefined;
 }
 
 // Helper function to get categories
