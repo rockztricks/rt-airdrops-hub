@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Calendar, Clock, Eye, Bookmark } from "lucide-react";
-import { useState } from "react";
+import { memo, useState } from "react";
 import { BlogPost } from "@/data/blogPosts";
 
 interface BlogCardProps {
@@ -115,4 +115,4 @@ const BlogCard = ({ post, index = 0 }: BlogCardProps) => {
   );
 };
 
-export default BlogCard;
+export default memo(BlogCard);

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, lazy, Suspense } from "react";
+import React, { useState, useEffect, useCallback, useRef, lazy, Suspense } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -9,6 +9,7 @@ import { fetchWordPressPosts, type WordPressPost } from "@/lib/wordpress";
 import { Search, ArrowLeft, Loader2 } from "lucide-react";
 import ArticleCardSkeleton from "@/components/skeletons/ArticleCardSkeleton";
 import AdUnit from "@/components/AdUnit";
+import { useProgressiveList } from "@/hooks/useProgressiveList";
 
 const FloatingParticles = lazy(() => import("@/components/DeferredFloatingParticles"));
 
@@ -26,6 +27,10 @@ const Blog = () => {
   const [searchInput, setSearchInput] = useState("");
   const [categories, setCategories] = useState<{ id: number; name: string; slug: string }[]>([]);
   const [selectedCategory, setSelectedCategory] = useState("");
+
+  const abortRef = useRef<AbortController | null>(null);
+
+  useEffect(() => () => abortRef.current?.abort(), []);
 
   const fetchArticles = useCallback(async (pageNum: number) => {
     try {
@@ -49,7 +54,8 @@ const Blog = () => {
 
   // Fetch categories once
   useEffect(() => {
-    fetch("/api/wordpress?per_page=1&page=1")
+    const controller = new AbortController();
+    fetch("/api/wordpress?per_page=1&page=1", { signal: controller.signal })
       .then(res => res.json())
       .then(data => {
         const cats = new Map<number, { id: number; name: string; slug: string }>();
@@ -59,7 +65,7 @@ const Blog = () => {
           });
         });
         // Fetch more to get better category coverage
-        fetch("/api/wordpress?per_page=50&page=1")
+        fetch("/api/wordpress?per_page=50&page=1", { signal: controller.signal })
           .then(r => r.json())
           .then(d => {
             d.posts?.forEach((p: WordPressPost) => {
@@ -72,6 +78,7 @@ const Blog = () => {
           .catch(() => setCategories(Array.from(cats.values())));
       })
       .catch(() => {});
+    return () => controller.abort();
   }, []);
 
   // Fetch on filter/search change
@@ -79,10 +86,12 @@ const Blog = () => {
     fetchArticles(1);
   }, [fetchArticles]);
 
-  const handleSearch = (e: React.FormEvent) => {
+  const { visibleItems: visibleArticles, sentinelRef, hasMore, loadMore } = useProgressiveList(articles);
+
+  const handleSearch = useCallback((e: React.FormEvent) => {
     e.preventDefault();
     setSearchQuery(searchInput);
-  };
+  }, [searchInput]);
 
   return (
     <div className="min-h-screen bg-background relative">
@@ -197,7 +206,7 @@ const Blog = () => {
 
               {/* Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 mb-8 md:mb-12">
-                {articles.map((post, index) => (
+                {visibleArticles.map((post, index) => (
                   <React.Fragment key={post.id}>
                     <ArticleCard
                       post={post}
@@ -205,7 +214,7 @@ const Blog = () => {
                       onClick={() => navigate(`/${post.slug}`)}
                     />
 
-                    {(index + 1) % 3 === 0 && index < articles.length - 1 && (
+                    {(index + 1) % 3 === 0 && index < visibleArticles.length - 1 && (
                       <div className="col-span-1 md:col-span-2 lg:col-span-3">
                         <AdUnit adSlot="9723016420" adFormat="fluid" adLayoutKey="-fb+5w+4e-db+86" />
                       </div>
@@ -213,6 +222,14 @@ const Blog = () => {
                   </React.Fragment>
                 ))}
               </div>
+
+              {hasMore && (
+                <div ref={sentinelRef} className="flex justify-center mb-8 md:mb-12">
+                  <button onClick={loadMore} className="px-6 py-3 min-h-[44px] glass-card hover:bg-white/10 transition-colors text-sm font-medium">
+                    Load More
+                  </button>
+                </div>
+              )}
 
               {/* Pagination */}
               {totalPages > 1 && (

@@ -1,5 +1,5 @@
 import { Star, Bookmark, Clock, Users, Gift, ExternalLink, Flame, Zap, Timer, Sparkles, Loader2 } from "lucide-react";
-import { useState } from "react";
+import { memo, useState } from "react";
 import { useBookmarks } from "@/hooks/useBookmarks";
 
 export interface Airdrop {
@@ -214,4 +214,4 @@ const AirdropCard = ({ airdrop, index = 0, onDetails }: AirdropCardPropsWithInde
   );
 };
 
-export default AirdropCard;
+export default memo(AirdropCard);

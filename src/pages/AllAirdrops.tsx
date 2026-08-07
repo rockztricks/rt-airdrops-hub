@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useCallback } from "react";
+import { useProgressiveList } from "@/hooks/useProgressiveList";
 import SEO from "@/components/SEO";
 import { SearchX, Filter } from "lucide-react";
 import AdUnit from "@/components/AdUnit";
@@ -35,6 +36,7 @@ const AllAirdrops = () => {
   }, [airdrops, status, category]);
 
   const cardAirdrops = useMemo(() => filtered.map(toCardAirdrop), [filtered]);
+  const { visibleItems: visibleAirdrops, sentinelRef, hasMore, loadMore } = useProgressiveList(cardAirdrops);
 
   const handleDetails = useCallback((card: Airdrop) => {
     const original = airdrops.find(a => a.id === card.id);
@@ -126,16 +128,24 @@ const AllAirdrops = () => {
         {/* Grid — same card component as homepage */}
         {!isLoading && !error && cardAirdrops.length > 0 && (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {cardAirdrops.map((a, i) => (
+            {visibleAirdrops.map((a, i) => (
               <React.Fragment key={a.id}>
                 <AirdropCard airdrop={a} index={i} onDetails={handleDetails} />
-                {(i + 1) % 6 === 0 && i < cardAirdrops.length - 1 && (
+                {(i + 1) % 6 === 0 && i < visibleAirdrops.length - 1 && (
                   <div className="col-span-1 md:col-span-2 lg:col-span-3">
                     <AdUnit adSlot="3427535960" adFormat="autorelaxed" />
                   </div>
                 )}
               </React.Fragment>
             ))}
+          </div>
+        )}
+
+        {!isLoading && !error && hasMore && (
+          <div ref={sentinelRef} className="flex justify-center mt-8">
+            <button onClick={loadMore} className="px-6 py-3 min-h-[44px] glass-card hover:bg-white/10 transition-colors text-sm font-medium">
+              Load More
+            </button>
           </div>
         )}
       </main>

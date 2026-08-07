@@ -743,3 +743,14 @@
     @apply min-h-[44px] min-w-[44px];
   }
 }
+
+/* Static article card styles (moved out of inline style objects) */
+.article-badge[data-variant="airdrop"] {
+  background-color: hsl(0 79% 59% / 0.9);
+}
+.article-badge[data-variant="default"] {
+  background-color: hsl(291 63% 42% / 0.9);
+}
+.article-read-more {
+  background: linear-gradient(to right, hsl(0 79% 59%), hsl(291 63% 42%));
+}
