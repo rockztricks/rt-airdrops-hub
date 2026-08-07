@@ -36,6 +36,7 @@ const AllAirdrops = () => {
   }, [airdrops, status, category]);
 
   const cardAirdrops = useMemo(() => filtered.map(toCardAirdrop), [filtered]);
+  const { visibleItems: visibleAirdrops, sentinelRef, hasMore, loadMore } = useProgressiveList(cardAirdrops);
 
   const handleDetails = useCallback((card: Airdrop) => {
     const original = airdrops.find(a => a.id === card.id);
@@ -137,6 +138,14 @@ const AllAirdrops = () => {
                 )}
               </React.Fragment>
             ))}
+          </div>
+        )}
+
+        {!isLoading && !error && hasMore && (
+          <div ref={sentinelRef} className="flex justify-center mt-8">
+            <button onClick={loadMore} className="px-6 py-3 min-h-[44px] glass-card hover:bg-white/10 transition-colors text-sm font-medium">
+              Load More
+            </button>
           </div>
         )}
       </main>
