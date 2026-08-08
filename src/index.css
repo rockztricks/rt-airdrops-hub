@@ -119,41 +119,6 @@
     background-clip: text;
   }
 
-  .hero-stat-card {
-    background: linear-gradient(90deg, #E8474C, #9B27AF);
-  }
-
-  .hero-stat-value {
-    background: linear-gradient(90deg, #E8474C, #9B27AF);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .hero-outline-btn {
-    position: relative;
-    background: transparent;
-    z-index: 0;
-  }
-  .hero-outline-btn::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    padding: 1px;
-    border-radius: 9999px;
-    background: linear-gradient(90deg, #E8474C, #9B27AF);
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-  }
-  .hero-outline-btn:hover {
-    background: rgba(232, 71, 76, 0.08);
-  }
-
-  .gradient-border {
-    @apply relative before:absolute before:inset-0 before:rounded-xl before:p-[1px] before:bg-gradient-to-r before:from-blue-500 before:via-purple-500 before:to-pink-500 before:-z-10;
-  }
-
   .glow-button {
     @apply relative overflow-hidden text-white font-semibold rounded-lg px-6 py-3 transition-all duration-300;
     background: linear-gradient(to right, hsl(var(--brand-coral)), hsl(var(--brand-purple)));
@@ -196,10 +161,6 @@
       box-shadow: none;
     }
     
-    .btn-premium:hover {
-      transform: none;
-      filter: none;
-    }
   }
 
   .status-badge {
@@ -251,43 +212,11 @@
       0 20px 40px -20px hsl(0 0% 0% / 0.4);
   }
 
-  /* Button with premium effects */
-  .btn-premium {
-    @apply relative overflow-hidden transition-all duration-300;
-  }
-
-  .btn-premium:hover {
-    transform: scale(1.05);
-    filter: brightness(1.1);
-  }
-
-  .btn-premium:active {
-    transform: scale(0.95);
-    filter: brightness(0.9);
-  }
-
-  /* Dropdown/Modal animations */
-  .dropdown-enter {
-    animation: dropdown-in 0.2s ease-out;
-  }
-
-  .modal-backdrop {
-    @apply backdrop-blur-sm bg-black/50;
-  }
 }
 
 @layer utilities {
   .animate-float {
     animation: float 6s ease-in-out infinite;
-  }
-
-  .animate-pulse-glow {
-    animation: pulse-glow 2s ease-in-out infinite;
-  }
-
-  .animate-gradient {
-    background-size: 200% 200%;
-    animation: gradient-shift 8s ease infinite;
   }
 
   .animate-float-up {
@@ -319,7 +248,6 @@
   .animation-delay-200 { animation-delay: 200ms; }
   .animation-delay-300 { animation-delay: 300ms; }
   .animation-delay-400 { animation-delay: 400ms; }
-  .animation-delay-500 { animation-delay: 500ms; }
   .animation-delay-1000 { animation-delay: 1000ms; }
   .animation-delay-2000 { animation-delay: 2000ms; }
   .animation-delay-3000 { animation-delay: 3000ms; }
@@ -345,17 +273,6 @@
 @keyframes float {
   0%, 100% { transform: translateY(0px); }
   50% { transform: translateY(-20px); }
-}
-
-@keyframes pulse-glow {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.6; }
-}
-
-@keyframes gradient-shift {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
 }
 
 @keyframes float-up {
@@ -423,17 +340,6 @@
   100% { transform: scale(1); }
 }
 
-@keyframes dropdown-in {
-  0% {
-    opacity: 0;
-    transform: translateY(-8px) scale(0.95);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
 @keyframes slide-up {
   0% {
     opacity: 0;
@@ -491,36 +397,6 @@
 
 .animate-success-check {
   animation: success-check 0.5s ease-out forwards;
-}
-
-/* Pull-to-refresh indicator */
-@keyframes pull-indicator {
-  0%, 100% {
-    transform: translateY(0) rotate(0deg);
-  }
-  50% {
-    transform: translateY(4px) rotate(180deg);
-  }
-}
-
-.animate-pull-indicator {
-  animation: pull-indicator 1s ease-in-out infinite;
-}
-
-/* Slide in from right animation */
-@keyframes slide-in-from-right {
-  0% {
-    transform: translateX(100%);
-    opacity: 0;
-  }
-  100% {
-    transform: translateX(0);
-    opacity: 1;
-  }
-}
-
-.animate-slide-in-right {
-  animation: slide-in-from-right 0.3s ease-out forwards;
 }
 
 /* WordPress Article Content Styles */
@@ -730,18 +606,6 @@
   max-width: 100%;
   border-radius: 0.75rem;
   margin: 2rem 0;
-}
-
-/* Mobile touch feedback */
-@media (hover: none) and (pointer: coarse) {
-  .touch-feedback {
-    @apply active:bg-white/10 active:scale-[0.98] transition-all duration-150;
-  }
-  
-  /* Larger touch targets on mobile */
-  .touch-target {
-    @apply min-h-[44px] min-w-[44px];
-  }
 }
 
 /* Static article card styles (moved out of inline style objects) */
