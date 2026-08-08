@@ -149,10 +149,6 @@
       box-shadow: none;
     }
     
-    .nav-link:hover::after {
-      @apply w-0;
-    }
-    
     .card-premium:hover::before {
       @apply opacity-0;
     }
@@ -177,18 +173,6 @@
 
   .status-ended {
     @apply bg-gray-500/20 text-gray-400 border border-gray-500/30;
-  }
-
-  .nav-link {
-    @apply text-muted-foreground hover:text-foreground transition-colors duration-200 relative;
-  }
-
-  .nav-link::after {
-    @apply content-[''] absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-500 to-purple-500 transition-all duration-300;
-  }
-
-  .nav-link:hover::after {
-    @apply w-full;
   }
 
   /* Premium card with glow effect */
