@@ -80,12 +80,24 @@ export default defineConfig(({ mode }) => ({
   build: {
     cssCodeSplit: true,
     cssMinify: true,
+    minify: "terser",
+    terserOptions: {
+      compress: {
+        drop_console: true,
+        drop_debugger: true,
+      },
+    },
     rollupOptions: {
       output: {
-        manualChunks: {
-          "react-vendor": ["react", "react-dom"],
-          router: ["react-router-dom"],
-          "ui-vendor": ["lucide-react"],
+        manualChunks(id) {
+          if (id.includes("node_modules")) {
+            if (id.includes("onesignal")) return "onesignal";
+            if (id.includes("react-router")) return "router";
+            if (id.includes("lucide")) return "icons";
+            if (id.includes("recharts") || id.includes("d3")) return "charts";
+            if (id.includes("/react/") || id.includes("react-dom")) return "react-vendor";
+            return "vendor";
+          }
         },
       },
     },

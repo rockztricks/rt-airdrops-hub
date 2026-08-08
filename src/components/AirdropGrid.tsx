@@ -1,5 +1,4 @@
 import { useState, useMemo, useEffect, useRef, useCallback } from "react";
-import { useProgressiveList } from "@/hooks/useProgressiveList";
 import AirdropCard, { Airdrop } from "./AirdropCard";
 import { ChevronLeft, ChevronRight, RefreshCw, CheckCircle } from "lucide-react";
 import { useAirdrops } from "@/hooks/useAirdrops";
@@ -155,8 +154,6 @@ const AirdropGrid = ({ category, externalAirdrops, searchQuery, onDetails }: Air
     return filteredAirdrops.slice(start, start + ITEMS_PER_PAGE);
   }, [filteredAirdrops, currentPage]);
 
-  const { visibleItems: visibleAirdrops, sentinelRef, hasMore, loadMore } = useProgressiveList(paginatedAirdrops);
-
   const goToPage = (page: number) => {
     if (page >= 1 && page <= totalPages) {
       setCurrentPage(page);
@@ -243,17 +240,10 @@ const AirdropGrid = ({ category, externalAirdrops, searchQuery, onDetails }: Air
         ) : (
           <>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 mb-8 md:mb-12">
-              {visibleAirdrops.map((airdrop, index) => (
+              {paginatedAirdrops.map((airdrop, index) => (
                 <AirdropCard key={airdrop.id} airdrop={airdrop} index={index} onDetails={onDetails} />
               ))}
             </div>
-            {hasMore && (
-              <div ref={sentinelRef} className="flex justify-center mb-8 md:mb-12">
-                <button onClick={loadMore} className="px-6 py-3 min-h-[44px] glass-card hover:bg-white/10 transition-colors text-sm font-medium">
-                  Load More
-                </button>
-              </div>
-            )}
             <PaginationControls />
           </>
         )}
@@ -369,18 +359,10 @@ const AirdropGrid = ({ category, externalAirdrops, searchQuery, onDetails }: Air
               <>
                 {/* Grid with staggered animation */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 mb-8 md:mb-12">
-                  {visibleAirdrops.map((airdrop, index) => (
+                  {paginatedAirdrops.map((airdrop, index) => (
                     <AirdropCard key={airdrop.id} airdrop={airdrop} index={index} onDetails={onDetails} />
                   ))}
                 </div>
-
-                {hasMore && (
-                  <div ref={sentinelRef} className="flex justify-center mb-8 md:mb-12">
-                    <button onClick={loadMore} className="px-6 py-3 min-h-[44px] glass-card hover:bg-white/10 transition-colors text-sm font-medium">
-                      Load More
-                    </button>
-                  </div>
-                )}
 
                 {/* Pagination */}
                 <PaginationControls />

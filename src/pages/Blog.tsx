@@ -9,7 +9,6 @@ import { fetchWordPressPosts, type WordPressPost } from "@/lib/wordpress";
 import { Search, ArrowLeft, Loader2 } from "lucide-react";
 import ArticleCardSkeleton from "@/components/skeletons/ArticleCardSkeleton";
 import AdUnit from "@/components/AdUnit";
-import { useProgressiveList } from "@/hooks/useProgressiveList";
 
 const FloatingParticles = lazy(() => import("@/components/DeferredFloatingParticles"));
 
@@ -85,8 +84,6 @@ const Blog = () => {
   useEffect(() => {
     fetchArticles(1);
   }, [fetchArticles]);
-
-  const { visibleItems: visibleArticles, sentinelRef, hasMore, loadMore } = useProgressiveList(articles);
 
   const handleSearch = useCallback((e: React.FormEvent) => {
     e.preventDefault();
@@ -206,7 +203,7 @@ const Blog = () => {
 
               {/* Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 mb-8 md:mb-12">
-                {visibleArticles.map((post, index) => (
+                {articles.map((post, index) => (
                   <React.Fragment key={post.id}>
                     <ArticleCard
                       post={post}
@@ -214,7 +211,7 @@ const Blog = () => {
                       onClick={() => navigate(`/${post.slug}`)}
                     />
 
-                    {(index + 1) % 3 === 0 && index < visibleArticles.length - 1 && (
+                    {(index + 1) % 3 === 0 && index < articles.length - 1 && (
                       <div className="col-span-1 md:col-span-2 lg:col-span-3">
                         <AdUnit adSlot="9723016420" adFormat="fluid" adLayoutKey="-fb+5w+4e-db+86" />
                       </div>
@@ -222,14 +219,6 @@ const Blog = () => {
                   </React.Fragment>
                 ))}
               </div>
-
-              {hasMore && (
-                <div ref={sentinelRef} className="flex justify-center mb-8 md:mb-12">
-                  <button onClick={loadMore} className="px-6 py-3 min-h-[44px] glass-card hover:bg-white/10 transition-colors text-sm font-medium">
-                    Load More
-                  </button>
-                </div>
-              )}
 
               {/* Pagination */}
               {totalPages > 1 && (
