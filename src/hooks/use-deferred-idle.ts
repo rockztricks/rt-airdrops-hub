@@ -6,8 +6,8 @@ type IdleWindow = Window & {
 };
 
 /**
- * Returns true only after the page has fully loaded and the browser is idle.
- * Used to keep heavy animation work off the critical rendering path.
+ * Returns true only after LCP has been reported, the page has fully loaded,
+ * and the browser is idle. Keeps heavy animation work off the critical path.
  */
 export function useDeferredIdle(): boolean {
   const [ready, setReady] = useState(false);
@@ -16,6 +16,8 @@ export function useDeferredIdle(): boolean {
     let cancelled = false;
     let idleId: number | undefined;
     let timeoutId: number | undefined;
+    let lcpTimeoutId: number | undefined;
+    let observer: PerformanceObserver | undefined;
     const w = window as IdleWindow;
 
     const schedule = () => {
@@ -31,10 +33,33 @@ export function useDeferredIdle(): boolean {
       }
     };
 
-    if (document.readyState === "complete") {
-      schedule();
+    const afterLoad = () => {
+      if (cancelled) return;
+      if (document.readyState === "complete") schedule();
+      else window.addEventListener("load", schedule, { once: true });
+    };
+
+    // Wait for LCP before doing anything, so particles never compete with it.
+    let lcpDone = false;
+    const onLcp = () => {
+      if (lcpDone || cancelled) return;
+      lcpDone = true;
+      observer?.disconnect();
+      if (lcpTimeoutId !== undefined) window.clearTimeout(lcpTimeoutId);
+      afterLoad();
+    };
+
+    if (typeof PerformanceObserver === "function") {
+      try {
+        observer = new PerformanceObserver(() => onLcp());
+        observer.observe({ type: "largest-contentful-paint", buffered: true });
+        // Safety net: LCP entries stop after user interaction, so cap the wait.
+        lcpTimeoutId = window.setTimeout(onLcp, 4000);
+      } catch {
+        afterLoad();
+      }
     } else {
-      window.addEventListener("load", schedule, { once: true });
+      afterLoad();
     }
 
     return () => {
@@ -44,6 +69,8 @@ export function useDeferredIdle(): boolean {
         w.cancelIdleCallback(idleId);
       }
       if (timeoutId !== undefined) window.clearTimeout(timeoutId);
+      if (lcpTimeoutId !== undefined) window.clearTimeout(lcpTimeoutId);
+      observer?.disconnect();
     };
   }, []);
 
