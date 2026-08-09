@@ -140,7 +140,7 @@ const Header = () => {
           <Link to="/" className="flex items-center gap-1 group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg" aria-label="RT Airdrops Home">
             <picture>
               <source srcSet="/rt-logo.webp" type="image/webp" />
-              <img src="/rt-logo.png" alt="RT Airdrops" width="44" height="40" className="h-[38px] md:h-[44px] w-auto object-contain group-hover:scale-110 transition-transform duration-300" />
+              <img src="/rt-logo.png" alt="RT Airdrops" width="44" height="40" fetchPriority="high" className="h-[38px] md:h-[44px] w-auto object-contain group-hover:scale-110 transition-transform duration-300" />
             </picture>
             <span className="text-[18px] md:text-[20px] font-bold text-white">Airdrops</span>
           </Link>
