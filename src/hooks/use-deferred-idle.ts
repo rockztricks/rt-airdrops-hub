@@ -69,6 +69,8 @@ export function useDeferredIdle(): boolean {
         w.cancelIdleCallback(idleId);
       }
       if (timeoutId !== undefined) window.clearTimeout(timeoutId);
+      if (lcpTimeoutId !== undefined) window.clearTimeout(lcpTimeoutId);
+      observer?.disconnect();
     };
   }, []);
 
