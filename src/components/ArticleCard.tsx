@@ -12,10 +12,11 @@ import {
 interface ArticleCardProps {
   post: WordPressPost;
   onClick?: () => void;
+  onMouseEnter?: () => void;
   index?: number;
 }
 
-const ArticleCard = ({ post, onClick, index = 0 }: ArticleCardProps) => {
+const ArticleCard = ({ post, onClick, onMouseEnter, index = 0 }: ArticleCardProps) => {
   const image = getFeaturedImage(post);
   const srcSet = getFeaturedImageSrcSet(post);
   const categories = getCategories(post);
@@ -30,6 +31,8 @@ const ArticleCard = ({ post, onClick, index = 0 }: ArticleCardProps) => {
   return (
     <article
       onClick={onClick}
+      onMouseEnter={onMouseEnter}
+      onFocus={onMouseEnter}
       className="group relative flex flex-col overflow-hidden rounded-xl border border-white/10 bg-white/5 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_30px_-5px_rgba(232,71,76,0.15),0_8px_30px_-5px_rgba(155,39,175,0.15)] hover:border-white/20 cursor-pointer"
     >
       {/* Featured Image */}

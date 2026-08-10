@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 import ArticleCard from "@/components/ArticleCard";
 import SEO from "@/components/SEO";
 import BackToTop from "@/components/BackToTop";
-import { fetchWordPressPosts, type WordPressPost } from "@/lib/wordpress";
+import { fetchWordPressPosts, prefetchWordPressPostBySlug, type WordPressPost } from "@/lib/wordpress";
 import { Search, ArrowLeft, Loader2 } from "lucide-react";
 import ArticleCardSkeleton from "@/components/skeletons/ArticleCardSkeleton";
 import AdUnit from "@/components/AdUnit";
@@ -209,6 +209,7 @@ const Blog = () => {
                       post={post}
                       index={index}
                       onClick={() => navigate(`/${post.slug}`)}
+                      onMouseEnter={() => prefetchWordPressPostBySlug(post.slug)}
                     />
 
                     {(index + 1) % 3 === 0 && index < articles.length - 1 && (
