@@ -91,9 +91,11 @@ export async function fetchWordPressPosts(
   };
 }
 
-export async function fetchWordPressPostBySlug(
-  slug: string
-): Promise<WordPressPost> {
+// In-memory cache of in-flight / resolved single-post requests so that a
+// hover-prefetch on the blog list makes the detail page render instantly.
+const postBySlugCache = new Map<string, Promise<WordPressPost>>();
+
+async function requestPostBySlug(slug: string): Promise<WordPressPost> {
   const response = await fetchWithTimeout(
     `${WP_API_URL}/posts?slug=${encodeURIComponent(slug)}&_embed=true`
   );
@@ -107,6 +109,24 @@ export async function fetchWordPressPostBySlug(
     throw new Error('Post not found');
   }
   return posts[0];
+}
+
+export async function fetchWordPressPostBySlug(
+  slug: string
+): Promise<WordPressPost> {
+  const cached = postBySlugCache.get(slug);
+  if (cached) return cached;
+
+  const promise = requestPostBySlug(slug);
+  postBySlugCache.set(slug, promise);
+  promise.catch(() => postBySlugCache.delete(slug));
+  return promise;
+}
+
+// Warm the cache (used on blog card hover) — errors are intentionally ignored.
+export function prefetchWordPressPostBySlug(slug: string): void {
+  if (!slug || postBySlugCache.has(slug)) return;
+  void fetchWordPressPostBySlug(slug).catch(() => {});
 }
 
 // Helper function to extract featured image (prefers medium_large to avoid
