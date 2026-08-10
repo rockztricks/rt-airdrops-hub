@@ -76,19 +76,28 @@ const ArticleDetail = () => {
         <SEO title="Loading..." description="Loading article..." />
         <Suspense fallback={null}><FloatingParticles /></Suspense>
         <Header />
-        <main className="pt-24 pb-20 relative z-10">
+        <main className="pt-24 pb-20 relative z-10" aria-busy="true">
           <div className="container mx-auto px-4 max-w-4xl space-y-6">
-            <Skeleton className="h-4 w-48 rounded bg-white/5" />
-            <Skeleton className="h-64 md:h-96 w-full rounded-xl bg-white/5" />
+            <Skeleton className="skeleton-block h-4 w-48 rounded" />
+            {/* Featured image area */}
+            <Skeleton className="skeleton-block h-64 md:h-96 w-full rounded-xl" />
             <div className="flex gap-2">
-              <Skeleton className="h-6 w-20 rounded-full bg-white/5" />
-              <Skeleton className="h-6 w-20 rounded-full bg-white/5" />
+              <Skeleton className="skeleton-block h-6 w-20 rounded-full" />
+              <Skeleton className="skeleton-block h-6 w-20 rounded-full" />
             </div>
-            <Skeleton className="h-10 w-full rounded bg-white/5" />
-            <Skeleton className="h-5 w-2/3 rounded bg-white/5" />
+            {/* Title lines */}
+            <div className="space-y-3">
+              <Skeleton className="skeleton-block h-10 w-full rounded" />
+              <Skeleton className="skeleton-block h-10 w-11/12 rounded" />
+              <Skeleton className="skeleton-block h-10 w-2/3 rounded" />
+            </div>
+            {/* Content lines */}
             <div className="space-y-3 mt-8">
               {[...Array(8)].map((_, i) => (
-                <Skeleton key={i} className="h-4 w-full rounded bg-white/5" />
+                <Skeleton
+                  key={i}
+                  className={`skeleton-block h-4 rounded ${i === 7 ? "w-2/3" : "w-full"}`}
+                />
               ))}
             </div>
           </div>
