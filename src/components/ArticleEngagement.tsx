@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ThumbsUp, ThumbsDown, User } from "lucide-react";
+import { ThumbsUp, ThumbsDown, Twitter } from "lucide-react";
 import SocialShare from "./SocialShare";
 
 interface Props {
