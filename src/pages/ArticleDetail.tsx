@@ -61,7 +61,7 @@ const ArticleDetail = () => {
   const categories = post ? getCategories(post) : [];
   const date = post ? formatPostDate(post.date) : "";
   const title = post ? decodeHtml(post.title.rendered) : "";
-  const authorName = post?._embedded?.author?.[0]?.name || "Anonymous";
+  const authorName = post?._embedded?.author?.[0]?.name || "Rrick Biswas";
   const authorAvatar = post?._embedded?.author?.[0]?.avatar_urls?.["96"] || "";
   const authorBio = post?._embedded?.author?.[0]?.description || "";
   const contentHtml = post?.content?.rendered || "";

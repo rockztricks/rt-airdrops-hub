@@ -196,7 +196,7 @@ export const fetchWordPressPost = async (slug: string) => {
 function transformWPPostToLegacy(post: WordPressPost) {
   const categories = post._embedded?.['wp:term']?.[0] || [];
   const tags = post._embedded?.['wp:term']?.[1] || [];
-  const authorName = post._embedded?.author?.[0]?.name || 'Anonymous';
+  const authorName = post._embedded?.author?.[0]?.name || "Rrick Biswas";
   const avatars = ["👨‍💻", "👩‍💻", "👨‍🔬", "👩‍🔒", "🎨", "📊", "🧑‍💼", "👩‍🎓"];
   const hash = authorName.split("").reduce((acc: number, char: string) => acc + char.charCodeAt(0), 0);
 

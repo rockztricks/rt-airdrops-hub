@@ -523,20 +523,36 @@ const BlogPost = () => {
             {/* Author Bio Card */}
             <div className="mt-10 md:mt-12 glass-card p-4 sm:p-6 md:p-8">
               <div className="flex flex-col sm:flex-row items-start gap-4 sm:gap-6">
-                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 flex items-center justify-center text-3xl sm:text-4xl shrink-0">
-                  {post.authorAvatar}
+                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 flex items-center justify-center text-3xl sm:text-4xl shrink-0 overflow-hidden">
+                  <img
+                    src="https://unavatar.io/twitter/Rrick_Biswas"
+                    alt="Rrick Biswas"
+                    width={48}
+                    height={48}
+                    loading="lazy"
+                    className="w-full h-full object-cover rounded-full"
+                  />
                 </div>
                 <div className="flex-1">
                   <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-2">
-                    <h3 className="text-lg md:text-xl font-bold text-foreground">{post.author}</h3>
+                    <a
+                      href="https://twitter.com/Rrick_Biswas"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-lg md:text-xl font-bold text-foreground hover:text-primary transition-colors"
+                    >
+                      {post.author}
+                      <Twitter className="w-4 h-4" aria-hidden="true" />
+                    </a>
                     <span className="px-2 py-0.5 bg-primary/20 text-primary text-xs font-medium rounded-full">
                       Author
                     </span>
                   </div>
                   <p className="text-muted-foreground text-sm md:text-base leading-relaxed mb-4">
-                    Crypto researcher and airdrop specialist with over 5 years of experience in the blockchain space. 
-                    Passionate about helping others navigate the complex world of cryptocurrency and maximize their earning potential through airdrops and DeFi strategies.
+                    Hi, I'm Rrick — I hunt down crypto airdrops, test DeFi protocols myself, and share what actually
+                    works in Web3 so you never miss a high-value opportunity.
                   </p>
+
                   <div className="flex flex-wrap items-center gap-2 sm:gap-3">
                     <button className="px-3 sm:px-4 py-2 min-h-[44px] bg-primary/20 text-primary rounded-lg text-sm font-medium hover:bg-primary/30 transition-colors">
                       Follow

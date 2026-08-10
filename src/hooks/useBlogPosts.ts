@@ -29,7 +29,7 @@ interface UseSinglePostResult {
 const transformPost = (wp: any): BlogPost => {
   const categories = wp._embedded?.['wp:term']?.[0] || [];
   const tags = wp._embedded?.['wp:term']?.[1] || [];
-  const authorName = wp._embedded?.author?.[0]?.name || 'Anonymous';
+  const authorName = wp._embedded?.author?.[0]?.name || "Rrick Biswas";
   const avatars = ["👨‍💻", "👩‍💻", "👨‍🔬", "👩‍🔒", "🎨", "📊", "🧑‍💼", "👩‍🎓"];
   const hash = authorName.split("").reduce((acc: number, char: string) => acc + char.charCodeAt(0), 0);
   const text = (wp.content?.rendered || "").replace(/<[^>]*>/g, "");
