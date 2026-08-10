@@ -57,20 +57,32 @@ const ArticleEngagement = ({ url, title, description, authorName, authorAvatar, 
       {/* Author Bio */}
       <div className="flex items-start gap-4 p-6 glass-card">
         <div className="w-14 h-14 rounded-full bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center flex-shrink-0 overflow-hidden">
-          {authorAvatar ? (
-            <img src={authorAvatar} alt={authorName} className="w-full h-full object-cover" />
-          ) : (
-            <User className="w-6 h-6 text-white" />
-          )}
+          <img
+            src={authorAvatar || "https://unavatar.io/twitter/Rrick_Biswas"}
+            alt="Rrick Biswas"
+            width={48}
+            height={48}
+            loading="lazy"
+            className="w-full h-full object-cover rounded-full"
+          />
         </div>
         <div>
           <p className="text-xs uppercase tracking-wider text-muted-foreground mb-1">Written by</p>
-          <h3 className="font-bold text-foreground text-lg">{authorName}</h3>
+          <a
+            href="https://twitter.com/Rrick_Biswas"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 font-bold text-foreground text-lg hover:text-primary transition-colors"
+          >
+            {authorName}
+            <Twitter className="w-4 h-4" aria-hidden="true" />
+          </a>
           <p className="text-sm text-muted-foreground mt-1 leading-relaxed">
-            {authorBio || "Crypto researcher and writer covering airdrops, DeFi protocols, and Web3 opportunities."}
+            {authorBio || "Hi, I'm Rrick — I hunt down crypto airdrops, test DeFi protocols myself, and share what actually works in Web3."}
           </p>
         </div>
       </div>
+
 
     </div>
   );
