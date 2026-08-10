@@ -24,7 +24,7 @@ const ArticleCard = ({ post, onClick, onMouseEnter, index = 0 }: ArticleCardProp
   const excerpt = getPlainExcerpt(post.excerpt.rendered);
   const title = decodeHtml(post.title.rendered);
 
-  const authorName = post._embedded?.author?.[0]?.name || "Anonymous";
+  const authorName = post._embedded?.author?.[0]?.name || "Rrick Biswas";
   const contentText = (post.content?.rendered || "").replace(/<[^>]*>/g, "");
   const readTime = `${Math.ceil(contentText.trim().split(/\s+/).length / 200)} min read`;
 
