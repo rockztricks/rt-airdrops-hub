@@ -602,3 +602,30 @@
 .article-read-more {
   background: linear-gradient(to right, hsl(0 79% 59%), hsl(291 63% 42%));
 }
+
+/* Blog post loading skeleton (solid base + subtle shimmer sweep) */
+.skeleton-block {
+  position: relative;
+  overflow: hidden;
+  background-color: #1A1D2E;
+}
+
+.skeleton-block::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.06) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-block::after {
+    animation: none;
+  }
+}
