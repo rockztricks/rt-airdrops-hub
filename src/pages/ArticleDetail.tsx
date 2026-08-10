@@ -133,6 +133,7 @@ const ArticleDetail = () => {
           alt={title}
           className="absolute inset-0 w-full h-full object-cover scale-105"
           loading="eager"
+          fetchPriority="high"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-background/20" />
       </div>
