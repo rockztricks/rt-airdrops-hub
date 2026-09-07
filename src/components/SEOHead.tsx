@@ -36,7 +36,8 @@ const SEOHead = ({
     };
 
     // Canonical URL
-    const canonicalUrl = `https://airdrops.rockztricks.com${url || (typeof window !== "undefined" ? window.location.pathname : "")}`;
+    const currentPath = typeof window !== "undefined" ? window.location.pathname : "/";
+    const canonicalUrl = `https://airdrops.rockztricks.com${url || currentPath}`;
     let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
     if (!canonical) {
       canonical = document.createElement("link");
