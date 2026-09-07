@@ -24,7 +24,8 @@ const SEO = ({
   author,
 }: SEOProps) => {
   const fullTitle = `${title} | ${SITE_NAME}`;
-  const fullUrl = url ? `${BASE_URL}${url}` : BASE_URL;
+  const currentPath = typeof window !== "undefined" ? window.location.pathname : "/";
+  const fullUrl = `${BASE_URL}${url || currentPath}`;
   const ogImage = image || DEFAULT_IMAGE;
 
   return (

@@ -65,7 +65,7 @@ const BlogPost = () => {
   if (isLoading) {
     return (
       <div className="min-h-screen bg-background relative">
-        <SEOHead title="Loading... - RT Airdrops Blog" />
+        <SEOHead title="Loading... - RT Airdrops Blog" url={slug ? `/${slug}` : undefined} />
         <Suspense fallback={null}>
           <FloatingParticles />
         </Suspense>
@@ -108,7 +108,7 @@ const BlogPost = () => {
   if (!post) {
     return (
       <div className="min-h-screen bg-background relative">
-        <SEOHead title="Article Not Found - RT Airdrops Blog" />
+        <SEOHead title="Article Not Found - RT Airdrops Blog" url={slug ? `/${slug}` : undefined} />
         <Suspense fallback={null}>
           <FloatingParticles />
         </Suspense>
@@ -215,6 +215,7 @@ const BlogPost = () => {
         image={post.featuredImage.startsWith("http") ? post.featuredImage : undefined}
         type="article"
         author={post.author}
+        url={`/${post.slug}`}
       />
       <Suspense fallback={null}>
         <FloatingParticles />
