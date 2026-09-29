@@ -173,7 +173,7 @@ const ArticleDetail = () => {
             <span className="flex items-center gap-2">
               <div className="w-7 h-7 rounded-full bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center overflow-hidden flex-shrink-0">
                 {authorAvatar ? (
-                  <img src={authorAvatar} alt={authorName} width={28} height={28} className="w-full h-full object-cover" />
+                  <img src={authorAvatar} alt={authorName} width={48} height={48} className="w-full h-full object-cover" />
                 ) : (
                   <User className="w-3.5 h-3.5 text-white" />
                 )}
