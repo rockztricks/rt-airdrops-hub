@@ -504,6 +504,10 @@
   border: 1px solid hsl(var(--border));
 }
 
+.adsbygoogle {
+  min-height: 100px;
+}
+
 .article-content blockquote {
   border-left: 4px solid hsl(var(--primary));
   padding-left: 1.25rem;

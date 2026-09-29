@@ -1,0 +1,35 @@
+{
+  "name": "RT Airdrops",
+  "description": "Your trusted source for verified cryptocurrency airdrops. We research, verify, and deliver the best free token opportunities directly to you.",
+  "url": "https://airdrops.rockztricks.com",
+  "version": "1.0",
+  "resources": [
+    {
+      "name": "Live Airdrops",
+      "description": "Browse all live and upcoming crypto airdrops",
+      "url": "https://airdrops.rockztricks.com/airdrops",
+      "type": "page"
+    },
+    {
+      "name": "Blog",
+      "description": "Crypto airdrop guides, tutorials and analysis",
+      "url": "https://airdrops.rockztricks.com/blog",
+      "type": "page"
+    },
+    {
+      "name": "Calendar",
+      "description": "Upcoming airdrop dates and schedules",
+      "url": "https://airdrops.rockztricks.com/calendar",
+      "type": "page"
+    },
+    {
+      "name": "WordPress API",
+      "description": "Blog posts available via WordPress REST API",
+      "url": "https://wwp.rockztricks.com/wp-json/wp/v2/posts",
+      "type": "api"
+    }
+  ],
+  "contact": {
+    "twitter": "https://twitter.com/Rrick_Biswas"
+  }
+}

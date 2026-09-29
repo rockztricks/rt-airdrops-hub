@@ -1,0 +1,3 @@
+- [x] Add the exact AI catalog JSON and advertise it in the document head.
+- [x] Reserve space for blog images, ad slots, and the navigation bar.
+- [ ] Verify the JSON, changed image dimensions, and preview build.
