@@ -120,7 +120,7 @@ const Header = () => {
   return (
     <>
     <header 
-      className={`fixed top-0 left-0 right-0 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 h-16 transition-all duration-300 ${
         scrolled
           ? "border-b border-transparent"
           : "border-b border-white/5"
@@ -135,7 +135,7 @@ const Header = () => {
       role="banner"
     >
       <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between h-16 md:h-20">
+        <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-1 group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg" aria-label="RT Airdrops Home">
             <picture>

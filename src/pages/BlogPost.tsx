@@ -69,8 +69,8 @@ const BlogPost = () => {
         <Suspense fallback={null}>
           <FloatingParticles />
         </Suspense>
-        <header className="fixed top-0 left-0 right-0 z-50 glass-card border-t-0 border-l-0 border-r-0 rounded-none" role="banner">
-          <div className="container mx-auto px-4 py-4">
+        <header className="fixed top-0 left-0 right-0 z-50 h-16 glass-card border-t-0 border-l-0 border-r-0 rounded-none" role="banner">
+          <div className="container mx-auto px-4 h-full flex items-center">
             <Link
               to="/blog"
               className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg px-2 -mx-2"
@@ -113,8 +113,8 @@ const BlogPost = () => {
           <FloatingParticles />
         </Suspense>
         {/* Sticky Header */}
-        <header className="fixed top-0 left-0 right-0 z-50 glass-card border-t-0 border-l-0 border-r-0 rounded-none" role="banner">
-          <div className="container mx-auto px-4 py-4">
+        <header className="fixed top-0 left-0 right-0 z-50 h-16 glass-card border-t-0 border-l-0 border-r-0 rounded-none" role="banner">
+          <div className="container mx-auto px-4 h-full flex items-center">
             <Link
               to="/blog"
               className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg px-2 -mx-2"
@@ -222,8 +222,8 @@ const BlogPost = () => {
       </Suspense>
       
       {/* Sticky Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 glass-card border-t-0 border-l-0 border-r-0 rounded-none" role="banner">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+      <header className="fixed top-0 left-0 right-0 z-50 h-16 glass-card border-t-0 border-l-0 border-r-0 rounded-none" role="banner">
+        <div className="container mx-auto px-4 h-full flex items-center justify-between">
           <Link
             to="/blog"
             className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg px-2 -mx-2"
@@ -331,6 +331,9 @@ const BlogPost = () => {
             <img 
               src={post.featuredImage} 
               alt={post.title}
+              width={1200}
+              height={630}
+              style={{ aspectRatio: "1200 / 630" }}
               className="absolute inset-0 w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />
