@@ -8,7 +8,46 @@ export function decodeHtml(text: string): string {
 }
 
 export function sanitizeHtml(html: string): string {
-  return DOMPurify.sanitize(html);
+  return DOMPurify.sanitize(html, {
+    // Keep the responsive/lazy-loading hints added by processWordPressContent()
+    ADD_ATTR: ['fetchpriority', 'loading', 'decoding', 'sizes', 'srcset'],
+  });
+}
+
+const CONTENT_IMG_SIZES =
+  '(max-width: 768px) 100vw, (max-width: 1200px) 800px, 1000px';
+
+/**
+ * Optimizes <img> tags inside WordPress post content before rendering:
+ * - keeps an existing srcset, adding a matching sizes hint
+ * - first image loads eagerly at high priority, all the rest lazily
+ * - every image decodes asynchronously
+ */
+export function processWordPressContent(html: string): string {
+  if (!html) return '';
+  if (typeof window === 'undefined' || typeof DOMParser === 'undefined') {
+    return html;
+  }
+
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  const images = doc.querySelectorAll('img');
+
+  images.forEach((img, index) => {
+    if (img.hasAttribute('srcset')) {
+      img.setAttribute('sizes', CONTENT_IMG_SIZES);
+    }
+
+    if (index === 0) {
+      img.setAttribute('loading', 'eager');
+      img.setAttribute('fetchpriority', 'high');
+    } else {
+      img.setAttribute('loading', 'lazy');
+    }
+
+    img.setAttribute('decoding', 'async');
+  });
+
+  return doc.body.innerHTML;
 }
 
 export interface WordPressPost {

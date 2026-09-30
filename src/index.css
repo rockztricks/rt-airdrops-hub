@@ -384,6 +384,14 @@
 }
 
 /* WordPress Article Content Styles */
+/* Content images: responsive, no overflow, rounded (declared before
+   .article-content img so that rule keeps precedence where both apply) */
+.blog-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
 .article-content {
   font-size: 1rem;
   line-height: 1.9;
