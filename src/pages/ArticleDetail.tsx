@@ -1,6 +1,6 @@
 import { useParams, Link, useNavigate } from "react-router-dom";
 import NotFound from "./NotFound";
-import { useState, useEffect, lazy, Suspense } from "react";
+import { useState, useEffect, useMemo, lazy, Suspense } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ArticleCard from "@/components/ArticleCard";
@@ -20,6 +20,7 @@ import {
   getPlainExcerpt,
   decodeHtml,
   sanitizeHtml,
+  processWordPressContent,
 } from "@/lib/wordpress";
 import { Calendar, Clock, User, Tag, ChevronRight, Home } from "lucide-react";
 import AdUnit from "@/components/AdUnit";
@@ -65,6 +66,10 @@ const ArticleDetail = () => {
   const authorAvatar = post?._embedded?.author?.[0]?.avatar_urls?.["96"] || "";
   const authorBio = post?._embedded?.author?.[0]?.description || "";
   const contentHtml = post?.content?.rendered || "";
+  const processedContent = useMemo(
+    () => (post ? processWordPressContent(post.content.rendered) : ""),
+    [post]
+  );
   const contentText = contentHtml.replace(/<[^>]*>/g, "");
   const readTime = `${Math.ceil(contentText.trim().split(/\s+/).length / 200)} min read`;
   const tags = post?._embedded?.["wp:term"]?.[1] || [];
@@ -202,8 +207,8 @@ const ArticleDetail = () => {
             <article className="min-w-0 max-w-3xl">
               {/* Article Content */}
               <div
-                className="article-content article-drop-cap mb-12"
-                dangerouslySetInnerHTML={{ __html: sanitizeHtml(contentHtml) }}
+                className="article-content blog-content article-drop-cap mb-12"
+                dangerouslySetInnerHTML={{ __html: sanitizeHtml(processedContent) }}
               />
 
               {/* Ad after content */}
