@@ -1,3 +1,4 @@
 - [x] Add the exact AI catalog JSON and advertise it in the document head.
 - [x] Reserve space for blog images, ad slots, and the navigation bar.
-- [x] Verify the JSON, changed image dimensions, and preview build.- [x] Optimize WordPress content images (lazy/eager loading, sizes hint, async decoding).
+- [x] Verify the JSON, changed image dimensions, and preview build.
+- [x] Optimize WordPress content images (lazy/eager loading, sizes hint, async decoding).
