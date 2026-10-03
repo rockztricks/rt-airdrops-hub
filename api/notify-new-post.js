@@ -8,7 +8,8 @@ module.exports = async function handler(req, res) {
   }
 
   const webhookSecret = process.env.WEBHOOK_SECRET;
-  if (!webhookSecret || req.headers['x-webhook-secret'] !== webhookSecret) {
+  const secret = req.query.secret || req.body?.secret;
+  if (!webhookSecret || secret !== webhookSecret) {
     return res.status(401).json({ status: 'error', message: 'Unauthorized' });
   }
 
