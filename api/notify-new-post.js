@@ -53,6 +53,17 @@ module.exports = async function handler(req, res) {
       return res.status(502).json({ status: 'error', message: 'Failed to send notification' });
     }
 
+    const vercelHookUrl = process.env.VERCEL_DEPLOY_HOOK_URL;
+    if (vercelHookUrl) {
+      try {
+        await fetch(vercelHookUrl, { method: 'POST' });
+        console.log('Vercel redeploy triggered');
+      } catch (err) {
+        console.error('Failed to trigger Vercel redeploy:', err.message);
+        // Don't fail the whole request if redeploy fails
+      }
+    }
+
     return res.status(200).json({ status: 'ok', message: 'Notification sent', post: slug });
   } catch (error) {
     console.error(`notify-new-post error: ${error.message}`);
