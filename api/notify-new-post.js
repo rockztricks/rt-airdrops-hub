@@ -2,7 +2,7 @@ function stripHtml(html) {
   return (html || '').replace(/<[^>]*>/g, '').trim();
 }
 
-module.exports = async function handler(req, res) {
+export default async function handler(req, res) {
   console.log('notify-new-post called, method:', req.method, 'query:', JSON.stringify(req.query));
 
   try {
