@@ -3,24 +3,26 @@ function stripHtml(html) {
 }
 
 module.exports = async function handler(req, res) {
-  if (req.method !== 'POST') {
-    return res.status(405).json({ status: 'error', message: 'Method not allowed' });
-  }
-
-  const webhookSecret = process.env.WEBHOOK_SECRET;
-  const secret = req.query.secret || req.body?.secret;
-  if (!webhookSecret || secret !== webhookSecret) {
-    return res.status(401).json({ status: 'error', message: 'Unauthorized' });
-  }
-
-  const onesignalAppId = process.env.VITE_ONESIGNAL_APP_ID;
-  const onesignalApiKey = process.env.ONESIGNAL_REST_API_KEY;
-
-  if (!onesignalAppId || !onesignalApiKey) {
-    return res.status(500).json({ status: 'error', message: 'Missing OneSignal configuration' });
-  }
+  console.log('notify-new-post called, method:', req.method, 'query:', JSON.stringify(req.query));
 
   try {
+    if (req.method !== 'POST') {
+      return res.status(405).json({ status: 'error', message: 'Method not allowed' });
+    }
+
+    const webhookSecret = process.env.WEBHOOK_SECRET;
+    const secret = req.query.secret || req.body?.secret;
+    if (!webhookSecret || secret !== webhookSecret) {
+      return res.status(401).json({ status: 'error', message: 'Unauthorized' });
+    }
+
+    const onesignalAppId = process.env.VITE_ONESIGNAL_APP_ID;
+    const onesignalApiKey = process.env.ONESIGNAL_REST_API_KEY;
+
+    if (!onesignalAppId || !onesignalApiKey) {
+      return res.status(500).json({ status: 'error', message: 'Missing OneSignal configuration' });
+    }
+
     const { title, slug, excerpt } = req.body || {};
 
     if (!slug) {
@@ -67,7 +69,11 @@ module.exports = async function handler(req, res) {
 
     return res.status(200).json({ status: 'ok', message: 'Notification sent', post: slug });
   } catch (error) {
-    console.error(`notify-new-post error: ${error.message}`);
-    return res.status(500).json({ status: 'error', message: error.message });
+    console.error('notify-new-post fatal error:', error.message, error.stack);
+    return res.status(500).json({
+      status: 'error',
+      message: 'Internal server error',
+      detail: error.message,
+    });
   }
 };
