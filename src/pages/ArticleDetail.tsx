@@ -156,6 +156,7 @@ const ArticleDetail = () => {
         type="article"
         publishedDate={post.date}
         author={authorName}
+        articleSchema={articleSchema}
       />
       <ReadingProgressBar />
       <Suspense fallback={null}><FloatingParticles /></Suspense>
