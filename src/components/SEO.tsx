@@ -55,6 +55,10 @@ const SEO = ({
       )}
 
       <link rel="canonical" href={fullUrl} />
+
+      {articleSchema && (
+        <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
+      )}
     </Helmet>
   );
 };
