@@ -8,6 +8,7 @@ interface SEOProps {
   type?: "website" | "article";
   publishedDate?: string;
   author?: string;
+  articleSchema?: Record<string, unknown>;
 }
 
 const SITE_NAME = "RT Airdrops";
@@ -22,6 +23,7 @@ const SEO = ({
   type = "website",
   publishedDate,
   author,
+  articleSchema,
 }: SEOProps) => {
   const fullTitle = `${title} | ${SITE_NAME}`;
   const currentPath = typeof window !== "undefined" ? window.location.pathname : "/";
@@ -53,6 +55,10 @@ const SEO = ({
       )}
 
       <link rel="canonical" href={fullUrl} />
+
+      {articleSchema && (
+        <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
+      )}
     </Helmet>
   );
 };

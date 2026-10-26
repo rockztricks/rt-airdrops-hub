@@ -74,6 +74,36 @@ const ArticleDetail = () => {
   const readTime = `${Math.ceil(contentText.trim().split(/\s+/).length / 200)} min read`;
   const tags = post?._embedded?.["wp:term"]?.[1] || [];
 
+  // Article JSON-LD schema for search engines
+  const articleSchema = useMemo(() => {
+    if (!post) return undefined;
+    const stripHtml = (html: string) => html.replace(/<[^>]*>/g, "").trim();
+    const description = stripHtml(getPlainExcerpt(post.excerpt?.rendered || "")).substring(0, 160);
+    const schema: Record<string, unknown> = {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: title,
+      datePublished: post.date,
+      dateModified: post.modified,
+      author: {
+        "@type": "Person",
+        name: "Rrick Biswas",
+        url: "https://twitter.com/Rrick_Biswas",
+      },
+      publisher: {
+        "@type": "Organization",
+        name: "RT Airdrops",
+        url: "https://airdrops.rockztricks.com",
+      },
+      url: `https://airdrops.rockztricks.com/${post.slug}`,
+      description,
+    };
+    if (image && image !== "/placeholder.svg") {
+      schema.image = image;
+    }
+    return schema;
+  }, [post, title, image]);
+
   // Loading skeleton
   if (loading) {
     return (
@@ -126,6 +156,7 @@ const ArticleDetail = () => {
         type="article"
         publishedDate={post.date}
         author={authorName}
+        articleSchema={articleSchema}
       />
       <ReadingProgressBar />
       <Suspense fallback={null}><FloatingParticles /></Suspense>
