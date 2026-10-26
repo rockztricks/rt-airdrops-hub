@@ -32,6 +32,10 @@
       ]
     }
   ],
+  "redirects": [
+    { "source": "/tag/:slug", "destination": "/blog", "permanent": true },
+    { "source": "/category/:slug", "destination": "/blog", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/((?!api/).*)", "destination": "/index.html" }
   ]
